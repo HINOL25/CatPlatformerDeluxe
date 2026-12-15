@@ -1,0 +1,5980 @@
+fileFormatVersion: 2
+guid: 51f9f3886c3577b4a9eca5b06c220ffd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6151911149973891831
+    second: GandalfHardcore Emoji_0
+  - first:
+      213: 4521843385221545118
+    second: GandalfHardcore Emoji_1
+  - first:
+      213: 8119690066897494699
+    second: GandalfHardcore Emoji_2
+  - first:
+      213: 4668445032252395618
+    second: GandalfHardcore Emoji_3
+  - first:
+      213: -5099843009387833743
+    second: GandalfHardcore Emoji_4
+  - first:
+      213: 4746899287777929142
+    second: GandalfHardcore Emoji_5
+  - first:
+      213: 2770112166912857894
+    second: GandalfHardcore Emoji_6
+  - first:
+      213: -6713456270042414425
+    second: GandalfHardcore Emoji_7
+  - first:
+      213: -8069806349789606738
+    second: GandalfHardcore Emoji_8
+  - first:
+      213: 5457921107963793425
+    second: GandalfHardcore Emoji_9
+  - first:
+      213: -3200784098371531706
+    second: GandalfHardcore Emoji_10
+  - first:
+      213: 7812256224082146763
+    second: GandalfHardcore Emoji_11
+  - first:
+      213: -2885206567486792
+    second: GandalfHardcore Emoji_12
+  - first:
+      213: -2240218546261733763
+    second: GandalfHardcore Emoji_13
+  - first:
+      213: 9130034753968705380
+    second: GandalfHardcore Emoji_14
+  - first:
+      213: 1380051767190460735
+    second: GandalfHardcore Emoji_15
+  - first:
+      213: -801616036194645148
+    second: GandalfHardcore Emoji_16
+  - first:
+      213: -7982976024465352292
+    second: GandalfHardcore Emoji_17
+  - first:
+      213: -8184103102633054695
+    second: GandalfHardcore Emoji_18
+  - first:
+      213: 1119206285281471205
+    second: GandalfHardcore Emoji_19
+  - first:
+      213: -5622712727387658357
+    second: GandalfHardcore Emoji_20
+  - first:
+      213: -650594068514992891
+    second: GandalfHardcore Emoji_21
+  - first:
+      213: 5133394946375916898
+    second: GandalfHardcore Emoji_22
+  - first:
+      213: 6330607418785235840
+    second: GandalfHardcore Emoji_23
+  - first:
+      213: -2560373982069353346
+    second: GandalfHardcore Emoji_24
+  - first:
+      213: 4618613674935111335
+    second: GandalfHardcore Emoji_25
+  - first:
+      213: -5013636143893103432
+    second: GandalfHardcore Emoji_26
+  - first:
+      213: 4159563277546869869
+    second: GandalfHardcore Emoji_27
+  - first:
+      213: 8511326028897672977
+    second: GandalfHardcore Emoji_28
+  - first:
+      213: -2278098620187925854
+    second: GandalfHardcore Emoji_29
+  - first:
+      213: 4704294680170830465
+    second: GandalfHardcore Emoji_30
+  - first:
+      213: -8598846727736339292
+    second: GandalfHardcore Emoji_31
+  - first:
+      213: -7552865274950624170
+    second: GandalfHardcore Emoji_32
+  - first:
+      213: -4071202269713643728
+    second: GandalfHardcore Emoji_33
+  - first:
+      213: 1965354567992936265
+    second: GandalfHardcore Emoji_34
+  - first:
+      213: 8242846425396885838
+    second: GandalfHardcore Emoji_35
+  - first:
+      213: -2599062572223697397
+    second: GandalfHardcore Emoji_36
+  - first:
+      213: -2691642479628146310
+    second: GandalfHardcore Emoji_37
+  - first:
+      213: -2697367177547879912
+    second: GandalfHardcore Emoji_38
+  - first:
+      213: 1482759081118929809
+    second: GandalfHardcore Emoji_39
+  - first:
+      213: -3917724986391036908
+    second: GandalfHardcore Emoji_40
+  - first:
+      213: -3813942535444253865
+    second: GandalfHardcore Emoji_41
+  - first:
+      213: -9011120137093709046
+    second: GandalfHardcore Emoji_42
+  - first:
+      213: -5098983483494639067
+    second: GandalfHardcore Emoji_43
+  - first:
+      213: 6250629408839871213
+    second: GandalfHardcore Emoji_44
+  - first:
+      213: -5169437992739608970
+    second: GandalfHardcore Emoji_45
+  - first:
+      213: -6404936506874629049
+    second: GandalfHardcore Emoji_46
+  - first:
+      213: -6463768157193012116
+    second: GandalfHardcore Emoji_47
+  - first:
+      213: 3514921550164892329
+    second: GandalfHardcore Emoji_48
+  - first:
+      213: 5265795433916196880
+    second: GandalfHardcore Emoji_49
+  - first:
+      213: -3504346611753505611
+    second: GandalfHardcore Emoji_50
+  - first:
+      213: -299743498094094564
+    second: GandalfHardcore Emoji_51
+  - first:
+      213: -3754673759244809495
+    second: GandalfHardcore Emoji_52
+  - first:
+      213: -7421825274625474590
+    second: GandalfHardcore Emoji_53
+  - first:
+      213: -4657555330540433144
+    second: GandalfHardcore Emoji_54
+  - first:
+      213: -116013715499536428
+    second: GandalfHardcore Emoji_55
+  - first:
+      213: -58899638175763881
+    second: GandalfHardcore Emoji_56
+  - first:
+      213: 8893541012490906190
+    second: GandalfHardcore Emoji_57
+  - first:
+      213: -9163870051928411303
+    second: GandalfHardcore Emoji_58
+  - first:
+      213: -6234989998136582048
+    second: GandalfHardcore Emoji_59
+  - first:
+      213: -5363288101688572298
+    second: GandalfHardcore Emoji_60
+  - first:
+      213: 5695907822512415875
+    second: GandalfHardcore Emoji_61
+  - first:
+      213: 703633337185236285
+    second: GandalfHardcore Emoji_62
+  - first:
+      213: 8847207314316003087
+    second: GandalfHardcore Emoji_63
+  - first:
+      213: 3543530184220797804
+    second: GandalfHardcore Emoji_64
+  - first:
+      213: 7522321030285230286
+    second: GandalfHardcore Emoji_65
+  - first:
+      213: -7235644038707346412
+    second: GandalfHardcore Emoji_66
+  - first:
+      213: -4596537760734385819
+    second: GandalfHardcore Emoji_67
+  - first:
+      213: -109886142190350413
+    second: GandalfHardcore Emoji_68
+  - first:
+      213: 8786673657666818166
+    second: GandalfHardcore Emoji_69
+  - first:
+      213: 5401815249071258514
+    second: GandalfHardcore Emoji_70
+  - first:
+      213: -4980136194909364936
+    second: GandalfHardcore Emoji_71
+  - first:
+      213: -5662659452895678561
+    second: GandalfHardcore Emoji_72
+  - first:
+      213: -201727493203145822
+    second: GandalfHardcore Emoji_73
+  - first:
+      213: -3407741572843443642
+    second: GandalfHardcore Emoji_74
+  - first:
+      213: 6569147292289152468
+    second: GandalfHardcore Emoji_75
+  - first:
+      213: -815787410268597084
+    second: GandalfHardcore Emoji_76
+  - first:
+      213: 2294287954471584070
+    second: GandalfHardcore Emoji_77
+  - first:
+      213: -4800261871261900289
+    second: GandalfHardcore Emoji_78
+  - first:
+      213: -7323254957443697352
+    second: GandalfHardcore Emoji_79
+  - first:
+      213: 8013819873892143903
+    second: GandalfHardcore Emoji_80
+  - first:
+      213: 114558486020936053
+    second: GandalfHardcore Emoji_81
+  - first:
+      213: -5379297916884089077
+    second: GandalfHardcore Emoji_82
+  - first:
+      213: -9044464869955511427
+    second: GandalfHardcore Emoji_83
+  - first:
+      213: 5191233775715382891
+    second: GandalfHardcore Emoji_84
+  - first:
+      213: 1949180737733451978
+    second: GandalfHardcore Emoji_85
+  - first:
+      213: 8082645074150543954
+    second: GandalfHardcore Emoji_86
+  - first:
+      213: 6483229615306225606
+    second: GandalfHardcore Emoji_87
+  - first:
+      213: -6317319980281298843
+    second: GandalfHardcore Emoji_88
+  - first:
+      213: -8354892750860240985
+    second: GandalfHardcore Emoji_89
+  - first:
+      213: -4762883519899478406
+    second: GandalfHardcore Emoji_90
+  - first:
+      213: -2703508617850092037
+    second: GandalfHardcore Emoji_91
+  - first:
+      213: -20921483998996573
+    second: GandalfHardcore Emoji_92
+  - first:
+      213: -2593087272304493327
+    second: GandalfHardcore Emoji_93
+  - first:
+      213: 7749553008576693160
+    second: GandalfHardcore Emoji_94
+  - first:
+      213: -6703771040100333708
+    second: GandalfHardcore Emoji_95
+  - first:
+      213: 8532559809699332995
+    second: GandalfHardcore Emoji_96
+  - first:
+      213: 2548862327623446542
+    second: GandalfHardcore Emoji_97
+  - first:
+      213: 6807162200058474972
+    second: GandalfHardcore Emoji_98
+  - first:
+      213: 2239809610499524093
+    second: GandalfHardcore Emoji_99
+  - first:
+      213: 9039286953227889936
+    second: GandalfHardcore Emoji_100
+  - first:
+      213: 7699494124451485979
+    second: GandalfHardcore Emoji_101
+  - first:
+      213: 3526537682996802509
+    second: GandalfHardcore Emoji_102
+  - first:
+      213: 2534093708195477720
+    second: GandalfHardcore Emoji_103
+  - first:
+      213: 272807927016993775
+    second: GandalfHardcore Emoji_104
+  - first:
+      213: -5103663217231980967
+    second: GandalfHardcore Emoji_105
+  - first:
+      213: 5451808118166094205
+    second: GandalfHardcore Emoji_106
+  - first:
+      213: -7470733560531557360
+    second: GandalfHardcore Emoji_107
+  - first:
+      213: 2239648982547849582
+    second: GandalfHardcore Emoji_108
+  - first:
+      213: -1265062303791973896
+    second: GandalfHardcore Emoji_109
+  - first:
+      213: 2891200262932889854
+    second: GandalfHardcore Emoji_110
+  - first:
+      213: -2210944640828265691
+    second: GandalfHardcore Emoji_111
+  - first:
+      213: -7400535316977302200
+    second: GandalfHardcore Emoji_112
+  - first:
+      213: 970901961418114245
+    second: GandalfHardcore Emoji_113
+  - first:
+      213: 3767246927012263039
+    second: GandalfHardcore Emoji_114
+  - first:
+      213: -494187581059775747
+    second: GandalfHardcore Emoji_115
+  - first:
+      213: -6765916756977400310
+    second: GandalfHardcore Emoji_116
+  - first:
+      213: 9118549955832760476
+    second: GandalfHardcore Emoji_117
+  - first:
+      213: 7877974447420841418
+    second: GandalfHardcore Emoji_118
+  - first:
+      213: -8591372817116836234
+    second: GandalfHardcore Emoji_119
+  - first:
+      213: -4249385449802849249
+    second: GandalfHardcore Emoji_120
+  - first:
+      213: 7796538516022772162
+    second: GandalfHardcore Emoji_121
+  - first:
+      213: -1505747933306714793
+    second: GandalfHardcore Emoji_122
+  - first:
+      213: 897255502753822394
+    second: GandalfHardcore Emoji_123
+  - first:
+      213: -5724413100382253901
+    second: GandalfHardcore Emoji_124
+  - first:
+      213: -3991844763857411566
+    second: GandalfHardcore Emoji_125
+  - first:
+      213: -8826684783125462404
+    second: GandalfHardcore Emoji_126
+  - first:
+      213: -883591188033399054
+    second: GandalfHardcore Emoji_127
+  - first:
+      213: -1436134499905967664
+    second: GandalfHardcore Emoji_128
+  - first:
+      213: 143830027616077785
+    second: GandalfHardcore Emoji_129
+  - first:
+      213: -5295442014324181434
+    second: GandalfHardcore Emoji_130
+  - first:
+      213: 3448775245708592401
+    second: GandalfHardcore Emoji_131
+  - first:
+      213: 7473626725730580443
+    second: GandalfHardcore Emoji_132
+  - first:
+      213: -431001620103462303
+    second: GandalfHardcore Emoji_133
+  - first:
+      213: -341338217303062650
+    second: GandalfHardcore Emoji_134
+  - first:
+      213: -6394500228169790243
+    second: GandalfHardcore Emoji_135
+  - first:
+      213: 3443969152759726272
+    second: GandalfHardcore Emoji_136
+  - first:
+      213: -7297406838066801549
+    second: GandalfHardcore Emoji_137
+  - first:
+      213: 9088189259881596671
+    second: GandalfHardcore Emoji_138
+  - first:
+      213: -5319283171004210755
+    second: GandalfHardcore Emoji_139
+  - first:
+      213: 4015348587126492365
+    second: GandalfHardcore Emoji_140
+  - first:
+      213: -6830767639150845224
+    second: GandalfHardcore Emoji_141
+  - first:
+      213: 14819449337827192
+    second: GandalfHardcore Emoji_142
+  - first:
+      213: 4560498345623086059
+    second: GandalfHardcore Emoji_143
+  - first:
+      213: 8127826838943275365
+    second: GandalfHardcore Emoji_144
+  - first:
+      213: -4059709548562115532
+    second: GandalfHardcore Emoji_145
+  - first:
+      213: 1064238589792584353
+    second: GandalfHardcore Emoji_146
+  - first:
+      213: 2070033939893089414
+    second: GandalfHardcore Emoji_147
+  - first:
+      213: -8438714300610837181
+    second: GandalfHardcore Emoji_148
+  - first:
+      213: -7926231497703880238
+    second: GandalfHardcore Emoji_149
+  - first:
+      213: 1189252954290111747
+    second: GandalfHardcore Emoji_150
+  - first:
+      213: 5093210535105260041
+    second: GandalfHardcore Emoji_151
+  - first:
+      213: -8653438550032920290
+    second: GandalfHardcore Emoji_152
+  - first:
+      213: -2950582398304363442
+    second: GandalfHardcore Emoji_153
+  - first:
+      213: -1436658115106398785
+    second: GandalfHardcore Emoji_154
+  - first:
+      213: 1507664177536138053
+    second: GandalfHardcore Emoji_155
+  - first:
+      213: -344302060102692858
+    second: GandalfHardcore Emoji_156
+  - first:
+      213: -1603930447868525412
+    second: GandalfHardcore Emoji_157
+  - first:
+      213: 4525686418590822097
+    second: GandalfHardcore Emoji_158
+  - first:
+      213: -2443921816447370122
+    second: GandalfHardcore Emoji_159
+  - first:
+      213: -2332361999962323704
+    second: GandalfHardcore Emoji_160
+  - first:
+      213: 2324753842800885771
+    second: GandalfHardcore Emoji_161
+  - first:
+      213: -683529599828765736
+    second: GandalfHardcore Emoji_162
+  - first:
+      213: -2007375667194317462
+    second: GandalfHardcore Emoji_163
+  - first:
+      213: 7761705201059208299
+    second: GandalfHardcore Emoji_164
+  - first:
+      213: -5424297674094056466
+    second: GandalfHardcore Emoji_165
+  - first:
+      213: 2579653602300818657
+    second: GandalfHardcore Emoji_166
+  - first:
+      213: -4416415146343717412
+    second: GandalfHardcore Emoji_167
+  - first:
+      213: -4203730594743256189
+    second: GandalfHardcore Emoji_168
+  - first:
+      213: -2426393210740855365
+    second: GandalfHardcore Emoji_169
+  - first:
+      213: -1892893558379791108
+    second: GandalfHardcore Emoji_170
+  - first:
+      213: 5693304162965574965
+    second: GandalfHardcore Emoji_171
+  - first:
+      213: 4448265997329895991
+    second: GandalfHardcore Emoji_172
+  - first:
+      213: 3904405654246467418
+    second: GandalfHardcore Emoji_173
+  - first:
+      213: 5390030535523690704
+    second: GandalfHardcore Emoji_174
+  - first:
+      213: 8356821587342095262
+    second: GandalfHardcore Emoji_175
+  - first:
+      213: -431330481189244705
+    second: GandalfHardcore Emoji_176
+  - first:
+      213: 3605447156654311106
+    second: GandalfHardcore Emoji_177
+  - first:
+      213: 3267735418135268967
+    second: GandalfHardcore Emoji_178
+  - first:
+      213: -4773936450611280997
+    second: GandalfHardcore Emoji_179
+  - first:
+      213: -5684093802464591778
+    second: GandalfHardcore Emoji_180
+  - first:
+      213: 4579547548259439750
+    second: GandalfHardcore Emoji_181
+  - first:
+      213: -5450807232183268660
+    second: GandalfHardcore Emoji_182
+  - first:
+      213: -8358477334912956367
+    second: GandalfHardcore Emoji_183
+  - first:
+      213: -2110882426992948097
+    second: GandalfHardcore Emoji_184
+  - first:
+      213: 2257639957703595682
+    second: GandalfHardcore Emoji_185
+  - first:
+      213: 8101681981870853101
+    second: GandalfHardcore Emoji_186
+  - first:
+      213: 4914806953948836696
+    second: GandalfHardcore Emoji_187
+  - first:
+      213: 5733192701121476116
+    second: GandalfHardcore Emoji_188
+  - first:
+      213: -4313482669969752101
+    second: GandalfHardcore Emoji_189
+  - first:
+      213: 6850617025477531779
+    second: GandalfHardcore Emoji_190
+  - first:
+      213: -3945661232154265927
+    second: GandalfHardcore Emoji_191
+  - first:
+      213: 2891541507020105301
+    second: GandalfHardcore Emoji_192
+  - first:
+      213: -2018329267982867501
+    second: GandalfHardcore Emoji_193
+  - first:
+      213: 1319924092250117498
+    second: GandalfHardcore Emoji_194
+  - first:
+      213: 5992592696858453253
+    second: GandalfHardcore Emoji_195
+  - first:
+      213: 3516303689532998088
+    second: GandalfHardcore Emoji_196
+  - first:
+      213: 1485505119408621971
+    second: GandalfHardcore Emoji_197
+  - first:
+      213: -1024249436481850995
+    second: GandalfHardcore Emoji_198
+  - first:
+      213: -8020229913541709254
+    second: GandalfHardcore Emoji_199
+  - first:
+      213: -4890697712424610540
+    second: GandalfHardcore Emoji_200
+  - first:
+      213: 6782243932783280812
+    second: GandalfHardcore Emoji_201
+  - first:
+      213: -590984076530364744
+    second: GandalfHardcore Emoji_202
+  - first:
+      213: -8991024979596557433
+    second: GandalfHardcore Emoji_203
+  - first:
+      213: -3400137484139117499
+    second: GandalfHardcore Emoji_204
+  - first:
+      213: 4023616489445273748
+    second: GandalfHardcore Emoji_205
+  - first:
+      213: 482189595155977767
+    second: GandalfHardcore Emoji_206
+  - first:
+      213: -3215778488757872314
+    second: GandalfHardcore Emoji_207
+  - first:
+      213: 2235839368921637311
+    second: GandalfHardcore Emoji_208
+  - first:
+      213: 1062948341831914761
+    second: GandalfHardcore Emoji_209
+  - first:
+      213: 6637128608626009271
+    second: GandalfHardcore Emoji_210
+  - first:
+      213: 8222564976834093568
+    second: GandalfHardcore Emoji_211
+  - first:
+      213: 4162177713420100368
+    second: GandalfHardcore Emoji_212
+  - first:
+      213: 163463370365413249
+    second: GandalfHardcore Emoji_213
+  - first:
+      213: -1385606209227040255
+    second: GandalfHardcore Emoji_214
+  - first:
+      213: -6211735751791754501
+    second: GandalfHardcore Emoji_215
+  - first:
+      213: 4265359257972940050
+    second: GandalfHardcore Emoji_216
+  - first:
+      213: 9074955374269660009
+    second: GandalfHardcore Emoji_217
+  - first:
+      213: 8705945861369781640
+    second: GandalfHardcore Emoji_218
+  - first:
+      213: 3241026019261780080
+    second: GandalfHardcore Emoji_219
+  - first:
+      213: 4343856531028202507
+    second: GandalfHardcore Emoji_220
+  - first:
+      213: 8622005479055316952
+    second: GandalfHardcore Emoji_221
+  - first:
+      213: 8441184650209804112
+    second: GandalfHardcore Emoji_222
+  - first:
+      213: 7243201618762153883
+    second: GandalfHardcore Emoji_223
+  - first:
+      213: -2719985858870334063
+    second: GandalfHardcore Emoji_224
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 223
+        width: 45
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fa65ffb89aff5550800000000000000
+      internalID: 6151911149973891831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 224
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9c7412e990d0ce30800000000000000
+      internalID: 4521843385221545118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 225
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba261bb881feea070800000000000000
+      internalID: 8119690066897494699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_3
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 224
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26057d8b506a9c040800000000000000
+      internalID: 4668445032252395618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_4
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 223
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 176dd279dc7b939b0800000000000000
+      internalID: -5099843009387833743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_5
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 224
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b7ee8880cf50e140800000000000000
+      internalID: 4746899287777929142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_6
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 224
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62714d0d65a617620800000000000000
+      internalID: 2770112166912857894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_7
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 224
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a2c001871305d2a0800000000000000
+      internalID: -6713456270042414425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_8
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 224
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eac499a61e9420090800000000000000
+      internalID: -8069806349789606738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_9
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 224
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 110d944945e6ebb40800000000000000
+      internalID: 5457921107963793425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_10
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 224
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64c88dd22d78493d0800000000000000
+      internalID: -3200784098371531706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_11
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 224
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc530ca05a5ba6c60800000000000000
+      internalID: 7812256224082146763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_12
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 224
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8baf07f7befb5fff0800000000000000
+      internalID: -2885206567486792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_13
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 224
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7ec3d2f91529e0e0800000000000000
+      internalID: -2240218546261733763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_14
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 223
+        width: 45
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46f86495c3664be70800000000000000
+      internalID: 9130034753968705380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_15
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 207
+        width: 45
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f39990b35cde62310800000000000000
+      internalID: 1380051767190460735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_16
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 208
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46b8c54567610e4f0800000000000000
+      internalID: -801616036194645148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_17
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 209
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c995843f995c63190800000000000000
+      internalID: -7982976024465352292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_18
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 208
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91e6262e6993c6e80800000000000000
+      internalID: -8184103102633054695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_19
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 207
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ea2698cf28388f00800000000000000
+      internalID: 1119206285281471205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_20
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 208
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b87adf9909c18f1b0800000000000000
+      internalID: -5622712727387658357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_21
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 208
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50d00354420a8f6f0800000000000000
+      internalID: -650594068514992891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_22
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 208
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26d958e718b7d3740800000000000000
+      internalID: 5133394946375916898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_23
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 208
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 083852908e5dad750800000000000000
+      internalID: 6330607418785235840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_24
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 208
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e749a92cd69b77cd0800000000000000
+      internalID: -2560373982069353346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_25
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 208
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7aec449baac981040800000000000000
+      internalID: 4618613674935111335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_26
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 208
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bc31329d7cfb6ab0800000000000000
+      internalID: -5013636143893103432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_27
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 208
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d64d0fa33ccb9b930800000000000000
+      internalID: 4159563277546869869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_28
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 208
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11f5bf7aded4e1670800000000000000
+      internalID: 8511326028897672977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_29
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 207
+        width: 45
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a22464ff519260e0800000000000000
+      internalID: -2278098620187925854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_30
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 191
+        width: 45
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18a97525613094140800000000000000
+      internalID: 4704294680170830465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_31
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 192
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a4de33b572caa880800000000000000
+      internalID: -8598846727736339292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_32
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 193
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65c5f2a9c05de2790800000000000000
+      internalID: -7552865274950624170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_33
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 192
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03744f81b1f2087c0800000000000000
+      internalID: -4071202269713643728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_34
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 191
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94709e21197564b10800000000000000
+      internalID: 1965354567992936265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_35
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 192
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4931e3c629746270800000000000000
+      internalID: 8242846425396885838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_36
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 192
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0ee7996c564eebd0800000000000000
+      internalID: -2599062572223697397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_37
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 192
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a79a96bfc6d55aad0800000000000000
+      internalID: -2691642479628146310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_38
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 192
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81ae571e7d6019ad0800000000000000
+      internalID: -2697367177547879912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_39
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 192
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 193149d3781d39410800000000000000
+      internalID: 1482759081118929809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_40
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41c7d72c1e171a9c0800000000000000
+      internalID: -3917724986391036908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_41
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 192
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 753b71d9877221bc0800000000000000
+      internalID: -3813942535444253865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_42
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 192
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0309207af112f280800000000000000
+      internalID: -9011120137093709046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_43
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 192
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52ad7be8985cc39b0800000000000000
+      internalID: -5098983483494639067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_44
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 191
+        width: 45
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deaa2808452beb650800000000000000
+      internalID: 6250629408839871213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_45
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 175
+        width: 45
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 676e852d8877248b0800000000000000
+      internalID: -5169437992739608970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_46
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 176
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7447eca8e281d17a0800000000000000
+      internalID: -6404936506874629049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_47
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 177
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6c77088b151c46a0800000000000000
+      internalID: -6463768157193012116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_48
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 176
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9aa91fae68287c030800000000000000
+      internalID: 3514921550164892329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_49
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 175
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 018e27a3c0dd31940800000000000000
+      internalID: 5265795433916196880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_50
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 176
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bca69cc25f0e5fc0800000000000000
+      internalID: -3504346611753505611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_51
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 176
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c175e5860e817dbf0800000000000000
+      internalID: -299743498094094564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_52
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 176
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ea8bbceb18b4ebc0800000000000000
+      internalID: -3754673759244809495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_53
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 176
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2efbee83c31600990800000000000000
+      internalID: -7421825274625474590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_54
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 176
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80119698a1a0d5fb0800000000000000
+      internalID: -4657555330540433144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_55
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 176
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dfa392f326d36ef0800000000000000
+      internalID: -116013715499536428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_56
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 176
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7527225571fbe2ff0800000000000000
+      internalID: -58899638175763881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_57
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 176
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4a63ec4e643c6b70800000000000000
+      internalID: 8893541012490906190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_58
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 176
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95377f27db463d080800000000000000
+      internalID: -9163870051928411303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_59
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 175
+        width: 45
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 060a4fe81add879a0800000000000000
+      internalID: -6234989998136582048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_60
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 159
+        width: 45
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67606ce23e5c195b0800000000000000
+      internalID: -5363288101688572298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_61
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 160
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 384a8328cfdeb0f40800000000000000
+      internalID: 5695907822512415875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_62
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 161
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d357c0bcacec3c900800000000000000
+      internalID: 703633337185236285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_63
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 160
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f070b088d2897ca70800000000000000
+      internalID: 8847207314316003087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_64
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 159
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6bea599de52d2130800000000000000
+      internalID: 3543530184220797804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_65
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 160
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec00a904f17a46860800000000000000
+      internalID: 7522321030285230286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_66
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 160
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4140da73514d59b90800000000000000
+      internalID: -7235644038707346412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_67
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 160
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 569e1c69241d530c0800000000000000
+      internalID: -4596537760734385819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_68
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 160
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bf8109c22b997ef0800000000000000
+      internalID: -109886142190350413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_69
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 160
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 670538a432980f970800000000000000
+      internalID: 8786673657666818166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_70
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 160
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29b3e27595a17fa40800000000000000
+      internalID: 5401815249071258514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_71
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 160
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83d9c51448003eab0800000000000000
+      internalID: -4980136194909364936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_72
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 160
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9f252aca313a61b0800000000000000
+      internalID: -5662659452895678561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_73
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 160
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ab423ae9e1533df0800000000000000
+      internalID: -201727493203145822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_74
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 159
+        width: 45
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64ae550381545b0d0800000000000000
+      internalID: -3407741572843443642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_75
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 143
+        width: 45
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d53d1258ac4a2b50800000000000000
+      internalID: 6569147292289152468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_76
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 144
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a454be2cadbda4f0800000000000000
+      internalID: -815787410268597084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_77
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 145
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6418cba2db2f6df10800000000000000
+      internalID: 2294287954471584070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_78
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 144
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff1259ec24b026db0800000000000000
+      internalID: -4800261871261900289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_79
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 143
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83533fd9a629e5a90800000000000000
+      internalID: -7323254957443697352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_80
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 144
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f139e4d57bec63f60800000000000000
+      internalID: 8013819873892143903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_81
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 144
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 571d849065ef69100800000000000000
+      internalID: 114558486020936053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_82
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 144
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b07002b9b05e855b0800000000000000
+      internalID: -5379297916884089077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_83
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 144
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7b5dc2de1b9b7280800000000000000
+      internalID: -9044464869955511427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_84
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 144
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b66768b5d97fa0840800000000000000
+      internalID: 5191233775715382891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_85
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 144
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac0e2a3cd81ec0b10800000000000000
+      internalID: 1949180737733451978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_86
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 144
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 252dd4a0fd25b2070800000000000000
+      internalID: 8082645074150543954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_87
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 144
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c7be994cfe09f950800000000000000
+      internalID: 6483229615306225606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_88
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 144
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5600bd2d2fe5458a0800000000000000
+      internalID: -6317319980281298843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_89
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 143
+        width: 45
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a73d782f457d0c80800000000000000
+      internalID: -8354892750860240985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_90
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 127
+        width: 45
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7654d96ca6d6edb0800000000000000
+      internalID: -4762883519899478406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_91
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 128
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf586d16c353b7ad0800000000000000
+      internalID: -2703508617850092037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_92
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 129
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a7d01a650ca5bff0800000000000000
+      internalID: -20921483998996573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_93
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 128
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fc34b65dd0830cd0800000000000000
+      internalID: -2593087272304493327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_94
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 127
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a306440761fb8b60800000000000000
+      internalID: 7749553008576693160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_95
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 128
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 477c443d1cb67f2a0800000000000000
+      internalID: -6703771040100333708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_96
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38347e180fdb96670800000000000000
+      internalID: 8532559809699332995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_97
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 128
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e00fe5358c06f5320800000000000000
+      internalID: 2548862327623446542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_98
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 128
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd1b3fe74f5e77e50800000000000000
+      internalID: 6807162200058474972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_99
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 128
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df5845649f6651f10800000000000000
+      internalID: 2239809610499524093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_100
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 128
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01da8fd779ff17d70800000000000000
+      internalID: 9039286953227889936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_101
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 128
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b19532ecc191ada60800000000000000
+      internalID: 7699494124451485979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_102
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 128
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc3bd0a9657c0f030800000000000000
+      internalID: 3526537682996802509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_103
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 128
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d83b882dc8ea2320800000000000000
+      internalID: 2534093708195477720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_104
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 127
+        width: 45
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe332cd3d5539c300800000000000000
+      internalID: 272807927016993775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_105
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 111
+        width: 45
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95619a328552c29b0800000000000000
+      internalID: -5103663217231980967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_106
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 112
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7181ea3996b8ab40800000000000000
+      internalID: 5451808118166094205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_107
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 113
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0146de8886f925890800000000000000
+      internalID: -7470733560531557360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_108
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 112
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e61645a22e4d41f10800000000000000
+      internalID: 2239648982547849582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_109
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 111
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f9fdbb8988917ee0800000000000000
+      internalID: -1265062303791973896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_110
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 112
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef081a6225b9f1820800000000000000
+      internalID: 2891200262932889854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_111
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 112
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52ba06130952151e0800000000000000
+      internalID: -2210944640828265691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_112
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 112
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 845c5d3c6540c4990800000000000000
+      internalID: -7400535316977302200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_113
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 112
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c48e0a9036597d00800000000000000
+      internalID: 970901961418114245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_114
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 112
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f747fb1de13f74430800000000000000
+      internalID: 3767246927012263039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_115
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 112
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df2c58a630b4429f0800000000000000
+      internalID: -494187581059775747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_116
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 112
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a06cf709e82aa12a0800000000000000
+      internalID: -6765916756977400310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_117
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 112
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c98c0186fd89b8e70800000000000000
+      internalID: 9118549955832760476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_118
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 112
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acd9f184500345d60800000000000000
+      internalID: 7877974447420841418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_119
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 111
+        width: 45
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67ecdce11ff45c880800000000000000
+      internalID: -8591372817116836234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_120
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 95
+        width: 45
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f14a9c692762705c0800000000000000
+      internalID: -4249385449802849249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_121
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 96
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c14035f87ed23c60800000000000000
+      internalID: 7796538516022772162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_122
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 97
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75589f18b328a1be0800000000000000
+      internalID: -1505747933306714793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_123
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 96
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab6f76a3021b37c00800000000000000
+      internalID: 897255502753822394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_124
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 95
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bc8f1c4d9cce80b0800000000000000
+      internalID: -5724413100382253901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_125
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 96
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 212a6c3465e1a98c0800000000000000
+      internalID: -3991844763857411566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_126
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 96
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c72067d94f0518580800000000000000
+      internalID: -8826684783125462404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_127
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 96
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f69a96fe7adcb3f0800000000000000
+      internalID: -883591188033399054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_128
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 96
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d9eb630843d11ce0800000000000000
+      internalID: -1436134499905967664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_129
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 96
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d74718e5acfef100800000000000000
+      internalID: 143830027616077785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_130
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 96
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 646378f5b8fc286b0800000000000000
+      internalID: -5295442014324181434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_131
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 96
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1150f9640d28cdf20800000000000000
+      internalID: 3448775245708592401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_132
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 96
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd7790bf8e7a7b760800000000000000
+      internalID: 7473626725730580443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_133
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 96
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1628d106f46c40af0800000000000000
+      internalID: -431001620103462303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_134
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 95
+        width: 45
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 687c26923b2534bf0800000000000000
+      internalID: -341338217303062650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_135
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 79
+        width: 45
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddc09c70ceb2247a0800000000000000
+      internalID: -6394500228169790243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_136
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 80
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c085af82bf6bcf20800000000000000
+      internalID: 3443969152759726272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_137
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 81
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3749583e4276aba90800000000000000
+      internalID: -7297406838066801549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_138
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 80
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff643c60bfbbf1e70800000000000000
+      internalID: 9088189259881596671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_139
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 79
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db1a494832c1e26b0800000000000000
+      internalID: -5319283171004210755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_140
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 80
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcc8a09044269b730800000000000000
+      internalID: 4015348587126492365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_141
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 80
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d22e2de50d3431a0800000000000000
+      internalID: -6830767639150845224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_142
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 80
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87f4c8de536a43000800000000000000
+      internalID: 14819449337827192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_143
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 80
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be3ee9135152a4f30800000000000000
+      internalID: 4560498345623086059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_144
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 80
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 569991b6277dbc070800000000000000
+      internalID: 8127826838943275365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_145
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 80
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43491b2cca309a7c0800000000000000
+      internalID: -4059709548562115532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_146
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 80
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a289dcdb5fe4ce00800000000000000
+      internalID: 1064238589792584353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_147
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 80
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 684745c96ec3abc10800000000000000
+      internalID: 2070033939893089414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_148
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 80
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3450517cd0aa3ea80800000000000000
+      internalID: -8438714300610837181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_149
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 79
+        width: 45
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d909d3a27e500290800000000000000
+      internalID: -7926231497703880238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_150
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 63
+        width: 45
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 305cb80d243118010800000000000000
+      internalID: 1189252954290111747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_151
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 64
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90ae9372ff7bea640800000000000000
+      internalID: 5093210535105260041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_152
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 65
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e11dd939c7fc8e780800000000000000
+      internalID: -8653438550032920290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_153
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 64
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4c5c8c01fc6d07d0800000000000000
+      internalID: -2950582398304363442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_154
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 63
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbd96695e07ff0ce0800000000000000
+      internalID: -1436658115106398785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_155
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 64
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54b7f9ed49c4ce410800000000000000
+      internalID: 1507664177536138053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_156
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 64
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 600d42cb91bc83bf0800000000000000
+      internalID: -344302060102692858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_157
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 64
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c940d5271c1bdb9e0800000000000000
+      internalID: -1603930447868525412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_158
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 64
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1de6ae0d1d77ece30800000000000000
+      internalID: 4525686418590822097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_159
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 64
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67cb3df6e02751ed0800000000000000
+      internalID: -2443921816447370122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_160
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 64
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80540a05e19c1afd0800000000000000
+      internalID: -2332361999962323704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_161
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 64
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b000f5e8d4f234020800000000000000
+      internalID: 2324753842800885771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_162
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 64
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d3ddb0537d9386f0800000000000000
+      internalID: -683529599828765736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_163
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 64
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a65be1a577e5424e0800000000000000
+      internalID: -2007375667194317462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_164
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 63
+        width: 45
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6c9f60d1cd17bb60800000000000000
+      internalID: 7761705201059208299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_165
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 47
+        width: 45
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eeb65ab210609b4b0800000000000000
+      internalID: -5424297674094056466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_166
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 48
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e472b0a845ccc320800000000000000
+      internalID: 2579653602300818657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_167
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 49
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd52785d2ddb5b2c0800000000000000
+      internalID: -4416415146343717412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_168
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 48
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38bf2e0eb4959a5c0800000000000000
+      internalID: -4203730594743256189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_169
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 47
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbd2f5cfa38b35ed0800000000000000
+      internalID: -2426393210740855365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_170
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 48
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfcb52f66571bb5e0800000000000000
+      internalID: -1892893558379791108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_171
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 48
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 535d0d7c8fda20f40800000000000000
+      internalID: 5693304162965574965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_172
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 48
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7321c4d4b5a6bbd30800000000000000
+      internalID: 4448265997329895991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_173
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 48
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a572360914c3f2630800000000000000
+      internalID: 3904405654246467418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_174
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 48
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d8e566e63c3dca40800000000000000
+      internalID: 5390030535523690704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_175
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 48
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9377d415f469f370800000000000000
+      internalID: 8356821587342095262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_176
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 48
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd0baef663b930af0800000000000000
+      internalID: -431330481189244705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_177
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 48
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c682d4261f190230800000000000000
+      internalID: 3605447156654311106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_178
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 48
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76e4ae1bc04595d20800000000000000
+      internalID: 3267735418135268967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_179
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 47
+        width: 45
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b93860177129fbdb0800000000000000
+      internalID: -4773936450611280997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_180
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 31
+        width: 45
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5049126dca0e11b0800000000000000
+      internalID: -5684093802464591778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_181
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 32
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 684d30e4b32dd8f30800000000000000
+      internalID: 4579547548259439750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_182
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 33
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cca0692b3b7da54b0800000000000000
+      internalID: -5450807232183268660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_183
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 32
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1380c552629b00c80800000000000000
+      internalID: -8358477334912956367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_184
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 31
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7c8878dd93a4b2e0800000000000000
+      internalID: -2110882426992948097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_185
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 32
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a696ad749fb45f10800000000000000
+      internalID: 2257639957703595682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_186
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 32
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deb489486d4fe6070800000000000000
+      internalID: 8101681981870853101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_187
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 32
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8537db582e6e43440800000000000000
+      internalID: 4914806953948836696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_188
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 32
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 416353bc264609f40800000000000000
+      internalID: 5733192701121476116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_189
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 32
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdf36af8d5e6324c0800000000000000
+      internalID: -4313482669969752101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_190
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 32
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 388d4d773e7421f50800000000000000
+      internalID: 6850617025477531779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_191
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 32
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b63a6da3023e39c0800000000000000
+      internalID: -3945661232154265927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_192
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 32
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5562b3b3ea1d02820800000000000000
+      internalID: 2891541507020105301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_193
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 32
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d36b1e69347df3e0800000000000000
+      internalID: -2018329267982867501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_194
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 31
+        width: 45
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a755c09f7ff415210800000000000000
+      internalID: 1319924092250117498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_195
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 15
+        width: 45
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50529d3ce47f92350800000000000000
+      internalID: 5992592696858453253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_196
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 16
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c18201539b6cc030800000000000000
+      internalID: 3516303689532998088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_197
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 17
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 399006a19039d9410800000000000000
+      internalID: 1485505119408621971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_198
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 16
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d81fa11709229c1f0800000000000000
+      internalID: -1024249436481850995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_199
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 15
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a32726af26b62b090800000000000000
+      internalID: -8020229913541709254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_200
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 16
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4159d13b750c02cb0800000000000000
+      internalID: -4890697712424610540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_201
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 16
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca288994cee5f1e50800000000000000
+      internalID: 6782243932783280812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_202
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 16
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bece721d176cc7f0800000000000000
+      internalID: -590984076530364744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_203
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 16
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 783cb74ea66793380800000000000000
+      internalID: -8991024979596557433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_204
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 16
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 544c56e09f840d0d0800000000000000
+      internalID: -3400137484139117499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_205
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 16
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4903acd01e1c6d730800000000000000
+      internalID: 4023616489445273748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_206
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 16
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72659adc1e411b600800000000000000
+      internalID: 482189595155977767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_207
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 16
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6499e3d90824f53d0800000000000000
+      internalID: -3215778488757872314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_208
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 16
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb1686f5f0c470f10800000000000000
+      internalID: 2235839368921637311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_209
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 15
+        width: 45
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9055b7992e950ce00800000000000000
+      internalID: 1062948341831914761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_210
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 0
+        width: 45
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b46cb5fd41db1c50800000000000000
+      internalID: 6637128608626009271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_211
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 002a3ca084b6c1270800000000000000
+      internalID: 8222564976834093568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_212
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 1
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 013e374049603c930800000000000000
+      internalID: 4162177713420100368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_213
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 0
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1872b6cb11db44200800000000000000
+      internalID: 163463370365413249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_214
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10a52747e7655cce0800000000000000
+      internalID: -1385606209227040255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_215
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 0
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf2cbd3be3b7bc9a0800000000000000
+      internalID: -6211735751791754501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_216
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21d96e275a9913b30800000000000000
+      internalID: 4265359257972940050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_217
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96b7ddbe4d7b0fd70800000000000000
+      internalID: 9074955374269660009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_218
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88d5ab482abb1d870800000000000000
+      internalID: 8705945861369781640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_219
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 0
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07095e92eff6afc20800000000000000
+      internalID: 3241026019261780080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_220
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b04523f008a784c30800000000000000
+      internalID: 4343856531028202507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_221
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 0
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d750964d4487a770800000000000000
+      internalID: 8622005479055316952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_222
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 0
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05f3c3f47bc152570800000000000000
+      internalID: 8441184650209804112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_223
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9f3ad20f75058460800000000000000
+      internalID: 7243201618762153883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GandalfHardcore Emoji_224
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 45
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19da2ffb54ba04ad0800000000000000
+      internalID: -2719985858870334063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      GandalfHardcore Emoji_0: 6151911149973891831
+      GandalfHardcore Emoji_1: 4521843385221545118
+      GandalfHardcore Emoji_10: -3200784098371531706
+      GandalfHardcore Emoji_100: 9039286953227889936
+      GandalfHardcore Emoji_101: 7699494124451485979
+      GandalfHardcore Emoji_102: 3526537682996802509
+      GandalfHardcore Emoji_103: 2534093708195477720
+      GandalfHardcore Emoji_104: 272807927016993775
+      GandalfHardcore Emoji_105: -5103663217231980967
+      GandalfHardcore Emoji_106: 5451808118166094205
+      GandalfHardcore Emoji_107: -7470733560531557360
+      GandalfHardcore Emoji_108: 2239648982547849582
+      GandalfHardcore Emoji_109: -1265062303791973896
+      GandalfHardcore Emoji_11: 7812256224082146763
+      GandalfHardcore Emoji_110: 2891200262932889854
+      GandalfHardcore Emoji_111: -2210944640828265691
+      GandalfHardcore Emoji_112: -7400535316977302200
+      GandalfHardcore Emoji_113: 970901961418114245
+      GandalfHardcore Emoji_114: 3767246927012263039
+      GandalfHardcore Emoji_115: -494187581059775747
+      GandalfHardcore Emoji_116: -6765916756977400310
+      GandalfHardcore Emoji_117: 9118549955832760476
+      GandalfHardcore Emoji_118: 7877974447420841418
+      GandalfHardcore Emoji_119: -8591372817116836234
+      GandalfHardcore Emoji_12: -2885206567486792
+      GandalfHardcore Emoji_120: -4249385449802849249
+      GandalfHardcore Emoji_121: 7796538516022772162
+      GandalfHardcore Emoji_122: -1505747933306714793
+      GandalfHardcore Emoji_123: 897255502753822394
+      GandalfHardcore Emoji_124: -5724413100382253901
+      GandalfHardcore Emoji_125: -3991844763857411566
+      GandalfHardcore Emoji_126: -8826684783125462404
+      GandalfHardcore Emoji_127: -883591188033399054
+      GandalfHardcore Emoji_128: -1436134499905967664
+      GandalfHardcore Emoji_129: 143830027616077785
+      GandalfHardcore Emoji_13: -2240218546261733763
+      GandalfHardcore Emoji_130: -5295442014324181434
+      GandalfHardcore Emoji_131: 3448775245708592401
+      GandalfHardcore Emoji_132: 7473626725730580443
+      GandalfHardcore Emoji_133: -431001620103462303
+      GandalfHardcore Emoji_134: -341338217303062650
+      GandalfHardcore Emoji_135: -6394500228169790243
+      GandalfHardcore Emoji_136: 3443969152759726272
+      GandalfHardcore Emoji_137: -7297406838066801549
+      GandalfHardcore Emoji_138: 9088189259881596671
+      GandalfHardcore Emoji_139: -5319283171004210755
+      GandalfHardcore Emoji_14: 9130034753968705380
+      GandalfHardcore Emoji_140: 4015348587126492365
+      GandalfHardcore Emoji_141: -6830767639150845224
+      GandalfHardcore Emoji_142: 14819449337827192
+      GandalfHardcore Emoji_143: 4560498345623086059
+      GandalfHardcore Emoji_144: 8127826838943275365
+      GandalfHardcore Emoji_145: -4059709548562115532
+      GandalfHardcore Emoji_146: 1064238589792584353
+      GandalfHardcore Emoji_147: 2070033939893089414
+      GandalfHardcore Emoji_148: -8438714300610837181
+      GandalfHardcore Emoji_149: -7926231497703880238
+      GandalfHardcore Emoji_15: 1380051767190460735
+      GandalfHardcore Emoji_150: 1189252954290111747
+      GandalfHardcore Emoji_151: 5093210535105260041
+      GandalfHardcore Emoji_152: -8653438550032920290
+      GandalfHardcore Emoji_153: -2950582398304363442
+      GandalfHardcore Emoji_154: -1436658115106398785
+      GandalfHardcore Emoji_155: 1507664177536138053
+      GandalfHardcore Emoji_156: -344302060102692858
+      GandalfHardcore Emoji_157: -1603930447868525412
+      GandalfHardcore Emoji_158: 4525686418590822097
+      GandalfHardcore Emoji_159: -2443921816447370122
+      GandalfHardcore Emoji_16: -801616036194645148
+      GandalfHardcore Emoji_160: -2332361999962323704
+      GandalfHardcore Emoji_161: 2324753842800885771
+      GandalfHardcore Emoji_162: -683529599828765736
+      GandalfHardcore Emoji_163: -2007375667194317462
+      GandalfHardcore Emoji_164: 7761705201059208299
+      GandalfHardcore Emoji_165: -5424297674094056466
+      GandalfHardcore Emoji_166: 2579653602300818657
+      GandalfHardcore Emoji_167: -4416415146343717412
+      GandalfHardcore Emoji_168: -4203730594743256189
+      GandalfHardcore Emoji_169: -2426393210740855365
+      GandalfHardcore Emoji_17: -7982976024465352292
+      GandalfHardcore Emoji_170: -1892893558379791108
+      GandalfHardcore Emoji_171: 5693304162965574965
+      GandalfHardcore Emoji_172: 4448265997329895991
+      GandalfHardcore Emoji_173: 3904405654246467418
+      GandalfHardcore Emoji_174: 5390030535523690704
+      GandalfHardcore Emoji_175: 8356821587342095262
+      GandalfHardcore Emoji_176: -431330481189244705
+      GandalfHardcore Emoji_177: 3605447156654311106
+      GandalfHardcore Emoji_178: 3267735418135268967
+      GandalfHardcore Emoji_179: -4773936450611280997
+      GandalfHardcore Emoji_18: -8184103102633054695
+      GandalfHardcore Emoji_180: -5684093802464591778
+      GandalfHardcore Emoji_181: 4579547548259439750
+      GandalfHardcore Emoji_182: -5450807232183268660
+      GandalfHardcore Emoji_183: -8358477334912956367
+      GandalfHardcore Emoji_184: -2110882426992948097
+      GandalfHardcore Emoji_185: 2257639957703595682
+      GandalfHardcore Emoji_186: 8101681981870853101
+      GandalfHardcore Emoji_187: 4914806953948836696
+      GandalfHardcore Emoji_188: 5733192701121476116
+      GandalfHardcore Emoji_189: -4313482669969752101
+      GandalfHardcore Emoji_19: 1119206285281471205
+      GandalfHardcore Emoji_190: 6850617025477531779
+      GandalfHardcore Emoji_191: -3945661232154265927
+      GandalfHardcore Emoji_192: 2891541507020105301
+      GandalfHardcore Emoji_193: -2018329267982867501
+      GandalfHardcore Emoji_194: 1319924092250117498
+      GandalfHardcore Emoji_195: 5992592696858453253
+      GandalfHardcore Emoji_196: 3516303689532998088
+      GandalfHardcore Emoji_197: 1485505119408621971
+      GandalfHardcore Emoji_198: -1024249436481850995
+      GandalfHardcore Emoji_199: -8020229913541709254
+      GandalfHardcore Emoji_2: 8119690066897494699
+      GandalfHardcore Emoji_20: -5622712727387658357
+      GandalfHardcore Emoji_200: -4890697712424610540
+      GandalfHardcore Emoji_201: 6782243932783280812
+      GandalfHardcore Emoji_202: -590984076530364744
+      GandalfHardcore Emoji_203: -8991024979596557433
+      GandalfHardcore Emoji_204: -3400137484139117499
+      GandalfHardcore Emoji_205: 4023616489445273748
+      GandalfHardcore Emoji_206: 482189595155977767
+      GandalfHardcore Emoji_207: -3215778488757872314
+      GandalfHardcore Emoji_208: 2235839368921637311
+      GandalfHardcore Emoji_209: 1062948341831914761
+      GandalfHardcore Emoji_21: -650594068514992891
+      GandalfHardcore Emoji_210: 6637128608626009271
+      GandalfHardcore Emoji_211: 8222564976834093568
+      GandalfHardcore Emoji_212: 4162177713420100368
+      GandalfHardcore Emoji_213: 163463370365413249
+      GandalfHardcore Emoji_214: -1385606209227040255
+      GandalfHardcore Emoji_215: -6211735751791754501
+      GandalfHardcore Emoji_216: 4265359257972940050
+      GandalfHardcore Emoji_217: 9074955374269660009
+      GandalfHardcore Emoji_218: 8705945861369781640
+      GandalfHardcore Emoji_219: 3241026019261780080
+      GandalfHardcore Emoji_22: 5133394946375916898
+      GandalfHardcore Emoji_220: 4343856531028202507
+      GandalfHardcore Emoji_221: 8622005479055316952
+      GandalfHardcore Emoji_222: 8441184650209804112
+      GandalfHardcore Emoji_223: 7243201618762153883
+      GandalfHardcore Emoji_224: -2719985858870334063
+      GandalfHardcore Emoji_23: 6330607418785235840
+      GandalfHardcore Emoji_24: -2560373982069353346
+      GandalfHardcore Emoji_25: 4618613674935111335
+      GandalfHardcore Emoji_26: -5013636143893103432
+      GandalfHardcore Emoji_27: 4159563277546869869
+      GandalfHardcore Emoji_28: 8511326028897672977
+      GandalfHardcore Emoji_29: -2278098620187925854
+      GandalfHardcore Emoji_3: 4668445032252395618
+      GandalfHardcore Emoji_30: 4704294680170830465
+      GandalfHardcore Emoji_31: -8598846727736339292
+      GandalfHardcore Emoji_32: -7552865274950624170
+      GandalfHardcore Emoji_33: -4071202269713643728
+      GandalfHardcore Emoji_34: 1965354567992936265
+      GandalfHardcore Emoji_35: 8242846425396885838
+      GandalfHardcore Emoji_36: -2599062572223697397
+      GandalfHardcore Emoji_37: -2691642479628146310
+      GandalfHardcore Emoji_38: -2697367177547879912
+      GandalfHardcore Emoji_39: 1482759081118929809
+      GandalfHardcore Emoji_4: -5099843009387833743
+      GandalfHardcore Emoji_40: -3917724986391036908
+      GandalfHardcore Emoji_41: -3813942535444253865
+      GandalfHardcore Emoji_42: -9011120137093709046
+      GandalfHardcore Emoji_43: -5098983483494639067
+      GandalfHardcore Emoji_44: 6250629408839871213
+      GandalfHardcore Emoji_45: -5169437992739608970
+      GandalfHardcore Emoji_46: -6404936506874629049
+      GandalfHardcore Emoji_47: -6463768157193012116
+      GandalfHardcore Emoji_48: 3514921550164892329
+      GandalfHardcore Emoji_49: 5265795433916196880
+      GandalfHardcore Emoji_5: 4746899287777929142
+      GandalfHardcore Emoji_50: -3504346611753505611
+      GandalfHardcore Emoji_51: -299743498094094564
+      GandalfHardcore Emoji_52: -3754673759244809495
+      GandalfHardcore Emoji_53: -7421825274625474590
+      GandalfHardcore Emoji_54: -4657555330540433144
+      GandalfHardcore Emoji_55: -116013715499536428
+      GandalfHardcore Emoji_56: -58899638175763881
+      GandalfHardcore Emoji_57: 8893541012490906190
+      GandalfHardcore Emoji_58: -9163870051928411303
+      GandalfHardcore Emoji_59: -6234989998136582048
+      GandalfHardcore Emoji_6: 2770112166912857894
+      GandalfHardcore Emoji_60: -5363288101688572298
+      GandalfHardcore Emoji_61: 5695907822512415875
+      GandalfHardcore Emoji_62: 703633337185236285
+      GandalfHardcore Emoji_63: 8847207314316003087
+      GandalfHardcore Emoji_64: 3543530184220797804
+      GandalfHardcore Emoji_65: 7522321030285230286
+      GandalfHardcore Emoji_66: -7235644038707346412
+      GandalfHardcore Emoji_67: -4596537760734385819
+      GandalfHardcore Emoji_68: -109886142190350413
+      GandalfHardcore Emoji_69: 8786673657666818166
+      GandalfHardcore Emoji_7: -6713456270042414425
+      GandalfHardcore Emoji_70: 5401815249071258514
+      GandalfHardcore Emoji_71: -4980136194909364936
+      GandalfHardcore Emoji_72: -5662659452895678561
+      GandalfHardcore Emoji_73: -201727493203145822
+      GandalfHardcore Emoji_74: -3407741572843443642
+      GandalfHardcore Emoji_75: 6569147292289152468
+      GandalfHardcore Emoji_76: -815787410268597084
+      GandalfHardcore Emoji_77: 2294287954471584070
+      GandalfHardcore Emoji_78: -4800261871261900289
+      GandalfHardcore Emoji_79: -7323254957443697352
+      GandalfHardcore Emoji_8: -8069806349789606738
+      GandalfHardcore Emoji_80: 8013819873892143903
+      GandalfHardcore Emoji_81: 114558486020936053
+      GandalfHardcore Emoji_82: -5379297916884089077
+      GandalfHardcore Emoji_83: -9044464869955511427
+      GandalfHardcore Emoji_84: 5191233775715382891
+      GandalfHardcore Emoji_85: 1949180737733451978
+      GandalfHardcore Emoji_86: 8082645074150543954
+      GandalfHardcore Emoji_87: 6483229615306225606
+      GandalfHardcore Emoji_88: -6317319980281298843
+      GandalfHardcore Emoji_89: -8354892750860240985
+      GandalfHardcore Emoji_9: 5457921107963793425
+      GandalfHardcore Emoji_90: -4762883519899478406
+      GandalfHardcore Emoji_91: -2703508617850092037
+      GandalfHardcore Emoji_92: -20921483998996573
+      GandalfHardcore Emoji_93: -2593087272304493327
+      GandalfHardcore Emoji_94: 7749553008576693160
+      GandalfHardcore Emoji_95: -6703771040100333708
+      GandalfHardcore Emoji_96: 8532559809699332995
+      GandalfHardcore Emoji_97: 2548862327623446542
+      GandalfHardcore Emoji_98: 6807162200058474972
+      GandalfHardcore Emoji_99: 2239809610499524093
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

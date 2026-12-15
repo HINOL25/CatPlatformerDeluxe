@@ -1,0 +1,201 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8397750491518210404
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7621779711357490865}
+  - component: {fileID: 6447609025891691845}
+  - component: {fileID: 6880833663852687106}
+  - component: {fileID: 6420766136703709419}
+  - component: {fileID: 7950323502424067821}
+  - component: {fileID: 6003400749667085317}
+  - component: {fileID: 8025992816079633558}
+  - component: {fileID: 372657544421244651}
+  - component: {fileID: 652689280543998483}
+  m_Layer: 0
+  m_Name: GameSystemsUI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7621779711357490865
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8397750491518210404}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6447609025891691845
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8397750491518210404}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce7206e752877ee40a1c334615cb9794, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CoopHUD
+  player1: {fileID: 0}
+  player2: {fileID: 0}
+  player1Title: P1 KURO
+  player2Title: P2 SHIRO
+  showControlsFooter: 1
+  canvasSortingOrder: 10
+  healthBarColor: {r: 0.92, g: 0.28, b: 0.34, a: 1}
+  staminaBarColor: {r: 0.28, g: 0.82, b: 0.95, a: 1}
+  panelBgColor: {r: 0.08, g: 0.09, b: 0.12, a: 0.72}
+--- !u!114 &6880833663852687106
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8397750491518210404}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d0df5fbbe7f94845b46fb46a4e197ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PauseMenuController
+  pauseKey: 60
+  canvasSortingOrder: 25
+  isPaused: 0
+--- !u!114 &6420766136703709419
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8397750491518210404}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 406cd80cdee01264eb351648edd00357, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitstopManager
+  enableHitstop: 1
+  playerDamageHitstop: 0.065
+  enemyHitHitstop: 0.045
+  hitstopTimeScale: 0
+--- !u!114 &7950323502424067821
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8397750491518210404}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31c14c79f13761947912f7ad51aec415, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  masterVolume: 0.85
+  sfxVolume: 0.85
+  musicVolume: 0.55
+  useProceduralFallbackSfx: 1
+  sfxChannelCount: 12
+  musicCrossfadeDuration: 1.2
+  explorationMusic: {fileID: 0}
+  bossMusic: {fileID: 0}
+  playExplorationMusicOnStart: 1
+  sfxJump: {fileID: 0}
+  sfxDoubleJump: {fileID: 0}
+  sfxWallJump: {fileID: 0}
+  sfxDash: {fileID: 0}
+  sfxLand: {fileID: 0}
+  sfxBowRelease: {fileID: 0}
+  sfxArrowStick: {fileID: 0}
+  sfxArrowDeflect: {fileID: 0}
+  sfxArrowReflect: {fileID: 0}
+  sfxPlayerDamage: {fileID: 0}
+  sfxPlayerDowned: {fileID: 0}
+  sfxPlayerRevive: {fileID: 0}
+  sfxCheckpointActivate: {fileID: 0}
+  sfxEnemyHit: {fileID: 0}
+  sfxEnemyDie: {fileID: 0}
+  sfxShieldBlock: {fileID: 0}
+  sfxBreakableWallSmash: {fileID: 0}
+  sfxJumpPadBounce: {fileID: 0}
+  sfxLeverToggle: {fileID: 0}
+  sfxMirrorRotate: {fileID: 0}
+  sfxTriggerActivate: {fileID: 0}
+  sfxCoinPickup: {fileID: 0}
+  sfxAbilityUnlock: {fileID: 0}
+  sfxWindGust: {fileID: 0}
+  sfxUiClick: {fileID: 0}
+--- !u!114 &6003400749667085317
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8397750491518210404}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 127753d3d97d9a64ba9328bfbf592efb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MainMenuController
+  showMenuOnStart: 1
+  canvasSortingOrder: 45
+--- !u!114 &8025992816079633558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8397750491518210404}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6d7b1d5dd14264468667709e4f55472, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossHealthBarUI
+--- !u!114 &372657544421244651
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8397750491518210404}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e600834f1f6e6f4aaf4340e7b8b42fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoloDevTester
+  allowInReleaseBuilds: 0
+  startInSoloDevMode: 0
+  partnerFollowSpeed: 6.5
+  partnerWarpDistance: 7.5
+  soloModeActive: 0
+  activePlayerNumber: 1
+  partnerAutoFollow: 0
+  syncBothPlayers: 0
+  godModeActive: 0
+--- !u!114 &652689280543998483
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8397750491518210404}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9e38b6878e88b9498fef64d0d4f1715, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorldMapUI
+  toggleMapKey: 27
+  canvasSortingOrder: 32
+  customMapBackground: {fileID: 0}

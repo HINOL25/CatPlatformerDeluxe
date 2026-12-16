@@ -69,14 +69,24 @@ public class AbilityShrine : MonoBehaviour, IInteractable
         {
             if (requireBothPlayersNearby && !AreAllPlayersInRange())
             {
-                return "Czekaj na partnera! (Oboje w zasięgu)";
+                return L.Get("prompt.wait_partner");
             }
-            return $"Unlock {abilityToUnlock}";
+            return L.Format("prompt.unlock", FormatAbilityLocalized(abilityToUnlock));
         }
     }
 
     public bool RequireBothPlayersNearby => requireBothPlayersNearby;
     public float BothPlayersRange => bothPlayersRange;
+    public bool HasBeenUsed => _hasBeenUsed;
+
+    /// <summary>
+    /// Oznacza kapliczkę jako już aktywowaną podczas wczytywania zapisu JSON (bez dźwięku i banera).
+    /// </summary>
+    public void MarkUsedFromSave()
+    {
+        _hasBeenUsed = true;
+        UpdateVisual();
+    }
 
     /// <summary>
     /// Sprawdza, czy wszyscy aktywni gracze na scenie znajdują się wewnątrz promienia 'bothPlayersRange'.
@@ -121,6 +131,7 @@ public class AbilityShrine : MonoBehaviour, IInteractable
 
     public void Interact(PlayerController player)
     {
+        if (!CoopNet.IsAuthoritative) return;
         if (!CanInteract(player) || player == null)
         {
             return;
@@ -149,7 +160,15 @@ public class AbilityShrine : MonoBehaviour, IInteractable
         _hasBeenUsed = true;
         UpdateVisual();
         AudioManager.Play(SfxType.AbilityUnlock);
+        GameBannerUI.ShowBanner(L.Format("banner.ability_unlocked_title", FormatAbilityLocalized(abilityToUnlock)), L.Get("banner.ability_unlocked_sub"), new Color(0.38f, 0.92f, 1f, 1f), 3.0f);
         onShrineUsed?.Invoke(player);
+        CoopNet.BroadcastEvent(CoopNetEvent.Create(CoopNetEventKind.ShrineClaimed, SaveGameManager.GetPersistentId(transform), (int)abilityToUnlock));
+        SaveGameManager.NotifyShrineClaimed(this);
+    }
+
+    private static string FormatAbilityLocalized(ShrineAbility ability)
+    {
+        return L.Get($"ability.{ability}");
     }
 
     private void OnTriggerEnter2D(Collider2D other)

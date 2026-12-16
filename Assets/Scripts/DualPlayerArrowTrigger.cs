@@ -78,6 +78,25 @@ public class DualPlayerArrowTrigger : MonoBehaviour
     public bool Player1HasHit => player1HasHit;
     public bool Player2HasHit => player2HasHit;
 
+    /// <summary>
+    /// Odtwarza stan kooperacyjnej tarczy strzeleckiej z pliku JSON (bez nadpisywania niezależnie zapisanych drzwi).
+    /// </summary>
+    public void RestoreStateFromSave(bool activated, bool p1Hit, bool p2Hit)
+    {
+        isActivated = activated;
+        player1HasHit = p1Hit;
+        player2HasHit = p2Hit;
+        if (visualRenderer != null)
+        {
+            if (isActivated) visualRenderer.color = activatedColor;
+            else if (player1HasHit) visualRenderer.color = player1OnlyColor;
+            else if (player2HasHit) visualRenderer.color = player2OnlyColor;
+            else visualRenderer.color = idleColor;
+        }
+        if (player1Indicator != null) player1Indicator.color = player1HasHit ? activatedColor : idleColor;
+        if (player2Indicator != null) player2Indicator.color = player2HasHit ? activatedColor : idleColor;
+    }
+
     private void Reset()
     {
         visualRenderer = GetComponent<SpriteRenderer>();

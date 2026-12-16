@@ -149,7 +149,7 @@ public class BreakableWall : MonoBehaviour, IDamageable
     /// </summary>
     public void Break()
     {
-        if (_isBroken) return;
+        if (!CoopNet.IsAuthoritative || _isBroken) return;
         _isBroken = true;
 
         Color debrisColor = visualRenderer != null ? visualRenderer.color : wallColor;
@@ -167,6 +167,8 @@ public class BreakableWall : MonoBehaviour, IDamageable
 
         AudioManager.Play(SfxType.BreakableWallSmash);
         onBroken?.Invoke();
+        CoopNet.BroadcastEvent(CoopNetEvent.Create(CoopNetEventKind.WallBroken, SaveGameManager.GetPersistentId(transform)));
+        SaveGameManager.NotifyWallBroken(this);
 
         if (disableInsteadOfDestroy)
         {
@@ -176,6 +178,15 @@ public class BreakableWall : MonoBehaviour, IDamageable
         {
             Destroy(gameObject);
         }
+    }
+
+    /// <summary>
+    /// Przywraca stan rozbitej ściany podczas wczytywania zapisu JSON (bez cząsteczek i dźwięku).
+    /// </summary>
+    public void MarkBrokenFromSave()
+    {
+        _isBroken = true;
+        gameObject.SetActive(false);
     }
 
     /// <summary>

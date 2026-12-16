@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Rendering.Universal;
 
 /// <summary>
 /// Boss Polarności: Chimera Zmierzchu (Twin-Phase Chimera — Opcja C).
@@ -139,6 +140,22 @@ public class TwinPhaseBoss : MonoBehaviour, IDamageable
     public bool IsEncounterActive => encounterActive;
     public bool IsDefeated => isDefeated;
     public BossPolarity ActivePolarity => activePolarity;
+    public VerticalDoor EntranceGate => entranceGate;
+
+    /// <summary>
+    /// Przywraca stan pokonanego bossa przy wczytywaniu zapisu JSON (bez ponownego zrzucania monet i bez efektów śmierci).
+    /// </summary>
+    public void MarkDefeatedFromSave()
+    {
+        isDefeated = true;
+        encounterActive = false;
+        ClearSpawnedHazards();
+        BossHealthBarUI.Hide();
+        if (entranceGate != null) entranceGate.SetStateImmediate(true);
+        onBossDefeated?.Invoke();
+        if (_collider != null) _collider.enabled = false;
+        gameObject.SetActive(false);
+    }
 
     private void Awake()
     {
@@ -250,6 +267,15 @@ public class TwinPhaseBoss : MonoBehaviour, IDamageable
     // Cykl życia walki (Start / Reset / Śmierć)
     // -------------------------------------------------------------------------
 
+    private string ResolveBossDisplayName()
+    {
+        if (!string.IsNullOrEmpty(bossDisplayName) && bossDisplayName != "TWIN-PHASE CHIMERA")
+        {
+            return bossDisplayName;
+        }
+        return L.Get("boss.chimera_name");
+    }
+
     public void StartEncounter()
     {
         if (encounterActive || isDefeated) return;
@@ -268,7 +294,7 @@ public class TwinPhaseBoss : MonoBehaviour, IDamageable
             entranceGate.Close();
         }
 
-        BossHealthBarUI.Show(bossDisplayName, currentHealth, maxHealth);
+        BossHealthBarUI.Show(ResolveBossDisplayName(), currentHealth, maxHealth);
         SyncPolarityVisuals();
         AudioManager.PlayBossMusic();
         CoopSplitScreenCamera.TriggerShake(0.28f, 0.25f);
@@ -394,6 +420,7 @@ public class TwinPhaseBoss : MonoBehaviour, IDamageable
 
     private void DefeatBoss()
     {
+        if (!CoopNet.IsAuthoritative) return;
         isDefeated = true;
         encounterActive = false;
 
@@ -417,11 +444,18 @@ public class TwinPhaseBoss : MonoBehaviour, IDamageable
             entranceGate.Open();
         }
 
+        // Nagroda za pierwsze pokonanie bossa: fontanna 10 WispCoinów + baner + auto-zapis!
+        CoinPickup.SpawnDroppedCoins(transform.position, 10);
+        GameBannerUI.ShowBanner(L.Format("boss.defeated_title", ResolveBossDisplayName()), L.Get("boss.defeated_sub"), new Color(1f, 0.78f, 0.30f, 1f), 3.4f);
+
         AudioManager.PlayExplorationMusic();
         onBossDefeated?.Invoke();
 
         if (_collider != null) _collider.enabled = false;
         gameObject.SetActive(false);
+
+        CoopNet.BroadcastEvent(CoopNetEvent.Create(CoopNetEventKind.BossDefeated, SaveGameManager.GetPersistentId(transform)));
+        SaveGameManager.NotifyBossDefeated(this);
     }
 
     // -------------------------------------------------------------------------
@@ -615,7 +649,9 @@ public class TwinPhaseBoss : MonoBehaviour, IDamageable
         auraObj.transform.localScale = new Vector3(1.55f, 1.55f, 1f);
         _auraRingRenderer = auraObj.AddComponent<SpriteRenderer>();
         _auraRingRenderer.sprite = CreateRingSprite();
-        _auraRingRenderer.sortingOrder = _spriteRenderer != null ? _spriteRenderer.sortingOrder + 1 : 4;
+        // Unlit HDR ponad DarknessMask (35), dzięki czemu kolor tarczy Kuro/Shiro świeci wyraźnie w mrocznej arenie!
+        _auraRingRenderer.sharedMaterial = GameParticlesUtility.GetSharedParticleMaterial();
+        _auraRingRenderer.sortingOrder = 39;
     }
 
     private void SyncPolarityVisuals()
@@ -623,19 +659,55 @@ public class TwinPhaseBoss : MonoBehaviour, IDamageable
         Color col = GetActivePolarityColor();
         if (_auraRingRenderer != null)
         {
-            _auraRingRenderer.color = new Color(col.r, col.g, col.b, 0.85f);
+            Color hdr = col * 1.55f;
+            hdr.a = 0.92f;
+            _auraRingRenderer.color = hdr;
+        }
+
+        // Dynamicznie barwimy światło Point Light 2D na Bossie (błękit dla Kuro, złoto dla Shiro)!
+        Light2D bossLight = GetComponentInChildren<Light2D>();
+        if (bossLight != null)
+        {
+            bossLight.color = col;
         }
 
         if (encounterActive)
         {
+            StartCoroutine(SpawnPolarityShockwaveRoutine(col));
             string label = activePolarity == BossPolarity.Kuro_Player1
-                ? "SHIELD: KURO (P1) CAN ATTACK!"
-                : "SHIELD: SHIRO (P2) CAN ATTACK!";
+                ? L.Get("boss.polarity_kuro")
+                : L.Get("boss.polarity_shiro");
             Color badgeCol = activePolarity == BossPolarity.Kuro_Player1
                 ? new Color(0.16f, 0.34f, 0.72f, 0.95f)
                 : new Color(0.76f, 0.60f, 0.14f, 0.95f);
             BossHealthBarUI.UpdatePolarityLabel(label, badgeCol);
         }
+    }
+
+    private IEnumerator SpawnPolarityShockwaveRoutine(Color col)
+    {
+        GameObject wave = new GameObject("PolarityShockwave");
+        wave.transform.position = transform.position;
+        SpriteRenderer sr = wave.AddComponent<SpriteRenderer>();
+        sr.sprite = CreateRingSprite();
+        sr.sharedMaterial = GameParticlesUtility.GetSharedParticleMaterial();
+        sr.sortingOrder = 41;
+
+        float elapsed = 0f;
+        const float duration = 0.42f;
+        while (elapsed < duration && wave != null)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / duration);
+            float scale = Mathf.Lerp(1.2f, 6.2f, 1f - (1f - t) * (1f - t));
+            wave.transform.localScale = new Vector3(scale, scale, 1f);
+            Color c = col * 1.75f;
+            c.a = (1f - t) * 0.85f;
+            sr.color = c;
+            yield return null;
+        }
+
+        if (wave != null) Destroy(wave);
     }
 
     private void UpdateAuraVisual(float dt)
@@ -662,7 +734,8 @@ public class TwinPhaseBoss : MonoBehaviour, IDamageable
             _auraRingRenderer.transform.Rotate(0f, 0f, (isPhase2 ? 110f : 55f) * dt);
 
             Color ringCol = _blockFlashTimer > 0f ? Color.Lerp(polarityCol, Color.white, _blockFlashTimer / 0.22f) : polarityCol;
-            ringCol.a = 0.85f;
+            ringCol *= 1.55f;
+            ringCol.a = 0.92f;
             _auraRingRenderer.color = ringCol;
         }
     }

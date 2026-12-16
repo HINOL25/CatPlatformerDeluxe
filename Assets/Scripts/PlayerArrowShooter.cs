@@ -220,6 +220,7 @@ public class PlayerArrowShooter : MonoBehaviour
     public float MinShootSpeed { get => minShootSpeed; set => minShootSpeed = Mathf.Max(0.1f, value); }
     public float MaxShootSpeed { get => maxShootSpeed; set => maxShootSpeed = Mathf.Max(minShootSpeed, value); }
     public float MaxChargeTime { get => maxChargeTime; set => maxChargeTime = Mathf.Max(0.05f, value); }
+    public float BaseArrowDamage { get => baseArrowDamage; set => baseArrowDamage = Mathf.Max(1f, value); }
     public int MaxActiveArrows { get => maxActiveArrows; set => maxActiveArrows = Mathf.Max(0, value); }
     public bool ReplaceOldestArrowWhenFull { get => replaceOldestArrowWhenFull; set => replaceOldestArrowWhenFull = value; }
     public bool ArrowsStayIndefinitely { get => arrowsStayIndefinitely; set => arrowsStayIndefinitely = value; }
@@ -356,6 +357,11 @@ public class PlayerArrowShooter : MonoBehaviour
     /// </summary>
     private bool ReadShootHeld()
     {
+        if (_player != null && !CoopNet.IsLocalPlayer(_player.PlayerNumber))
+        {
+            return CoopNet.TryGetRemoteInputFrame(_player.PlayerNumber, out CoopPlayerInputFrame remote) && remote.shootHeld;
+        }
+
         bool keyHeld = false;
         Keyboard keyboard = (_player == null || _player.EnableKeyboardInput) ? Keyboard.current : null;
         if (keyboard != null && shootKey != Key.None)
@@ -674,7 +680,8 @@ public class PlayerArrowShooter : MonoBehaviour
         UpdateChargeValues();
 
         Vector2 dir = aimDirection.sqrMagnitude > 0.01f ? aimDirection.normalized : Vector2.right;
-        Vector2 spawnPos = (Vector2)transform.position + dir * spawnDistance;
+        Vector2 launchOrigin = (Vector2)transform.position;
+        Vector2 spawnPos = launchOrigin + dir * spawnDistance;
         Vector2 launchVelocity = dir * currentShootPower;
 
         ArrowProjectile projectile = SpawnArrowInstance(spawnPos);
@@ -709,7 +716,8 @@ public class PlayerArrowShooter : MonoBehaviour
             arrowSprite,
             GetArrowColor(currentArrowType),
             HandleArrowDestroyed,
-            GetArrowDamage(currentArrowType));
+            GetArrowDamage(currentArrowType),
+            launchOrigin);
 
         _cooldownTimer = fireCooldown;
         AudioManager.Play(SfxType.BowRelease);
@@ -842,12 +850,53 @@ public class PlayerArrowShooter : MonoBehaviour
         }
 
         Vector2 dir = aimDirection.sqrMagnitude > 0.01f ? aimDirection.normalized : Vector2.right;
-        Vector2 pos = (Vector2)transform.position + dir * spawnDistance;
+        Vector2 origin = (Vector2)transform.position;
+        Vector2 pos = origin + dir * spawnDistance;
         Vector2 vel = dir * currentShootPower;
         Vector2 gravity = Physics2D.gravity * GetActiveArrowGravityScale();
 
         bool hitObstacle = false;
         int reflections = 0;
+
+        // Sprawdzamy odcinek [środek gracza -> punkt startowy strzały], aby podgląd trajektorii
+        // nie zaczynał się za bliską ścianą (np. StickyWall), w którą gracz celuje z przyłożenia!
+        if (stopDotsAtObstacles && TryGetSegmentObstacleHit(origin, pos, out RaycastHit2D closeHit))
+        {
+            ArrowReflectiveSurface surface = closeHit.collider.GetComponentInParent<ArrowReflectiveSurface>();
+            bool isReflectLayer = (reflectiveLayers.value & (1 << closeHit.collider.gameObject.layer)) != 0;
+
+            if ((surface != null || isReflectLayer) && reflections < maxTrajectoryDotReflections)
+            {
+                Vector2 normal = surface != null ? surface.GetWorldNormal(closeHit.normal) : closeHit.normal;
+                float bounce = surface != null ? surface.BouncinessMultiplier : defaultReflectBounciness;
+                pos = closeHit.point + normal * 0.03f;
+                vel = Vector2.Reflect(vel, normal) * bounce;
+                reflections++;
+            }
+            else
+            {
+                // Ściana blokuje tor tuż przed graczem — pokazujemy jedną kropkę w punkcie trafienia i ukrywamy resztę.
+                for (int i = 0; i < _dotRenderers.Count; i++)
+                {
+                    SpriteRenderer dot = _dotRenderers[i];
+                    if (i == 0 && dotCount > 0)
+                    {
+                        dot.enabled = true;
+                        dot.transform.position = closeHit.point;
+                        dot.transform.rotation = Quaternion.identity;
+                        dot.transform.localScale = new Vector3(dotStartScale, dotStartScale, 1f);
+                        Color dotColor = baseColor;
+                        dotColor.a = 0.95f;
+                        dot.color = dotColor;
+                    }
+                    else
+                    {
+                        dot.enabled = false;
+                    }
+                }
+                return;
+            }
+        }
 
         for (int i = 0; i < _dotRenderers.Count; i++)
         {

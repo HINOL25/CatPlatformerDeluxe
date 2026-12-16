@@ -123,6 +123,7 @@ public class WorldObjectLabel : MonoBehaviour
             ActiveLabels.Add(this);
         }
 
+        LocalizationManager.OnLanguageChanged += HandleLanguageChanged;
         EvaluateClusterDedupe();
         UpdateLabelPosition();
         UpdateVisibility();
@@ -130,11 +131,19 @@ public class WorldObjectLabel : MonoBehaviour
 
     private void OnDisable()
     {
+        LocalizationManager.OnLanguageChanged -= HandleLanguageChanged;
         ActiveLabels.Remove(this);
         if (_labelRoot != null)
         {
             _labelRoot.SetActive(false);
         }
+    }
+
+    private void HandleLanguageChanged(GameLanguage _)
+    {
+        RefreshLabelContent();
+        EvaluateClusterDedupe();
+        UpdateVisibility();
     }
 
     private void OnDestroy()
@@ -217,7 +226,6 @@ public class WorldObjectLabel : MonoBehaviour
         _textMesh.characterSize = textScale;
         _textMesh.anchor = TextAnchor.MiddleCenter;
         _textMesh.alignment = TextAlignment.Center;
-        _textMesh.fontStyle = FontStyle.Bold;
         _textMesh.color = _resolvedColor;
 
         _textRenderer = textGo.GetComponent<MeshRenderer>();
@@ -225,6 +233,7 @@ public class WorldObjectLabel : MonoBehaviour
         {
             _textRenderer.sortingOrder = sortingOrder + 2;
         }
+        GameFontUtility.ApplyToTextMesh(_textMesh, useBold: true);
 
         ResizeBackdrop();
         UpdateLabelPosition();
@@ -335,45 +344,45 @@ public class WorldObjectLabel : MonoBehaviour
             return;
         }
 
-        // Automatyczne rozpoznawanie wszystkich typów obiektów interaktywnych w grze!
+        // Automatyczne rozpoznawanie wszystkich typów obiektów interaktywnych w grze (zlokalizowane PL / EN / DE)!
         if (TryGetComponent(out AbilityShrine shrine))
         {
-            text = $"KAPLICZKA\n({shrine.InteractionPrompt})";
+            text = L.Format("lbl.shrine", shrine.InteractionPrompt);
             col = new Color(0.40f, 0.94f, 1.0f, 1f);
         }
         else if (TryGetComponent(out Checkpoint _))
         {
-            text = "CHECKPOINT\n(Zapis i leczenie)";
+            text = L.Get("lbl.checkpoint");
             col = new Color(0.35f, 0.96f, 0.56f, 1f);
         }
         else if (TryGetComponent(out RotatableMirror _))
         {
-            text = "OBROTOWE LUSTRO\n(Obróć: E / Enter)";
+            text = L.Get("lbl.rot_mirror");
             col = new Color(0.32f, 0.92f, 1.0f, 1f);
         }
         else if (TryGetComponent(out ArrowReflectiveSurface _))
         {
-            text = "LUSTRO\n(Odbija strzały)";
+            text = L.Get("lbl.mirror");
             col = new Color(0.32f, 0.92f, 1.0f, 1f);
         }
         else if (TryGetComponent(out ArrowStickySurface _))
         {
-            text = "ŚCIANA NA STRZAŁY\n(Strzały się wbijają)";
+            text = L.Get("lbl.sticky");
             col = new Color(0.96f, 0.78f, 0.48f, 1f);
         }
         else if (TryGetComponent(out BreakableWall _))
         {
-            text = "KRUCHA ŚCIANA\n(Zniszcz Dashem)";
+            text = L.Get("lbl.breakable");
             col = new Color(0.95f, 0.58f, 0.32f, 1f);
         }
         else if (TryGetComponent(out FlammableObject _))
         {
-            text = "PALNA BARIERA\n(Strzała Ognia)";
+            text = L.Get("lbl.flammable");
             col = new Color(1.0f, 0.52f, 0.20f, 1f);
         }
         else if (TryGetComponent(out NeutralSurface _))
         {
-            text = "ZWYKŁA ŚCIANA\n(Strzały nie zostają)";
+            text = L.Get("lbl.neutral");
             col = new Color(0.75f, 0.80f, 0.88f, 1f);
         }
         else if (TryGetComponent(out PlayerPhaseBlock phase))
@@ -382,115 +391,125 @@ public class WorldObjectLabel : MonoBehaviour
             string cat = isKuro ? "KURO (P1)" : "SHIRO (P2)";
             col = isKuro ? new Color(0.45f, 0.76f, 1.0f, 1f) : new Color(1.0f, 0.88f, 0.42f, 1f);
             if (phase.Role == PlayerPhaseBlock.BlockRole.PlatformForTarget)
-                text = $"PLATFORMA {cat}";
+                text = L.Format("lbl.phase_platform", cat);
             else if (phase.Role == PlayerPhaseBlock.BlockRole.PassThroughForTarget)
-                text = $"BARIERA {cat}\n(Przejdzie tylko {cat})";
+                text = L.Format("lbl.phase_barrier", cat);
             else
-                text = $"BLOKADA {cat}";
+                text = L.Format("lbl.phase_block", cat);
         }
         else if (TryGetComponent(out InteractableSwitch _))
         {
-            text = "DŹWIGNIA\n(Przełącz: E / Enter)";
+            text = L.Get("lbl.lever");
             col = new Color(1.0f, 0.72f, 0.34f, 1f);
         }
         else if (TryGetComponent(out PressurePlate _))
         {
-            text = "PŁYTA NACISKOWA\n(2 Koty / Ciężka Strzała)";
+            text = L.Get("lbl.plate");
             col = new Color(1.0f, 0.90f, 0.38f, 1f);
         }
         else if (TryGetComponent(out DualPlayerArrowTrigger _))
         {
-            text = "TARCZA CO-OP\n(Trafią P1 + P2)";
+            text = L.Get("lbl.dual_target");
             col = new Color(0.78f, 0.58f, 1.0f, 1f);
         }
         else if (TryGetComponent(out ArrowToggleTrigger toggle))
         {
             if (toggle.RequireRicochetBounce)
             {
-                text = "TARCZA (WYMAGA ODBICIA!)\nOdbij strzałę od lustra";
+                text = L.Get("lbl.target_ricochet");
                 col = new Color(0.42f, 0.92f, 1.0f, 1f);
             }
             else if (toggle.RequireTrajectoryAim)
             {
-                text = "TARCZA STRZELECKA\n(Wyceluj z trajektorią)";
+                text = L.Get("lbl.target_aim");
                 col = new Color(1.0f, 0.48f, 0.48f, 1f);
             }
             else
             {
-                text = "TARCZA STRZELECKA\n(Traf strzałą)";
+                text = L.Get("lbl.target_basic");
                 col = new Color(1.0f, 0.48f, 0.48f, 1f);
             }
         }
         else if (TryGetComponent(out JumpPad _))
         {
-            text = "TRAMPOLINA\n(Wysoki skok)";
+            text = L.Get("lbl.jumppad");
             col = new Color(0.48f, 1.0f, 0.42f, 1f);
         }
         else if (TryGetComponent(out WindGenerator _))
         {
-            text = "GENERATOR WIATRU\n(Unosi koty i strzały)";
+            text = L.Get("lbl.wind_gen");
             col = new Color(0.48f, 0.90f, 1.0f, 1f);
         }
         else if (TryGetComponent(out WindZone2D _))
         {
-            text = "STREFA WIATRU";
+            text = L.Get("lbl.wind_zone");
             col = new Color(0.48f, 0.90f, 1.0f, 1f);
         }
         else if (TryGetComponent(out OneWayPlatform _))
         {
-            text = "PLATFORMA\n(Wskocz od dołu)";
+            text = L.Get("lbl.oneway");
             col = new Color(0.74f, 0.92f, 0.76f, 1f);
         }
         else if (TryGetComponent(out MovingPlatform _))
         {
-            text = "RUCHOMA PLATFORMA";
+            text = L.Get("lbl.moving");
             col = new Color(0.55f, 0.88f, 0.92f, 1f);
         }
         else if (TryGetComponent(out VerticalDoor _))
         {
-            text = "BRAMA";
+            text = L.Get("lbl.door");
             col = new Color(0.92f, 0.82f, 0.55f, 1f);
         }
         else if (TryGetComponent(out TwinPhaseBoss _))
         {
-            text = "BOSS: CHIMERA ZMIERZCHU\n(Tarcza Kuro / Shiro)";
+            text = L.Get("lbl.boss");
             col = new Color(1.0f, 0.36f, 0.40f, 1f);
         }
         else if (TryGetComponent(out ShieldedEnemy _))
         {
-            text = "WRÓG Z TARCZĄ\n(Atakuj od tyłu!)";
+            text = L.Get("lbl.enemy_shield");
             col = new Color(1.0f, 0.56f, 0.34f, 1f);
         }
         else if (TryGetComponent(out FlyingEnemy _))
         {
-            text = "WRÓG LATAJĄCY";
+            text = L.Get("lbl.enemy_fly");
             col = new Color(1.0f, 0.48f, 0.48f, 1f);
         }
         else if (TryGetComponent(out PatrolEnemy _))
         {
-            text = "WRÓG PATROLUJĄCY";
+            text = L.Get("lbl.enemy_patrol");
             col = new Color(1.0f, 0.48f, 0.48f, 1f);
+        }
+        else if (TryGetComponent(out TorchLight2D torch))
+        {
+            text = torch.IsLit ? "" : L.Get("lbl.torch_unlit");
+            col = new Color(1.0f, 0.72f, 0.32f, 1f);
         }
         else if (TryGetComponent(out HazardZone hz))
         {
-            text = hz.name.ToLowerInvariant().Contains("kill") ? "PRZEPAŚĆ" : "KOLCE";
+            text = hz.name.ToLowerInvariant().Contains("kill") ? L.Get("lbl.pit") : L.Get("lbl.spikes");
             col = new Color(1.0f, 0.34f, 0.34f, 1f);
+        }
+        else if (TryGetComponent(out HealthPickup healOrb))
+        {
+            text = L.Format("lbl.health_pickup", Mathf.RoundToInt(healOrb.HealAmount));
+            col = new Color(0.32f, 0.96f, 0.58f, 1f);
         }
         else if (TryGetComponent(out CoinPickup coin))
         {
             if (coin.AllowedPlayers == CoinPickup.PlayerFilter.Player1Only)
             {
-                text = "MONETA (KURO P1)";
+                text = L.Get("lbl.coin_p1");
                 col = new Color(0.45f, 0.78f, 1.0f, 1f);
             }
             else if (coin.AllowedPlayers == CoinPickup.PlayerFilter.Player2Only)
             {
-                text = "MONETA (SHIRO P2)";
+                text = L.Get("lbl.coin_p2");
                 col = new Color(1.0f, 0.88f, 0.42f, 1f);
             }
             else
             {
-                text = "MONETA";
+                text = L.Get("lbl.coin");
                 col = new Color(1.0f, 0.88f, 0.32f, 1f);
             }
         }

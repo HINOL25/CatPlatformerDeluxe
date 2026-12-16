@@ -109,7 +109,7 @@ public class BossHealthBarUI : MonoBehaviour
 
     private void BuildUI()
     {
-        Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        Font font = GameFontUtility.GetBold();
         Sprite whiteSprite = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, Texture2D.whiteTexture.width, Texture2D.whiteTexture.height), new Vector2(0.5f, 0.5f));
 
         GameObject canvasObj = new GameObject("BossHealthBar_Canvas");

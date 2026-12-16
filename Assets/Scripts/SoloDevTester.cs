@@ -439,7 +439,7 @@ public class SoloDevTester : MonoBehaviour
 
     private void BuildDevHud()
     {
-        Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        Font font = GameFontUtility.GetSemiBold();
 
         GameObject canvasObj = new GameObject("SoloDevHUD_Canvas");
         canvasObj.transform.SetParent(transform, false);

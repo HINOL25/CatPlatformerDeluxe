@@ -52,8 +52,21 @@ public class RotatableMirror : MonoBehaviour, IInteractable, ITriggerable
     private int _snapIndex;
     private bool _isTriggeredState;
 
-    public string InteractionPrompt => "Rotate Mirror";
+    public string InteractionPrompt => L.Get("prompt.rotate_mirror");
     public float TargetAngleZ => _targetAngleZ;
+    public int SnapIndex => _snapIndex;
+    public bool IsTriggeredState => _isTriggeredState;
+
+    /// <summary>
+    /// Natychmiast odtwarza zapisany kąt lustra podczas wczytywania slotu JSON (bez SFX i cząsteczek).
+    /// </summary>
+    public void RestoreStateFromSave(float targetAngleZ, int snapIndex, bool triggeredState)
+    {
+        _targetAngleZ = targetAngleZ;
+        _snapIndex = snapIndex;
+        _isTriggeredState = triggeredState;
+        transform.rotation = Quaternion.Euler(0f, 0f, _targetAngleZ);
+    }
 
     private void Awake()
     {

@@ -60,6 +60,14 @@ public class PlayerVitals : MonoBehaviour, IInteractable
     [Range(0.1f, 1f)]
     [SerializeField] private float reviveHealthPercent = 0.5f;
 
+    [Tooltip("Maksymalna liczba wskrzeszeń gracza między wizytami przy Checkpoincie (domyślnie 1). Checkpoint odnawia wskrzeszenia.")]
+    [Min(0)]
+    [SerializeField] private int maxRevivesPerCheckpoint = 1;
+
+    [Tooltip("Promień poziomy (w jednostkach świata), w którym system szuka najbliższego bezpiecznego pola po powaleniu w pułapce/kolcach.")]
+    [Min(2f)]
+    [SerializeField] private float safeRelocateSearchRadius = 9f;
+
     [Tooltip("Wysokość paska odliczania Revive nad głową powalonego gracza.")]
     [SerializeField] private float reviveBarHeightOffset = 0.95f;
 
@@ -83,6 +91,7 @@ public class PlayerVitals : MonoBehaviour, IInteractable
     [Header("Stan w trakcie gry (tylko do odczytu)")]
     [SerializeField] private bool isDowned;
     [SerializeField] private float reviveTimeRemaining;
+    [SerializeField] private int remainingRevives = 1;
 
     [Header("Zdarzenia (Events)")]
     public UnityEvent<float, float> onHealthChanged;
@@ -103,8 +112,15 @@ public class PlayerVitals : MonoBehaviour, IInteractable
     private int _lastRespawnFrame = -1;
 
     private Rigidbody2D _rb;
+    private Collider2D _collider;
     private PlayerController _controller;
     private PlayerArrowShooter _shooter;
+
+    private Vector3 _lastSafeGroundedPosition;
+    private bool _hasSafeGroundedPosition;
+    private float _safeTrackTimer;
+    private readonly Collider2D[] _safeOverlapHits = new Collider2D[16];
+    private readonly RaycastHit2D[] _safeRayHits = new RaycastHit2D[12];
 
     private Transform _reviveBarRoot;
     private SpriteRenderer _reviveBarFill;
@@ -141,6 +157,9 @@ public class PlayerVitals : MonoBehaviour, IInteractable
     public bool IsDowned => isDowned;
     public float ReviveTimeRemaining => reviveTimeRemaining;
     public float ReviveTimeout => reviveTimeout;
+    public int MaxRevivesPerCheckpoint { get => maxRevivesPerCheckpoint; set => maxRevivesPerCheckpoint = Mathf.Max(0, value); }
+    public int RemainingRevives => remainingRevives;
+    public bool HasRevivesRemaining => remainingRevives > 0;
     public bool GodMode { get; set; }
 
     /// <summary>
@@ -150,7 +169,7 @@ public class PlayerVitals : MonoBehaviour, IInteractable
 
     // --- Implementacja IInteractable dla systemu Revive ---
     public string InteractionPrompt => isDowned
-        ? $"Revive ({reviveTimeRemaining:0.0}s)"
+        ? L.Format("prompt.revive", reviveTimeRemaining)
         : string.Empty;
 
     public bool CanInteract(PlayerController interactor)
@@ -173,12 +192,16 @@ public class PlayerVitals : MonoBehaviour, IInteractable
     private void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
+        _collider = GetComponent<Collider2D>();
         _controller = GetComponent<PlayerController>();
         _shooter = GetComponent<PlayerArrowShooter>();
 
         currentHealth = maxHealth;
         currentStamina = maxStamina;
+        remainingRevives = maxRevivesPerCheckpoint;
         respawnPosition = transform.position;
+        _lastSafeGroundedPosition = transform.position;
+        _hasSafeGroundedPosition = true;
         isDowned = false;
         reviveTimeRemaining = 0f;
 
@@ -238,6 +261,18 @@ public class PlayerVitals : MonoBehaviour, IInteractable
         {
             currentStamina = Mathf.Min(maxStamina, currentStamina + staminaRegenRate * Time.deltaTime);
             NotifyStamina();
+        }
+
+        // Zapamiętujemy co 0.15s ostatnią bezpieczną pozycję na ziemi (poza kolcami/pułapkami) jako zapas dla relokacji przy powaleniu.
+        _safeTrackTimer -= Time.deltaTime;
+        if (_safeTrackTimer <= 0f)
+        {
+            _safeTrackTimer = 0.15f;
+            if (_controller != null && _controller.IsGrounded && IsCenterSafeFromHazards(transform.position, hazardPadding: 0.35f))
+            {
+                _lastSafeGroundedPosition = transform.position;
+                _hasSafeGroundedPosition = true;
+            }
         }
     }
 
@@ -312,7 +347,9 @@ public class PlayerVitals : MonoBehaviour, IInteractable
 
         if (currentHealth <= 0f)
         {
-            bool canEnterDowned = enableReviveSystem && !ignoreInvulnerability && HasOtherLivingPlayer();
+            // Gracz może wejść w stan Powalony TYLKO jeśli ma pozostały ładunek wskrzeszenia (domyślnie 1 między checkpointami)
+            // oraz partner jest żywy!
+            bool canEnterDowned = enableReviveSystem && !ignoreInvulnerability && remainingRevives > 0 && HasOtherLivingPlayer();
             if (canEnterDowned)
             {
                 EnterDownedState();
@@ -325,17 +362,18 @@ public class PlayerVitals : MonoBehaviour, IInteractable
     }
 
     /// <summary>
-    /// Podnosi powalonego gracza z określoną częścią HP (domyślnie 50%).
+    /// Podnosi powalonego gracza z określoną częścią HP (domyślnie 50%) i zużywa 1 ładunek wskrzeszenia.
     /// </summary>
     public void Revive()
     {
-        if (!isDowned) return;
+        if (!CoopNet.IsAuthoritative || !isDowned) return;
 
         isDowned = false;
         reviveTimeRemaining = 0f;
+        remainingRevives = Mathf.Max(0, remainingRevives - 1);
         currentHealth = Mathf.Clamp(maxHealth * reviveHealthPercent, 1f, maxHealth);
         currentStamina = Mathf.Max(currentStamina, maxStamina * 0.5f);
-        _invulnerableTimer = Mathf.Max(invulnerabilityDuration, 1.0f);
+        _invulnerableTimer = Mathf.Max(invulnerabilityDuration, 1.25f);
 
         UpdateReviveBarVisual();
         NotifyHealth();
@@ -343,7 +381,16 @@ public class PlayerVitals : MonoBehaviour, IInteractable
 
         OnRevivedFeedback?.Invoke();
         AudioManager.Play(SfxType.PlayerRevive);
+        CoopNet.BroadcastEvent(CoopNetEvent.Create(CoopNetEventKind.PlayerRevived, gameObject.name, remainingRevives));
         onRevived?.Invoke();
+    }
+
+    /// <summary>
+    /// Odnawia ładunki wskrzeszeń do maksimum (wywoływane przez Checkpoint oraz przy resecie na Checkpoincie).
+    /// </summary>
+    public void RestoreRevives()
+    {
+        remainingRevives = maxRevivesPerCheckpoint;
     }
 
     public void Heal(float amount)
@@ -399,11 +446,14 @@ public class PlayerVitals : MonoBehaviour, IInteractable
         {
             currentHealth = maxHealth;
             currentStamina = maxStamina;
+            remainingRevives = maxRevivesPerCheckpoint;
             _regenDelayTimer = 0f;
             NotifyHealth();
             NotifyStamina();
         }
 
+        _lastSafeGroundedPosition = targetPosition;
+        _hasSafeGroundedPosition = true;
         _invulnerableTimer = invulnerabilityDuration;
         onRespawned?.Invoke();
     }
@@ -416,7 +466,23 @@ public class PlayerVitals : MonoBehaviour, IInteractable
         if (_shooter != null) _shooter.CancelAimIfActive();
         if (_controller != null) _controller.ResetMovementStateOnRespawn();
 
-        if (_rb != null)
+        // Bezpieczna relokacja: jeśli gracz padł na kolcach, w pułapce lub w powietrzu nad zagrożeniem,
+        // przenosimy go od razu na najbliższe bezpieczne podłoże, aby partner mógł go bezpiecznie wskrzesić!
+        Vector2 originPos = transform.position;
+        Vector2 safePos = FindNearestSafeRevivePosition(originPos);
+        if ((safePos - originPos).sqrMagnitude > 0.04f)
+        {
+            GameParticlesUtility.SpawnJumpBurst(originPos, new Color(0.45f, 0.88f, 1f, 0.95f), 10);
+            transform.position = new Vector3(safePos.x, safePos.y, transform.position.z);
+            if (_rb != null)
+            {
+                _rb.position = safePos;
+                _rb.linearVelocity = Vector2.zero;
+                _rb.angularVelocity = 0f;
+            }
+            GameParticlesUtility.SpawnJumpBurst(safePos, new Color(0.35f, 1f, 0.65f, 0.95f), 14);
+        }
+        else if (_rb != null)
         {
             _rb.linearVelocity = new Vector2(0f, Mathf.Min(_rb.linearVelocity.y, 0f));
         }
@@ -424,6 +490,163 @@ public class PlayerVitals : MonoBehaviour, IInteractable
         UpdateReviveBarVisual();
         AudioManager.Play(SfxType.PlayerDowned);
         onDowned?.Invoke();
+    }
+
+    /// <summary>
+    /// Wyszukuje najbliższy bezpieczny punkt na solidnym podłożu (z dala od kolców, pułapek i ścian),
+    /// na który można bezpiecznie przenieść powalonego gracza do wskrzeszenia.
+    /// </summary>
+    private Vector2 FindNearestSafeRevivePosition(Vector2 origin)
+    {
+        float halfW = _collider != null ? Mathf.Clamp(_collider.bounds.extents.x, 0.22f, 0.45f) : 0.30f;
+        float halfH = _collider != null ? Mathf.Clamp(_collider.bounds.extents.y, 0.32f, 0.65f) : 0.45f;
+
+        int groundLayer = LayerMask.NameToLayer("Ground");
+        int groundMask = groundLayer >= 0 ? (1 << groundLayer) : ~0;
+
+        // 1. Jeśli obecne miejsce jest już bezpieczne i stoi na podłożu, zostajemy tutaj.
+        if (IsCenterSafeFromHazards(origin, hazardPadding: 0.42f) && HasSafeGroundDirectlyBelow(origin, halfH, groundMask))
+        {
+            return origin;
+        }
+
+        // 2. Skanujemy promieniowo najbliższe krawędzie/platformy w zasięgu 'safeRelocateSearchRadius'.
+        bool found = false;
+        Vector2 bestCenter = origin;
+        float bestDistSq = float.MaxValue;
+
+        const float stepX = 0.55f;
+        int steps = Mathf.CeilToInt(safeRelocateSearchRadius / stepX);
+        float[] scanHeights = { 1.4f, 3.6f };
+
+        for (int s = 0; s <= steps; s++)
+        {
+            int dirCount = s == 0 ? 1 : 2;
+            for (int d = 0; d < dirCount; d++)
+            {
+                float dx = (d == 0 ? 1f : -1f) * s * stepX;
+                float probeX = origin.x + dx;
+
+                for (int hIdx = 0; hIdx < scanHeights.Length; hIdx++)
+                {
+                    Vector2 rayStart = new Vector2(probeX, origin.y + scanHeights[hIdx]);
+                    ContactFilter2D filter = new ContactFilter2D
+                    {
+                        useLayerMask = true,
+                        layerMask = groundMask,
+                        useTriggers = false
+                    };
+
+                    int hitCount = Physics2D.Raycast(rayStart, Vector2.down, filter, _safeRayHits, scanHeights[hIdx] + 4.5f);
+                    for (int k = 0; k < hitCount; k++)
+                    {
+                        RaycastHit2D hit = _safeRayHits[k];
+                        if (hit.collider == null || hit.normal.y < 0.65f) continue;
+                        if (hit.collider.GetComponentInParent<HazardZone>() != null) continue;
+                        if (hit.collider.GetComponentInParent<GroundSpikeHazard>() != null) continue;
+
+                        Vector2 candidateCenter = new Vector2(hit.point.x, hit.point.y + halfH + 0.06f);
+                        float distSq = (candidateCenter - origin).sqrMagnitude;
+                        if (distSq >= bestDistSq) continue;
+
+                        if (IsSpaceFreeOfWalls(candidateCenter, halfW, halfH, groundMask) &&
+                            IsCenterSafeFromHazards(candidateCenter, hazardPadding: 0.45f))
+                        {
+                            bestDistSq = distSq;
+                            bestCenter = candidateCenter;
+                            found = true;
+                        }
+                    }
+                }
+            }
+        }
+
+        if (found)
+        {
+            return bestCenter;
+        }
+
+        // 3. Zapas #1: ostatnia zapamiętana bezpieczna pozycja na ziemi przed wpadnięciem w pułapkę.
+        if (_hasSafeGroundedPosition && IsCenterSafeFromHazards(_lastSafeGroundedPosition, hazardPadding: 0.30f))
+        {
+            return _lastSafeGroundedPosition;
+        }
+
+        // 4. Zapas #2: pozycja żywego partnera (lub aktywny Checkpoint).
+        PlayerVitals[] all = FindObjectsByType<PlayerVitals>(FindObjectsSortMode.None);
+        for (int i = 0; i < all.Length; i++)
+        {
+            if (all[i] != null && all[i] != this && !all[i].isDowned && all[i].currentHealth > 0f &&
+                IsCenterSafeFromHazards(all[i].transform.position, hazardPadding: 0.25f))
+            {
+                return all[i].transform.position;
+            }
+        }
+
+        return respawnPosition;
+    }
+
+    private bool HasSafeGroundDirectlyBelow(Vector2 center, float halfH, int groundMask)
+    {
+        ContactFilter2D filter = new ContactFilter2D
+        {
+            useLayerMask = true,
+            layerMask = groundMask,
+            useTriggers = false
+        };
+        int count = Physics2D.Raycast(center, Vector2.down, filter, _safeRayHits, halfH + 0.65f);
+        for (int i = 0; i < count; i++)
+        {
+            Collider2D c = _safeRayHits[i].collider;
+            if (c == null || c == _collider || c.transform.IsChildOf(transform)) continue;
+            if (c.GetComponentInParent<HazardZone>() != null || c.GetComponentInParent<GroundSpikeHazard>() != null) continue;
+            if (_safeRayHits[i].normal.y >= 0.65f) return true;
+        }
+        return false;
+    }
+
+    private bool IsSpaceFreeOfWalls(Vector2 center, float halfW, float halfH, int groundMask)
+    {
+        ContactFilter2D filter = new ContactFilter2D
+        {
+            useLayerMask = true,
+            layerMask = groundMask,
+            useTriggers = false
+        };
+        Vector2 boxSize = new Vector2(halfW * 1.85f, halfH * 1.80f);
+        int count = Physics2D.OverlapBox(center, boxSize, 0f, filter, _safeOverlapHits);
+        for (int i = 0; i < count; i++)
+        {
+            Collider2D c = _safeOverlapHits[i];
+            if (c == null || c == _collider || c.transform.IsChildOf(transform)) continue;
+            if (c.GetComponentInParent<OneWayPlatform>() != null) continue;
+            if (c.GetComponentInParent<PlayerPhaseBlock>() != null) continue;
+            return false;
+        }
+        return true;
+    }
+
+    private bool IsCenterSafeFromHazards(Vector2 center, float hazardPadding)
+    {
+        float halfW = _collider != null ? Mathf.Clamp(_collider.bounds.extents.x, 0.22f, 0.45f) : 0.30f;
+        float halfH = _collider != null ? Mathf.Clamp(_collider.bounds.extents.y, 0.32f, 0.65f) : 0.45f;
+        Vector2 checkSize = new Vector2(halfW * 2f + hazardPadding * 2f, halfH * 2f + hazardPadding * 1.5f);
+
+        ContactFilter2D filter = new ContactFilter2D
+        {
+            useLayerMask = false,
+            useTriggers = true
+        };
+        int count = Physics2D.OverlapBox(center, checkSize, 0f, filter, _safeOverlapHits);
+        for (int i = 0; i < count; i++)
+        {
+            Collider2D c = _safeOverlapHits[i];
+            if (c == null || c == _collider || c.transform.IsChildOf(transform)) continue;
+            if (c.GetComponentInParent<HazardZone>() != null) return false;
+            if (c.GetComponentInParent<GroundSpikeHazard>() != null) return false;
+            if (c.GetComponentInParent<BossProjectile>() != null) return false;
+        }
+        return true;
     }
 
     private void TriggerFinalDeath()

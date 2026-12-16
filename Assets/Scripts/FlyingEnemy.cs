@@ -2,27 +2,44 @@ using UnityEngine;
 using UnityEngine.Events;
 
 /// <summary>
-/// Latający przeciwnik (Flying Patrolling Enemy z GDD 4.2):
-/// patroluje w powietrzu między dwoma punktami A <-> B (w dowolnym kierunku 2D — poziomo, pionowo lub po skosie),
-/// ignorując platformy i grawitację. Świetny cel do strzelania z łuku i zagadek powietrznych!
+/// Latający przeciwnik z aktywnym AI bojowym (Flying Enemy z GDD 4.2):
+/// obsługuje DWA tryby ataku wybieralne w Inspektorze ('Attack Mode'):
+/// 1) DiveSwoop (domyślny): Patrol A <-> B -> Alert ('!') -> Ustawienie nad graczem -> Telegraf -> Szybki pikujący atak (Swoop) -> Powrót na wysokość!
+/// 2) RangedProjectile: Patrol A <-> B -> Alert ('!') -> Utrzymywanie dystansu w powietrzu -> Telegraf -> Strzał świecącą kulą energii!
 ///
 /// JAK DZIAŁA:
-/// - Porusza się kinematycznie (Rigidbody2D.Kinematic, Collider2D isTrigger = true), więc przelatuje płynnie
-///   nad/przez platformy i ściany bez zacinania się.
-/// - Posiada delikatne falowanie pionowe ('hoverAmplitude', 'hoverSpeed'), aby wyglądał jak żywy duch / ptak.
-/// - Po kontakcie z graczem zadaje 'contactDamage' i lekko odrzuca.
-/// - Implementuje IDamageable: trafienia strzałami zmniejszają HP, uruchamiają Hitstop, iskry i dźwięki AudioManager.
-/// - Gotowy na przyszłe rozszerzenie wiatrem: jeśli podepniesz do niego WindGenerator jako dziecko,
-///   możesz włączyć 'triggerWindGustOnPlayerNear', aby okresowo zdmuchiwał graczy!
+/// - W spoczynku patroluje w 2D między punktami A <-> B z lekkim falowaniem (hover bobbing), ignorując platformy.
+/// - Gdy gracz wejdzie w zasięg 'detectionRange' (lub trafi wroga strzałą), wyświetla '!', podlatuje na pozycję ataku,
+///   sygnalizuje atak telegrafem (zatrzymanie + pulsujący błysk przez 'telegraphDuration'), zapamiętuje ostatnią pozycję gracza
+///   (uczciwe okno na unik!) i wykonuje pikowanie lub strzał pociskiem.
+/// - Odradza się automatycznie w pozycji startowej przy resecie graczy na Checkpoincie (styl Hollow Knight).
 ///
 /// JAK EDYTOWAĆ:
-/// - Ustaw punkty A i B przez przypisanie obiektów Transform ('Patrol Point A/B') ALBO przez wektory
-///   'Point A Local Offset' i 'Point B Local Offset' (np. (-3, 0) i (3, 1.5) — błękitna linia Gizmo pokaże trasę lotu).
-/// - Zmień 'Move Speed', 'Wait At Ends', 'Hover Amplitude' oraz 'Max Health' w Inspektorze.
+/// - Zmień 'Attack Mode' między 'DiveSwoop' (pikowanie) a 'RangedProjectile' (strzelanie z powietrza).
+/// - Punkty patrolu A/B: przypisz 'Patrol Point A/B' LUB wpisz 'Point A/B Local Offset'.
+/// - Parametry walki: 'Detection Range', 'Chase Speed', 'Telegraph Duration', 'Dive Speed', 'Orb Speed' i 'Attack Cooldown'.
 /// </summary>
 [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
 public class FlyingEnemy : MonoBehaviour, IDamageable
 {
+    public enum AttackMode
+    {
+        DiveSwoop,
+        RangedProjectile
+    }
+
+    public enum AIState
+    {
+        Patrol,
+        Alert,
+        Reposition,
+        Telegraph,
+        DiveSwoop,
+        Recover,
+        ReturnToPatrol,
+        Dead
+    }
+
     [Header("Zdrowie")]
     [Min(1f)]
     [SerializeField] private float maxHealth = 40f;
@@ -53,9 +70,65 @@ public class FlyingEnemy : MonoBehaviour, IDamageable
     [Min(0f)]
     [SerializeField] private float hoverSpeed = 3.5f;
 
+    [Header("AI Bojowe: Wykrywanie i Tryb Ataku")]
+    [Tooltip("DiveSwoop = pikujący atak w ostatnią pozycję gracza; RangedProjectile = strzał kulą energii z powietrza.")]
+    [SerializeField] private AttackMode attackMode = AttackMode.DiveSwoop;
+
+    [Min(1f)]
+    [SerializeField] private float detectionRange = 9.0f;
+
+    [Min(2f)]
+    [SerializeField] private float loseAggroRange = 14.0f;
+
+    [Min(0.5f)]
+    [SerializeField] private float chaseSpeed = 4.8f;
+
+    [Tooltip("Wysokość nad graczem, na jakiej wróg ustawia się przed atakiem.")]
+    [Min(0.8f)]
+    [SerializeField] private float attackHoverHeight = 2.8f;
+
+    [Min(0.05f)]
+    [SerializeField] private float alertDuration = 0.25f;
+
+    [Tooltip("Czas ostrzeżenia przed pikowaniem lub strzałem (zatrzymanie + błysk + '!').")]
+    [Min(0.15f)]
+    [SerializeField] private float telegraphDuration = 0.45f;
+
+    [Min(0.2f)]
+    [SerializeField] private float recoverDuration = 0.55f;
+
+    [Min(0.4f)]
+    [SerializeField] private float attackCooldown = 1.6f;
+
+    [Header("Tryb 1: Pikujący Atak (DiveSwoop)")]
+    [Min(2f)]
+    [SerializeField] private float diveSpeed = 11.5f;
+
+    [Min(0f)]
+    [SerializeField] private float diveOvershootDistance = 1.1f;
+
+    [Min(0.15f)]
+    [SerializeField] private float maxDiveDuration = 0.75f;
+
+    [SerializeField] private LayerMask groundLayer;
+
+    [Header("Tryb 2: Strzał z powietrza (RangedProjectile)")]
+    [Min(2f)]
+    [SerializeField] private float preferredShootDistance = 5.5f;
+
+    [Min(1f)]
+    [SerializeField] private float projectileSpeed = 6.8f;
+
+    [Min(5f)]
+    [SerializeField] private float projectileDamage = 18f;
+
+    [SerializeField] private Color projectileColor = new Color(1.0f, 0.45f, 0.78f, 1f);
+
     [Header("Obrażenia kontaktowe")]
     [Min(0f)]
     [SerializeField] private float contactDamage = 20f;
+    [Min(0f)]
+    [SerializeField] private float diveContactDamage = 25f;
     [Min(0f)]
     [SerializeField] private float contactKnockback = 7.5f;
     [Min(0.1f)]
@@ -64,12 +137,16 @@ public class FlyingEnemy : MonoBehaviour, IDamageable
     [Header("Wygląd i Pasek HP")]
     [SerializeField] private bool spriteFacesRight = true;
     [SerializeField] private Color damageFlashColor = new Color(1f, 0.32f, 0.32f, 1f);
+    [SerializeField] private Color telegraphColor = new Color(1f, 0.78f, 0.22f, 1f);
     [Min(0.02f)]
     [SerializeField] private float flashDuration = 0.14f;
     [SerializeField] private bool showHealthBar = true;
     [SerializeField] private bool hideHealthBarWhenFull = true;
     [SerializeField] private float healthBarHeightOffset = 0.58f;
     [SerializeField] private Vector2 healthBarSize = new Vector2(0.8f, 0.1f);
+
+    [Header("Stan AI (tylko do odczytu)")]
+    [SerializeField] private AIState currentState = AIState.Patrol;
 
     [Header("Zdarzenia (Events)")]
     public UnityEvent<float, float> onDamaged;
@@ -87,6 +164,14 @@ public class FlyingEnemy : MonoBehaviour, IDamageable
     private float _waitTimer;
     private float _facingSign = 1f;
 
+    private PlayerController _targetPlayer;
+    private float _stateTimer;
+    private float _repositionTimer;
+    private float _attackCooldownTimer;
+    private Vector2 _lockedAttackTarget;
+    private Vector2 _diveEndpoint;
+    private Vector2 _recoverTarget;
+
     private bool _isDead;
     private float _deathTimer;
     private float _damageFlashTimer;
@@ -97,15 +182,20 @@ public class FlyingEnemy : MonoBehaviour, IDamageable
     private Transform _detachedB;
     private Transform _healthBarRoot;
     private SpriteRenderer _healthBarFill;
+    private GameObject _alertIconObj;
+    private LineRenderer _telegraphLine;
 
     public bool IsDead => _isDead;
     public float CurrentHealth => currentHealth;
     public float MaxHealth => maxHealth;
+    public AttackMode Mode => attackMode;
+    public AIState CurrentState => currentState;
 
     private void Reset()
     {
         Collider2D col = GetComponent<Collider2D>();
         if (col != null) col.isTrigger = true;
+        AutoWireLayers();
     }
 
     private void Awake()
@@ -114,12 +204,13 @@ public class FlyingEnemy : MonoBehaviour, IDamageable
         _collider = GetComponent<Collider2D>();
         _spriteRenderer = GetComponent<SpriteRenderer>();
 
+        AutoWireLayers();
+
         _rb.bodyType = RigidbodyType2D.Kinematic;
         _rb.gravityScale = 0f;
         _rb.freezeRotation = true;
         _rb.interpolation = RigidbodyInterpolation2D.Interpolate;
 
-        // Latający wróg jest triggerem, więc całkowicie ignoruje platformy i ściany, a nadal trafiają go strzały i wykrywa graczy!
         if (_collider != null) _collider.isTrigger = true;
         if (_spriteRenderer != null) _baseColor = _spriteRenderer.color;
 
@@ -146,6 +237,8 @@ public class FlyingEnemy : MonoBehaviour, IDamageable
         _logicalPosition = _rb.position;
 
         SetupHealthBar();
+        SetupAlertIndicator();
+        SetupTelegraphLine();
         UpdateHealthBar();
     }
 
@@ -162,7 +255,7 @@ public class FlyingEnemy : MonoBehaviour, IDamageable
     }
 
     /// <summary>
-    /// Odradza latającego przeciwnika w pozycji startowej z pełnym HP (styl Hollow Knight).
+    /// Odradza latającego przeciwnika w pozycji startowej z pełnym HP i czystym stanem Patrol (styl Hollow Knight).
     /// </summary>
     public void ResetEnemy()
     {
@@ -170,7 +263,12 @@ public class FlyingEnemy : MonoBehaviour, IDamageable
         _deathTimer = 0f;
         _damageFlashTimer = 0f;
         _waitTimer = 0f;
+        _stateTimer = 0f;
+        _repositionTimer = 0f;
+        _attackCooldownTimer = 0f;
+        _targetPlayer = null;
         _headingToB = true;
+        currentState = AIState.Patrol;
         currentHealth = maxHealth;
 
         gameObject.SetActive(true);
@@ -179,6 +277,8 @@ public class FlyingEnemy : MonoBehaviour, IDamageable
         if (_rb != null) _rb.position = _spawnPosition;
         if (_collider != null) _collider.enabled = true;
         if (_spriteRenderer != null) _spriteRenderer.color = _baseColor;
+        SetAlertIconVisible(false);
+        SetTelegraphLineVisible(false);
         UpdateHealthBar();
     }
 
@@ -200,6 +300,11 @@ public class FlyingEnemy : MonoBehaviour, IDamageable
             return;
         }
 
+        if (_attackCooldownTimer > 0f)
+        {
+            _attackCooldownTimer = Mathf.Max(0f, _attackCooldownTimer - Time.deltaTime);
+        }
+
         if (_damageFlashTimer > 0f)
         {
             _damageFlashTimer = Mathf.Max(0f, _damageFlashTimer - Time.deltaTime);
@@ -209,42 +314,325 @@ public class FlyingEnemy : MonoBehaviour, IDamageable
                 _spriteRenderer.color = Color.Lerp(_baseColor, damageFlashColor, t);
             }
         }
+        else if (currentState == AIState.Telegraph && _spriteRenderer != null)
+        {
+            float pulse = 0.55f + 0.45f * Mathf.Sin(Time.time * 34f);
+            _spriteRenderer.color = Color.Lerp(_baseColor, telegraphColor, pulse);
+        }
+        else if (_spriteRenderer != null)
+        {
+            _spriteRenderer.color = _baseColor;
+        }
     }
 
     private void FixedUpdate()
     {
         if (_isDead) return;
 
+        float dt = Time.fixedDeltaTime;
+        bool applyHover = true;
+
+        switch (currentState)
+        {
+            case AIState.Patrol:
+                UpdatePatrol(dt);
+                TryDetectPlayer();
+                break;
+
+            case AIState.Alert:
+                FaceTarget();
+                _stateTimer -= dt;
+                if (_stateTimer <= 0f) EnterState(AIState.Reposition);
+                break;
+
+            case AIState.Reposition:
+                UpdateReposition(dt);
+                break;
+
+            case AIState.Telegraph:
+                applyHover = false;
+                // Drobne drganie przed pikowaniem / strzałem + jasna linia telegrafu widoczna w ciemności!
+                Vector2 jitter = Random.insideUnitCircle * 0.05f;
+                _rb.MovePosition(_logicalPosition + jitter);
+                UpdateTelegraphLinePositions();
+                _stateTimer -= dt;
+                if (_stateTimer <= 0f)
+                {
+                    ExecuteAttack();
+                }
+                return;
+
+            case AIState.DiveSwoop:
+                applyHover = false;
+                UpdateDiveSwoop(dt);
+                break;
+
+            case AIState.Recover:
+                UpdateRecover(dt);
+                break;
+
+            case AIState.ReturnToPatrol:
+                UpdateReturnToPatrol(dt);
+                TryDetectPlayer();
+                break;
+        }
+
+        float hoverY = (applyHover && hoverAmplitude > 0f) ? Mathf.Sin(Time.time * hoverSpeed) * hoverAmplitude : 0f;
+        _rb.MovePosition(_logicalPosition + new Vector2(0f, hoverY));
+    }
+
+    private void EnterState(AIState next)
+    {
+        currentState = next;
+        switch (next)
+        {
+            case AIState.Patrol:
+                _targetPlayer = null;
+                SetAlertIconVisible(false);
+                break;
+
+            case AIState.Alert:
+                _stateTimer = alertDuration;
+                FaceTarget();
+                SetAlertIconVisible(true);
+                AudioManager.Play(SfxType.TriggerActivate);
+                break;
+
+            case AIState.Reposition:
+                _repositionTimer = 0f;
+                SetAlertIconVisible(false);
+                break;
+
+            case AIState.Telegraph:
+                _stateTimer = telegraphDuration;
+                _lockedAttackTarget = _targetPlayer != null ? (Vector2)_targetPlayer.transform.position : _logicalPosition + Vector2.down * 3f;
+                FacePoint(_lockedAttackTarget);
+                SetAlertIconVisible(true);
+                SetTelegraphLineVisible(true);
+                UpdateTelegraphLinePositions();
+                break;
+
+            case AIState.DiveSwoop:
+                SetTelegraphLineVisible(false);
+                _stateTimer = maxDiveDuration;
+                Vector2 toLocked = _lockedAttackTarget - _logicalPosition;
+                Vector2 dir = toLocked.sqrMagnitude > 0.01f ? toLocked.normalized : Vector2.down;
+                _diveEndpoint = _lockedAttackTarget + dir * diveOvershootDistance;
+                FacePoint(_diveEndpoint);
+                SetAlertIconVisible(false);
+                GameParticlesUtility.SpawnJumpBurst(_logicalPosition, telegraphColor, 7);
+                AudioManager.Play(SfxType.Dash);
+                break;
+
+            case AIState.Recover:
+                SetTelegraphLineVisible(false);
+                _stateTimer = recoverDuration;
+                _attackCooldownTimer = attackCooldown;
+                _recoverTarget = _logicalPosition + new Vector2(-_facingSign * 1.2f, 2.2f);
+                SetAlertIconVisible(false);
+                break;
+
+            case AIState.ReturnToPatrol:
+                _targetPlayer = null;
+                SetAlertIconVisible(false);
+                break;
+        }
+    }
+
+    private void UpdatePatrol(float dt)
+    {
         if (_waitTimer > 0f)
         {
-            _waitTimer -= Time.fixedDeltaTime;
+            _waitTimer -= dt;
+            return;
+        }
+
+        Vector2 target = _headingToB ? _pointB : _pointA;
+        Vector2 delta = target - _logicalPosition;
+        float dist = delta.magnitude;
+
+        if (dist <= 0.08f)
+        {
+            _logicalPosition = target;
+            _headingToB = !_headingToB;
+            _waitTimer = waitAtEnds;
         }
         else
         {
-            Vector2 target = _headingToB ? _pointB : _pointA;
-            Vector2 delta = target - _logicalPosition;
-            float dist = delta.magnitude;
+            _logicalPosition = Vector2.MoveTowards(_logicalPosition, target, moveSpeed * dt);
+            FacePoint(target);
+        }
+    }
 
-            if (dist <= 0.08f)
+    private void UpdateReposition(float dt)
+    {
+        if (!IsTargetValidAndClose(loseAggroRange))
+        {
+            EnterState(AIState.ReturnToPatrol);
+            return;
+        }
+
+        _repositionTimer += dt;
+        Vector2 pPos = _targetPlayer.transform.position;
+        float sideSign = _logicalPosition.x >= pPos.x ? 1f : -1f;
+
+        Vector2 desiredPos;
+        float triggerDist;
+        if (attackMode == AttackMode.DiveSwoop)
+        {
+            desiredPos = pPos + new Vector2(sideSign * 2.2f, attackHoverHeight);
+            triggerDist = 6.8f;
+        }
+        else
+        {
+            desiredPos = pPos + new Vector2(sideSign * preferredShootDistance, attackHoverHeight * 0.85f);
+            triggerDist = preferredShootDistance + 2.5f;
+        }
+
+        _logicalPosition = Vector2.MoveTowards(_logicalPosition, desiredPos, chaseSpeed * dt);
+        FacePoint(pPos);
+
+        float distToPerch = Vector2.Distance(_logicalPosition, desiredPos);
+        float distToPlayer = Vector2.Distance(_logicalPosition, pPos);
+
+        if (_attackCooldownTimer <= 0f && distToPlayer <= triggerDist && (distToPerch <= 1.25f || _repositionTimer >= 0.85f))
+        {
+            EnterState(AIState.Telegraph);
+        }
+    }
+
+    private void ExecuteAttack()
+    {
+        if (attackMode == AttackMode.DiveSwoop)
+        {
+            EnterState(AIState.DiveSwoop);
+        }
+        else
+        {
+            Vector2 dir = _lockedAttackTarget - _logicalPosition;
+            if (dir.sqrMagnitude < 0.01f) dir = new Vector2(_facingSign, -0.35f);
+            BossProjectile.Spawn(_logicalPosition, dir.normalized, projectileSpeed, projectileDamage, projectileColor, 0.36f);
+            GameParticlesUtility.SpawnDamageSparks(_logicalPosition, projectileColor, 8);
+            AudioManager.Play(SfxType.BowRelease);
+            EnterState(AIState.Recover);
+        }
+    }
+
+    private void UpdateDiveSwoop(float dt)
+    {
+        _stateTimer -= dt;
+        Vector2 nextPos = Vector2.MoveTowards(_logicalPosition, _diveEndpoint, diveSpeed * dt);
+
+        // Zatrzymujemy pikowanie, jeśli dotkniemy solidnego podłoża (żeby nie wbijał się głęboko w podłogę).
+        if (groundLayer.value != 0)
+        {
+            Vector2 step = nextPos - _logicalPosition;
+            if (step.sqrMagnitude > 0.0001f)
             {
-                _logicalPosition = target;
-                _headingToB = !_headingToB;
-                _waitTimer = waitAtEnds;
-            }
-            else
-            {
-                Vector2 dir = delta / dist;
-                _logicalPosition = Vector2.MoveTowards(_logicalPosition, target, moveSpeed * Time.fixedDeltaTime);
-                if (Mathf.Abs(dir.x) > 0.05f)
+                RaycastHit2D hit = Physics2D.CircleCast(_logicalPosition, 0.25f, step.normalized, step.magnitude, groundLayer);
+                if (hit.collider != null && !hit.collider.usedByEffector)
                 {
-                    _facingSign = Mathf.Sign(dir.x);
-                    SyncFacing();
+                    _logicalPosition = hit.centroid;
+                    GameParticlesUtility.SpawnLandingDust(_logicalPosition, 0.7f);
+                    EnterState(AIState.Recover);
+                    return;
                 }
             }
         }
 
-        float hoverY = hoverAmplitude > 0f ? Mathf.Sin(Time.time * hoverSpeed) * hoverAmplitude : 0f;
-        _rb.MovePosition(_logicalPosition + new Vector2(0f, hoverY));
+        _logicalPosition = nextPos;
+        if (_stateTimer <= 0f || Vector2.Distance(_logicalPosition, _diveEndpoint) <= 0.15f)
+        {
+            EnterState(AIState.Recover);
+        }
+    }
+
+    private void UpdateRecover(float dt)
+    {
+        _stateTimer -= dt;
+        _logicalPosition = Vector2.MoveTowards(_logicalPosition, _recoverTarget, chaseSpeed * 0.85f * dt);
+        if (_targetPlayer != null) FaceTarget();
+
+        if (_stateTimer <= 0f)
+        {
+            if (IsTargetValidAndClose(loseAggroRange))
+                EnterState(AIState.Reposition);
+            else
+                EnterState(AIState.ReturnToPatrol);
+        }
+    }
+
+    private void UpdateReturnToPatrol(float dt)
+    {
+        Vector2 home = Vector2.Distance(_logicalPosition, _pointA) <= Vector2.Distance(_logicalPosition, _pointB) ? _pointA : _pointB;
+        _logicalPosition = Vector2.MoveTowards(_logicalPosition, home, moveSpeed * 1.1f * dt);
+        FacePoint(home);
+
+        if (Vector2.Distance(_logicalPosition, home) <= 0.15f)
+        {
+            _headingToB = (home == _pointA);
+            EnterState(AIState.Patrol);
+        }
+    }
+
+    private void TryDetectPlayer()
+    {
+        PlayerController found = FindClosestVisiblePlayer(detectionRange);
+        if (found != null)
+        {
+            _targetPlayer = found;
+            EnterState(AIState.Alert);
+        }
+    }
+
+    private PlayerController FindClosestVisiblePlayer(float range)
+    {
+        PlayerController[] players = FindObjectsByType<PlayerController>(FindObjectsSortMode.None);
+        PlayerController best = null;
+        float bestDistSq = range * range;
+
+        for (int i = 0; i < players.Length; i++)
+        {
+            PlayerController p = players[i];
+            if (p == null || !p.gameObject.activeInHierarchy || p.IsDowned) continue;
+
+            Vector2 pPos = p.transform.position;
+            float dSq = (pPos - _logicalPosition).sqrMagnitude;
+            if (dSq > bestDistSq) continue;
+
+            // Sprawdzamy, czy wróg nie wykrywa gracza przez grubą ścianę z innego pokoju.
+            if (groundLayer.value != 0)
+            {
+                RaycastHit2D wallHit = Physics2D.Linecast(_logicalPosition, pPos, groundLayer);
+                if (wallHit.collider != null && !wallHit.collider.usedByEffector) continue;
+            }
+
+            bestDistSq = dSq;
+            best = p;
+        }
+
+        return best;
+    }
+
+    private bool IsTargetValidAndClose(float maxRange)
+    {
+        if (_targetPlayer == null || !_targetPlayer.gameObject.activeInHierarchy || _targetPlayer.IsDowned) return false;
+        return ((Vector2)_targetPlayer.transform.position - _logicalPosition).sqrMagnitude <= maxRange * maxRange;
+    }
+
+    private void FaceTarget()
+    {
+        if (_targetPlayer != null) FacePoint(_targetPlayer.transform.position);
+    }
+
+    private void FacePoint(Vector2 pt)
+    {
+        float dx = pt.x - _logicalPosition.x;
+        if (Mathf.Abs(dx) > 0.05f)
+        {
+            _facingSign = Mathf.Sign(dx);
+            SyncFacing();
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -275,6 +663,17 @@ public class FlyingEnemy : MonoBehaviour, IDamageable
             return HitResult.Killed;
         }
 
+        // Trafienie strzałą prowokuje latającego wroga do ataku na strzelca!
+        if (currentState == AIState.Patrol || currentState == AIState.ReturnToPatrol)
+        {
+            ArrowProjectile arrow = attacker != null ? attacker.GetComponent<ArrowProjectile>() : null;
+            if (arrow != null && arrow.OwnerPlayer != null && !arrow.OwnerPlayer.IsDowned)
+            {
+                _targetPlayer = arrow.OwnerPlayer;
+                EnterState(AIState.Alert);
+            }
+        }
+
         AudioManager.Play(SfxType.EnemyHit);
         return HitResult.Damaged;
     }
@@ -282,9 +681,14 @@ public class FlyingEnemy : MonoBehaviour, IDamageable
     private void Die()
     {
         _isDead = true;
+        currentState = AIState.Dead;
         _deathTimer = 0f;
         if (_collider != null) _collider.enabled = false;
         if (_healthBarRoot != null) _healthBarRoot.gameObject.SetActive(false);
+        SetAlertIconVisible(false);
+        SetTelegraphLineVisible(false);
+
+        CoinPickup.SpawnDroppedCoins(transform.position, 1);
 
         onDied?.Invoke();
         if (deathFadeDuration <= 0.001f) FinishDeath();
@@ -298,14 +702,16 @@ public class FlyingEnemy : MonoBehaviour, IDamageable
 
     private void TryDamagePlayer(Collider2D other)
     {
-        if (_isDead || other == null || contactDamage <= 0f) return;
+        if (_isDead || other == null) return;
+        float dmg = currentState == AIState.DiveSwoop ? diveContactDamage : contactDamage;
+        if (dmg <= 0f) return;
         if (Time.time - _lastContactTime < contactDamageCooldown) return;
 
         PlayerVitals vitals = other.GetComponentInParent<PlayerVitals>();
         if (vitals == null || vitals.IsDowned) return;
 
         _lastContactTime = Time.time;
-        vitals.TakeDamage(contactDamage);
+        vitals.TakeDamage(dmg);
 
         if (vitals.JustRespawnedThisFrame || vitals.IsDowned) return;
 
@@ -323,6 +729,15 @@ public class FlyingEnemy : MonoBehaviour, IDamageable
         }
     }
 
+    private void AutoWireLayers()
+    {
+        if (groundLayer.value == 0)
+        {
+            int groundIndex = LayerMask.NameToLayer("Ground");
+            if (groundIndex >= 0) groundLayer = 1 << groundIndex;
+        }
+    }
+
     private void ComputePatrolPoints(out Vector2 a, out Vector2 b)
     {
         Vector2 origin = transform.position;
@@ -337,6 +752,64 @@ public class FlyingEnemy : MonoBehaviour, IDamageable
             bool right = _facingSign >= 0f;
             _spriteRenderer.flipX = spriteFacesRight ? !right : right;
         }
+    }
+
+    private void SetupAlertIndicator()
+    {
+        _alertIconObj = new GameObject("AlertIndicator");
+        _alertIconObj.transform.SetParent(transform, false);
+        Vector3 s = transform.localScale;
+        Vector3 inv = new Vector3(Mathf.Abs(s.x) > 0.001f ? 1f / Mathf.Abs(s.x) : 1f, Mathf.Abs(s.y) > 0.001f ? 1f / Mathf.Abs(s.y) : 1f, 1f);
+        _alertIconObj.transform.localPosition = new Vector3(0f, (healthBarHeightOffset + 0.35f) * inv.y, 0f);
+        _alertIconObj.transform.localScale = inv;
+
+        TextMesh tm = _alertIconObj.AddComponent<TextMesh>();
+        tm.text = "!";
+        tm.fontSize = 64;
+        tm.characterSize = 0.07f;
+        tm.anchor = TextAnchor.MiddleCenter;
+        tm.alignment = TextAlignment.Center;
+        tm.color = new Color(1f, 0.85f, 0.2f, 1f);
+        MeshRenderer mr = _alertIconObj.GetComponent<MeshRenderer>();
+        if (mr != null) mr.sortingOrder = 20;
+        GameFontUtility.ApplyToTextMesh(tm, useBold: true);
+
+        _alertIconObj.SetActive(false);
+    }
+
+    private void SetAlertIconVisible(bool visible)
+    {
+        if (_alertIconObj != null) _alertIconObj.SetActive(visible);
+    }
+
+    private void SetupTelegraphLine()
+    {
+        GameObject lineGo = new GameObject("TelegraphLine");
+        lineGo.transform.SetParent(transform, false);
+        _telegraphLine = lineGo.AddComponent<LineRenderer>();
+        _telegraphLine.positionCount = 2;
+        _telegraphLine.startWidth = 0.09f;
+        _telegraphLine.endWidth = 0.03f;
+        _telegraphLine.useWorldSpace = true;
+        _telegraphLine.sortingOrder = 40;
+        _telegraphLine.sharedMaterial = GameParticlesUtility.GetSharedParticleMaterial();
+        Color hdrCol = telegraphColor * 1.6f;
+        hdrCol.a = 0.78f;
+        _telegraphLine.startColor = hdrCol;
+        _telegraphLine.endColor = new Color(hdrCol.r, hdrCol.g, hdrCol.b, 0.15f);
+        _telegraphLine.enabled = false;
+    }
+
+    private void SetTelegraphLineVisible(bool visible)
+    {
+        if (_telegraphLine != null) _telegraphLine.enabled = visible;
+    }
+
+    private void UpdateTelegraphLinePositions()
+    {
+        if (_telegraphLine == null || !_telegraphLine.enabled) return;
+        _telegraphLine.SetPosition(0, new Vector3(_logicalPosition.x, _logicalPosition.y, 0f));
+        _telegraphLine.SetPosition(1, new Vector3(_lockedAttackTarget.x, _lockedAttackTarget.y, 0f));
     }
 
     private void SetupHealthBar()
@@ -396,5 +869,8 @@ public class FlyingEnemy : MonoBehaviour, IDamageable
         Gizmos.DrawLine(a, b);
         Gizmos.DrawWireSphere(a, 0.16f);
         Gizmos.DrawWireSphere(b, 0.16f);
+
+        Gizmos.color = new Color(1f, 0.78f, 0.2f, 0.45f);
+        Gizmos.DrawWireSphere(transform.position, detectionRange);
     }
 }

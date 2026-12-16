@@ -34,16 +34,63 @@ public class MainMenuController : MonoBehaviour
     [SerializeField] private int canvasSortingOrder = 45;
 
     private Font _font;
+    private Font _boldFont;
     private GameObject _rootPanel;
     private GameObject _mainPage;
+    private GameObject _slotsPage;
     private GameObject _lanPage;
+    private GameObject _confirmDeleteOverlay;
     private GameObject _playButtonObj;
+    private GameObject _firstSlotButtonObj;
+    private Text _confirmDeleteText;
+    private int _pendingDeleteSlot = -1;
+
+    private readonly Text[] _slotTitleTexts = new Text[SaveGameManager.SlotCount];
+    private readonly Text[] _slotDetailTexts = new Text[SaveGameManager.SlotCount];
+    private readonly Text[] _slotActionTexts = new Text[SaveGameManager.SlotCount];
+    private readonly Image[] _slotActionBgs = new Image[SaveGameManager.SlotCount];
+    private readonly GameObject[] _slotDeleteButtons = new GameObject[SaveGameManager.SlotCount];
+    private readonly Text[] _slotDeleteTexts = new Text[SaveGameManager.SlotCount];
 
     private Image _btnSharedBg;
     private Image _btnKeyPadBg;
     private Image _btnTwoPadsBg;
+    private Image _btnRemotePlayBg;
     private Button _swapKeyPadBtn;
     private Text _swapKeyPadBtnText;
+
+    private Text _subtitleText;
+    private Text _sectionControlsText;
+    private Text _btnRemotePlayText;
+    private Text _btnSharedText;
+    private Text _btnKeyPadText;
+    private Text _btnTwoPadsText;
+    private Text _sectionAudioText;
+    private Text _languageBtnText;
+    private Text _playBtnText;
+    private Text _steamMenuBtnText;
+    private Text _quitBtnText;
+
+    private Text _slotsTitleText;
+    private Text _slotsSubText;
+    private Text _quickResumeBtnText;
+    private Text _slotsBackBtnText;
+    private Text _confirmTitleText;
+    private Text _confirmYesText;
+    private Text _confirmNoText;
+
+    private Text _lanTitleText;
+    private Text _lanSubText;
+    private Text _rptHeaderText;
+    private Text _btnStartRptText;
+    private Text _btnInviteRptText;
+    private Text _onlineHeaderText;
+    private Text _ipLabelText;
+    private Text _portLabelText;
+    private Text _btnSteamLobbyText;
+    private Text _btnHostLanText;
+    private Text _btnJoinLanText;
+    private Text _btnLanBackText;
 
     private Text _padStatusText;
     private Text _summaryText;
@@ -65,15 +112,25 @@ public class MainMenuController : MonoBehaviour
     private void Awake()
     {
         Instance = this;
-        _font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        _font = GameFontUtility.GetSemiBold();
+        _boldFont = GameFontUtility.GetBold();
         CoopSessionConfig.LoadSavedSettings();
         EnsureEventSystem();
         BuildMenuUI();
+        LocalizationManager.OnLanguageChanged += HandleLanguageChanged;
+        ApplyLocalization();
     }
 
     private void Start()
     {
         CoopSessionConfig.ApplyToScenePlayers();
+
+        if (SaveGameManager.SkipMainMenuOnNextLoad)
+        {
+            SaveGameManager.SkipMainMenuOnNextLoad = false;
+            CloseMenu(applyAndResume: false);
+            return;
+        }
 
         if (showMenuOnStart)
         {
@@ -87,8 +144,22 @@ public class MainMenuController : MonoBehaviour
 
     private void OnDestroy()
     {
+        LocalizationManager.OnLanguageChanged -= HandleLanguageChanged;
         if (Instance == this) Instance = null;
         if (_isOpen && Time.timeScale == 0f) Time.timeScale = 1f;
+    }
+
+    private void HandleLanguageChanged(GameLanguage _)
+    {
+        ApplyLocalization();
+        RefreshUI();
+        RefreshSlotsUI();
+    }
+
+    private void CycleLanguageClicked()
+    {
+        AudioManager.Play(SfxType.UiClick);
+        LocalizationManager.CycleLanguage();
     }
 
     private void Update()
@@ -135,8 +206,183 @@ public class MainMenuController : MonoBehaviour
     private void OnPlayClicked()
     {
         AudioManager.Play(SfxType.UiClick);
-        CoopSessionConfig.NetworkMode = CoopNetworkMode.Local;
+        CoopSessionConfig.NetworkMode = CoopSessionConfig.InputMode == CoopInputMode.SteamRemotePlayAuto
+            ? CoopNetworkMode.SteamRemotePlayTogether
+            : CoopNetworkMode.Local;
+        CoopSessionConfig.SaveSettings();
+        CoopSessionConfig.ApplyToScenePlayers();
+        ShowSlotsPage();
+    }
+
+    private void OnLaunchRemotePlayTogetherClicked()
+    {
+        AudioManager.Play(SfxType.UiClick);
+        CoopSessionConfig.InputMode = CoopInputMode.SteamRemotePlayAuto;
+        CoopSessionConfig.NetworkMode = CoopNetworkMode.SteamRemotePlayTogether;
+        CoopSessionConfig.SaveSettings();
+        CoopSessionConfig.ApplyToScenePlayers();
+        ShowSlotsPage();
+    }
+
+    private void OnInviteRemotePlayFriendClicked()
+    {
+        AudioManager.Play(SfxType.UiClick);
+        CoopNet.SteamBridge.OpenRemotePlayInviteOverlay();
+        RefreshLanStatus(CoopNet.SteamBridge.LastStatusMessage);
+    }
+
+    private void OnHostSteamLobbyClicked()
+    {
+        AudioManager.Play(SfxType.UiClick);
+        CoopSessionConfig.NetworkMode = CoopNetworkMode.SteamOnlineHost;
+        CoopNet.LocalOwnedPlayerNumber = 1;
+        CoopSessionConfig.SaveSettings();
+
+        if (CoopSessionConfig.RegisteredNetworkTransport != null && CoopSessionConfig.RegisteredNetworkTransport.StartSteamLobbyHost(2))
+        {
+            RefreshLanStatus(CoopSessionConfig.RegisteredNetworkTransport.StatusMessage);
+            ShowSlotsPage();
+        }
+        else
+        {
+            CoopNet.SteamBridge.CreateSteamLobby(2);
+            RefreshLanStatus(CoopNet.SteamBridge.LastStatusMessage);
+        }
+    }
+
+    private void ShowSlotsPage()
+    {
+        if (_mainPage != null) _mainPage.SetActive(false);
+        if (_lanPage != null) _lanPage.SetActive(false);
+        if (_confirmDeleteOverlay != null) _confirmDeleteOverlay.SetActive(false);
+        if (_slotsPage != null) _slotsPage.SetActive(true);
+        RefreshSlotsUI();
+
+        if (EventSystem.current != null && _firstSlotButtonObj != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+            EventSystem.current.SetSelectedGameObject(_firstSlotButtonObj);
+        }
+    }
+
+    private void OnSlotPlayClicked(int slotIndex)
+    {
+        AudioManager.Play(SfxType.UiClick);
+        if (SaveGameManager.SlotExists(slotIndex))
+        {
+            SaveGameManager.LoadSlot(slotIndex);
+        }
+        else
+        {
+            SaveGameManager.StartNewGameInSlot(slotIndex);
+        }
+    }
+
+    private void OnSlotDeleteRequested(int slotIndex)
+    {
+        if (!SaveGameManager.SlotExists(slotIndex)) return;
+        AudioManager.Play(SfxType.UiClick);
+        _pendingDeleteSlot = slotIndex;
+        if (_confirmDeleteText != null)
+        {
+            _confirmDeleteText.text = L.Format("slots.confirm_body", slotIndex);
+        }
+        if (_confirmDeleteOverlay != null) _confirmDeleteOverlay.SetActive(true);
+    }
+
+    private void OnConfirmDeleteSlot()
+    {
+        AudioManager.Play(SfxType.UiClick);
+        if (_pendingDeleteSlot >= 1)
+        {
+            SaveGameManager.DeleteSlot(_pendingDeleteSlot);
+            _pendingDeleteSlot = -1;
+        }
+        if (_confirmDeleteOverlay != null) _confirmDeleteOverlay.SetActive(false);
+        RefreshSlotsUI();
+    }
+
+    private void OnCancelDeleteSlot()
+    {
+        AudioManager.Play(SfxType.UiClick);
+        _pendingDeleteSlot = -1;
+        if (_confirmDeleteOverlay != null) _confirmDeleteOverlay.SetActive(false);
+    }
+
+    private void OnQuickResumeUnsavedClicked()
+    {
+        AudioManager.Play(SfxType.UiClick);
         CloseMenu(applyAndResume: true);
+    }
+
+    private void RefreshSlotsUI()
+    {
+        for (int i = 0; i < SaveGameManager.SlotCount; i++)
+        {
+            int slotNum = i + 1;
+            SaveSlotData data = SaveGameManager.PeekSlot(slotNum);
+            bool exists = data != null;
+
+            if (_slotTitleTexts[i] != null)
+            {
+                _slotTitleTexts[i].text = exists
+                    ? L.Format("slots.header_used", slotNum, data.completionPercent)
+                    : L.Format("slots.header_empty", slotNum);
+                _slotTitleTexts[i].color = exists
+                    ? new Color(1f, 0.92f, 0.50f, 1f)
+                    : new Color(0.75f, 0.80f, 0.88f, 1f);
+            }
+
+            if (_slotDetailTexts[i] != null)
+            {
+                if (exists)
+                {
+                    string powers = BuildPowersSummary(data);
+                    int disc = data.discoveredRoomIds != null ? data.discoveredRoomIds.Count : 0;
+                    int totRooms = Mathf.Max(disc, data.totalRoomCount);
+                    _slotDetailTexts[i].text = L.Format("slots.details",
+                        SaveGameManager.FormatPlayTime(data.playTimeSeconds),
+                        data.totalCoins, disc, totRooms, data.deathCount, powers, data.lastSavedIso);
+                }
+                else
+                {
+                    _slotDetailTexts[i].text = L.Get("slots.empty_desc");
+                }
+            }
+
+            if (_slotActionTexts[i] != null)
+            {
+                _slotActionTexts[i].text = exists ? L.Get("slots.continue") : L.Get("slots.new_game");
+            }
+
+            if (_slotDeleteTexts[i] != null)
+            {
+                _slotDeleteTexts[i].text = L.Get("slots.delete");
+            }
+
+            if (_slotActionBgs[i] != null)
+            {
+                _slotActionBgs[i].color = exists ? _accentPlayColor : new Color(0.22f, 0.44f, 0.72f, 1f);
+            }
+
+            if (_slotDeleteButtons[i] != null)
+            {
+                _slotDeleteButtons[i].SetActive(exists);
+            }
+        }
+    }
+
+    private static string BuildPowersSummary(SaveSlotData data)
+    {
+        var list = new System.Collections.Generic.List<string>();
+        if (data.wallJumpUnlocked) list.Add("WallJump");
+        if (data.doubleJumpUnlocked) list.Add("DoubleJump");
+        if (data.dashUnlocked) list.Add("Dash");
+        if (data.fireArrowUnlocked) list.Add("Fire");
+        if (data.heavyArrowUnlocked) list.Add("Heavy");
+        if (data.grappleArrowUnlocked) list.Add("Grapple");
+        if (data.armorPiercingArrowUnlocked) list.Add("Piercing");
+        return list.Count > 0 ? string.Join(", ", list) : L.Get("slots.powers_none");
     }
 
     private void SelectInputMode(CoopInputMode mode)
@@ -190,15 +436,18 @@ public class MainMenuController : MonoBehaviour
     private void ShowMainPage()
     {
         if (_mainPage != null) _mainPage.SetActive(true);
+        if (_slotsPage != null) _slotsPage.SetActive(false);
         if (_lanPage != null) _lanPage.SetActive(false);
+        if (_confirmDeleteOverlay != null) _confirmDeleteOverlay.SetActive(false);
     }
 
     private void ShowLanPage()
     {
         AudioManager.Play(SfxType.UiClick);
         if (_mainPage != null) _mainPage.SetActive(false);
+        if (_slotsPage != null) _slotsPage.SetActive(false);
         if (_lanPage != null) _lanPage.SetActive(true);
-        RefreshLanStatus("Ready — LAN Co-op hook (ICoopNetworkTransport) prepared for future Netcode/Mirror/FishNet.");
+        RefreshLanStatus(CoopNet.SteamBridge.LastStatusMessage);
     }
 
     private void OnHostLanClicked()
@@ -266,32 +515,69 @@ public class MainMenuController : MonoBehaviour
         if (_lanStatusText != null) _lanStatusText.text = msg;
     }
 
+    private void ApplyLocalization()
+    {
+        if (_subtitleText != null) _subtitleText.text = L.Get("menu.subtitle");
+        if (_sectionControlsText != null) _sectionControlsText.text = L.Get("menu.select_controls");
+        if (_btnRemotePlayText != null) _btnRemotePlayText.text = L.Get("menu.mode_remote_play");
+        if (_btnSharedText != null) _btnSharedText.text = L.Get("menu.mode_shared_kb");
+        if (_btnKeyPadText != null) _btnKeyPadText.text = L.Get("menu.mode_kb_pad");
+        if (_btnTwoPadsText != null) _btnTwoPadsText.text = L.Get("menu.mode_two_pads");
+        if (_sectionAudioText != null) _sectionAudioText.text = L.Get("menu.audio_section");
+        if (_languageBtnText != null) _languageBtnText.text = L.Format("common.language_btn", LocalizationManager.CurrentLanguageDisplayName);
+        if (_playBtnText != null) _playBtnText.text = L.Get("menu.play_coop");
+        if (_steamMenuBtnText != null) _steamMenuBtnText.text = L.Get("menu.steam_online");
+        if (_quitBtnText != null) _quitBtnText.text = L.Get("menu.quit");
+
+        if (_slotsTitleText != null) _slotsTitleText.text = L.Get("slots.title");
+        if (_slotsSubText != null) _slotsSubText.text = L.Get("slots.subtitle");
+        if (_quickResumeBtnText != null) _quickResumeBtnText.text = L.Get("slots.resume_current");
+        if (_slotsBackBtnText != null) _slotsBackBtnText.text = L.Get("common.back");
+        if (_confirmTitleText != null) _confirmTitleText.text = L.Get("slots.confirm_title");
+        if (_confirmYesText != null) _confirmYesText.text = L.Get("slots.confirm_yes");
+        if (_confirmNoText != null) _confirmNoText.text = L.Get("common.cancel");
+        if (_pendingDeleteSlot >= 1 && _confirmDeleteText != null) _confirmDeleteText.text = L.Format("slots.confirm_body", _pendingDeleteSlot);
+
+        if (_lanTitleText != null) _lanTitleText.text = L.Get("steam.title");
+        if (_lanSubText != null) _lanSubText.text = L.Get("steam.sub");
+        if (_rptHeaderText != null) _rptHeaderText.text = L.Get("steam.rpt_header");
+        if (_btnStartRptText != null) _btnStartRptText.text = L.Get("steam.start_rpt");
+        if (_btnInviteRptText != null) _btnInviteRptText.text = L.Get("steam.invite_friend");
+        if (_onlineHeaderText != null) _onlineHeaderText.text = L.Get("steam.online_header");
+        if (_ipLabelText != null) _ipLabelText.text = L.Get("steam.host_ip");
+        if (_portLabelText != null) _portLabelText.text = L.Get("steam.lan_port");
+        if (_btnSteamLobbyText != null) _btnSteamLobbyText.text = L.Get("steam.host_lobby");
+        if (_btnHostLanText != null) _btnHostLanText.text = L.Get("steam.host_lan");
+        if (_btnJoinLanText != null) _btnJoinLanText.text = L.Get("steam.join_lan");
+        if (_btnLanBackText != null) _btnLanBackText.text = L.Get("steam.back_main");
+    }
+
     private void RefreshUI()
     {
         CoopInputMode mode = CoopSessionConfig.InputMode;
         if (_btnSharedBg != null) _btnSharedBg.color = mode == CoopInputMode.SharedKeyboard ? _selectedBtnColor : _normalBtnColor;
         if (_btnKeyPadBg != null) _btnKeyPadBg.color = mode == CoopInputMode.KeyboardAndGamepad ? _selectedBtnColor : _normalBtnColor;
         if (_btnTwoPadsBg != null) _btnTwoPadsBg.color = mode == CoopInputMode.TwoGamepads ? _selectedBtnColor : _normalBtnColor;
+        if (_btnRemotePlayBg != null) _btnRemotePlayBg.color = mode == CoopInputMode.SteamRemotePlayAuto ? _selectedBtnColor : _normalBtnColor;
 
         if (_swapKeyPadBtn != null)
         {
-            _swapKeyPadBtn.gameObject.SetActive(mode == CoopInputMode.KeyboardAndGamepad);
+            bool showSwap = mode == CoopInputMode.KeyboardAndGamepad || (mode == CoopInputMode.SteamRemotePlayAuto && Gamepad.all.Count == 1);
+            _swapKeyPadBtn.gameObject.SetActive(showSwap);
             if (_swapKeyPadBtnText != null)
             {
                 _swapKeyPadBtnText.text = !CoopSessionConfig.SwapKeyboardAndGamepad
-                    ? "Role: P1 = Keyboard, P2 = Pad  (Click to Swap)"
-                    : "Role: P1 = Pad, P2 = Keyboard  (Click to Swap)";
+                    ? L.Get("menu.swap_p1_kb")
+                    : L.Get("menu.swap_p1_pad");
             }
         }
 
         int pads = Gamepad.all.Count;
         if (_padStatusText != null)
         {
-            string warn = (mode == CoopInputMode.TwoGamepads && pads < 2) || (mode == CoopInputMode.KeyboardAndGamepad && pads < 1)
-                ? "  [Connect controller(s)!]"
-                : "  [Ready]";
-            _padStatusText.text = $"Connected Controllers: {pads}{warn}";
-            _padStatusText.color = warn.Contains("Ready")
+            bool needsPad = (mode == CoopInputMode.TwoGamepads && pads < 2) || (mode == CoopInputMode.KeyboardAndGamepad && pads < 1);
+            _padStatusText.text = needsPad ? L.Format("menu.pads_need", pads) : L.Format("menu.pads_ready", pads);
+            _padStatusText.color = !needsPad
                 ? new Color(0.45f, 0.95f, 0.60f, 1f)
                 : new Color(1f, 0.78f, 0.32f, 1f);
         }
@@ -302,9 +588,10 @@ public class MainMenuController : MonoBehaviour
         }
 
         AudioManager mgr = AudioManager.Instance;
-        if (_masterVolText != null) _masterVolText.text = $"Master: {Mathf.RoundToInt(mgr.MasterVolume * 100f)}%";
-        if (_sfxVolText != null) _sfxVolText.text = $"SFX: {Mathf.RoundToInt(mgr.SfxVolume * 100f)}%";
-        if (_musicVolText != null) _musicVolText.text = $"Music: {Mathf.RoundToInt(mgr.MusicVolume * 100f)}%";
+        if (_masterVolText != null) _masterVolText.text = L.Format("menu.vol_master", Mathf.RoundToInt(mgr.MasterVolume * 100f));
+        if (_sfxVolText != null) _sfxVolText.text = L.Format("menu.vol_sfx", Mathf.RoundToInt(mgr.SfxVolume * 100f));
+        if (_musicVolText != null) _musicVolText.text = L.Format("menu.vol_music", Mathf.RoundToInt(mgr.MusicVolume * 100f));
+        if (_languageBtnText != null) _languageBtnText.text = L.Format("common.language_btn", LocalizationManager.CurrentLanguageDisplayName);
     }
 
     private void EnsureEventSystem()
@@ -338,54 +625,127 @@ public class MainMenuController : MonoBehaviour
         _rootPanel = CreatePanel(canvasObj.transform, "MainMenuBackdrop", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0.04f, 0.05f, 0.09f, 0.94f));
 
         // --- Strona główna ---
-        _mainPage = CreatePanel(_rootPanel.transform, "MainCard", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(900f, 760f), new Color(0.10f, 0.12f, 0.18f, 0.98f));
+        _mainPage = CreatePanel(_rootPanel.transform, "MainCard", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(920f, 820f), new Color(0.10f, 0.12f, 0.18f, 0.98f));
 
-        CreateLabel(_mainPage.transform, "Title", "KURO & SHIRO STRIKE BACK", 40, new Vector2(0f, -26f), new Vector2(840f, 54f), Color.white);
-        CreateLabel(_mainPage.transform, "Subtitle", "Deluxe Definitive Diamont Edition  —  Local Co-op & LAN Ready", 19, new Vector2(0f, -74f), new Vector2(840f, 30f), new Color(0.72f, 0.82f, 0.96f, 1f));
+        Text mainTitle = CreateLabel(_mainPage.transform, "Title", "KURO & SHIRO STRIKE BACK", 42, new Vector2(0f, -22f), new Vector2(860f, 56f), Color.white);
+        mainTitle.font = _boldFont;
+        _subtitleText = CreateLabel(_mainPage.transform, "Subtitle", "", 18, new Vector2(0f, -74f), new Vector2(860f, 28f), new Color(0.72f, 0.82f, 0.96f, 1f));
 
-        CreateLabel(_mainPage.transform, "SectionControls", "SELECT CONTROL MODE", 20, new Vector2(0f, -124f), new Vector2(820f, 30f), new Color(1f, 0.90f, 0.50f, 1f));
+        _sectionControlsText = CreateLabel(_mainPage.transform, "SectionControls", "", 20, new Vector2(0f, -118f), new Vector2(820f, 28f), new Color(1f, 0.90f, 0.50f, 1f));
 
-        CreateButton(_mainPage.transform, "Btn_SharedKeyboard", "1. Shared Keyboard (WASD + Arrows)", new Vector2(0f, -166f), new Vector2(680f, 52f), _normalBtnColor, () => SelectInputMode(CoopInputMode.SharedKeyboard), out _btnSharedBg, out _);
-        CreateButton(_mainPage.transform, "Btn_KeyPad", "2. Keyboard + Controller (1 Pad)", new Vector2(0f, -228f), new Vector2(680f, 52f), _normalBtnColor, () => SelectInputMode(CoopInputMode.KeyboardAndGamepad), out _btnKeyPadBg, out _);
-        CreateButton(_mainPage.transform, "Btn_TwoPads", "3. Two Controllers (2 Pads)", new Vector2(0f, -290f), new Vector2(680f, 52f), _normalBtnColor, () => SelectInputMode(CoopInputMode.TwoGamepads), out _btnTwoPadsBg, out _);
+        CreateButton(_mainPage.transform, "Btn_RemotePlay", "", new Vector2(0f, -154f), new Vector2(700f, 48f), _normalBtnColor, () => SelectInputMode(CoopInputMode.SteamRemotePlayAuto), out _btnRemotePlayBg, out _btnRemotePlayText);
+        CreateButton(_mainPage.transform, "Btn_SharedKeyboard", "", new Vector2(0f, -210f), new Vector2(700f, 48f), _normalBtnColor, () => SelectInputMode(CoopInputMode.SharedKeyboard), out _btnSharedBg, out _btnSharedText);
+        CreateButton(_mainPage.transform, "Btn_KeyPad", "", new Vector2(0f, -266f), new Vector2(700f, 48f), _normalBtnColor, () => SelectInputMode(CoopInputMode.KeyboardAndGamepad), out _btnKeyPadBg, out _btnKeyPadText);
+        CreateButton(_mainPage.transform, "Btn_TwoPads", "", new Vector2(0f, -322f), new Vector2(700f, 48f), _normalBtnColor, () => SelectInputMode(CoopInputMode.TwoGamepads), out _btnTwoPadsBg, out _btnTwoPadsText);
 
-        GameObject swapObj = CreateButton(_mainPage.transform, "Btn_SwapRoles", "Role: P1 = Keyboard, P2 = Pad (Click to Swap)", new Vector2(0f, -352f), new Vector2(560f, 40f), new Color(0.26f, 0.30f, 0.42f, 1f), ToggleSwapKeyboardAndGamepad, out _, out _swapKeyPadBtnText);
+        GameObject swapObj = CreateButton(_mainPage.transform, "Btn_SwapRoles", "", new Vector2(0f, -380f), new Vector2(560f, 38f), new Color(0.26f, 0.30f, 0.42f, 1f), ToggleSwapKeyboardAndGamepad, out _, out _swapKeyPadBtnText);
         _swapKeyPadBtn = swapObj.GetComponent<Button>();
 
-        _padStatusText = CreateLabel(_mainPage.transform, "PadStatus", "Connected Controllers: 0", 17, new Vector2(0f, -402f), new Vector2(820f, 26f), Color.white);
-        _summaryText = CreateLabel(_mainPage.transform, "ControlSummary", "", 16, new Vector2(0f, -434f), new Vector2(840f, 28f), new Color(0.84f, 0.88f, 0.94f, 1f));
+        _padStatusText = CreateLabel(_mainPage.transform, "PadStatus", "", 17, new Vector2(0f, -428f), new Vector2(840f, 26f), Color.white);
+        _summaryText = CreateLabel(_mainPage.transform, "ControlSummary", "", 15, new Vector2(0f, -458f), new Vector2(860f, 28f), new Color(0.84f, 0.88f, 0.94f, 1f));
 
-        // Audio bar
-        CreateLabel(_mainPage.transform, "SectionAudio", "AUDIO SETTINGS", 18, new Vector2(0f, -482f), new Vector2(820f, 26f), new Color(0.75f, 0.88f, 1f, 1f));
-        CreateButton(_mainPage.transform, "Btn_MasterVol", "Master: 85%", new Vector2(-225f, -518f), new Vector2(205f, 44f), _normalBtnColor, CycleMasterVolume, out _, out _masterVolText);
-        CreateButton(_mainPage.transform, "Btn_SfxVol", "SFX: 85%", new Vector2(0f, -518f), new Vector2(205f, 44f), _normalBtnColor, CycleSfxVolume, out _, out _sfxVolText);
-        CreateButton(_mainPage.transform, "Btn_MusicVol", "Music: 55%", new Vector2(225f, -518f), new Vector2(205f, 44f), _normalBtnColor, CycleMusicVolume, out _, out _musicVolText);
+        // Audio + Wybór Języka (PL / EN / DE)
+        _sectionAudioText = CreateLabel(_mainPage.transform, "SectionAudio", "", 18, new Vector2(0f, -504f), new Vector2(820f, 26f), new Color(0.75f, 0.88f, 1f, 1f));
+        CreateButton(_mainPage.transform, "Btn_MasterVol", "", new Vector2(-300f, -538f), new Vector2(185f, 44f), _normalBtnColor, CycleMasterVolume, out _, out _masterVolText);
+        CreateButton(_mainPage.transform, "Btn_SfxVol", "", new Vector2(-102f, -538f), new Vector2(185f, 44f), _normalBtnColor, CycleSfxVolume, out _, out _sfxVolText);
+        CreateButton(_mainPage.transform, "Btn_MusicVol", "", new Vector2(96f, -538f), new Vector2(185f, 44f), _normalBtnColor, CycleMusicVolume, out _, out _musicVolText);
+        CreateButton(_mainPage.transform, "Btn_Language", "", new Vector2(300f, -538f), new Vector2(198f, 44f), new Color(0.24f, 0.34f, 0.48f, 1f), CycleLanguageClicked, out _, out _languageBtnText);
 
-        // Play / LAN / Quit
-        _playButtonObj = CreateButton(_mainPage.transform, "Btn_Play", "PLAY LOCAL CO-OP", new Vector2(0f, -586f), new Vector2(440f, 60f), _accentPlayColor, OnPlayClicked, out _, out _);
-        CreateButton(_mainPage.transform, "Btn_LanMenu", "ONLINE / LAN CO-OP (Host / Join)", new Vector2(-150f, -664f), new Vector2(360f, 48f), new Color(0.22f, 0.34f, 0.52f, 1f), ShowLanPage, out _, out _);
-        CreateButton(_mainPage.transform, "Btn_Quit", "QUIT", new Vector2(215f, -664f), new Vector2(210f, 48f), new Color(0.50f, 0.20f, 0.22f, 1f), OnQuitClicked, out _, out _);
+        // Play / Steam & LAN / Quit
+        _playButtonObj = CreateButton(_mainPage.transform, "Btn_Play", "", new Vector2(0f, -606f), new Vector2(460f, 58f), _accentPlayColor, OnPlayClicked, out _, out _playBtnText);
+        CreateButton(_mainPage.transform, "Btn_LanMenu", "", new Vector2(-150f, -682f), new Vector2(380f, 48f), new Color(0.18f, 0.36f, 0.56f, 1f), ShowLanPage, out _, out _steamMenuBtnText);
+        CreateButton(_mainPage.transform, "Btn_Quit", "", new Vector2(225f, -682f), new Vector2(210f, 48f), new Color(0.50f, 0.20f, 0.22f, 1f), OnQuitClicked, out _, out _quitBtnText);
 
-        // --- Podstrona LAN Co-op (Furtka sieciowa) ---
-        _lanPage = CreatePanel(_rootPanel.transform, "LanCard", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(780f, 540f), new Color(0.10f, 0.12f, 0.18f, 0.98f));
+        // --- Podstrona Steam Remote Play Together & Online Netcode ---
+        _lanPage = CreatePanel(_rootPanel.transform, "LanCard", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(860f, 680f), new Color(0.10f, 0.12f, 0.18f, 0.98f));
 
-        CreateLabel(_lanPage.transform, "LanTitle", "ONLINE / LAN CO-OP", 34, new Vector2(0f, -28f), new Vector2(720f, 48f), Color.white);
-        CreateLabel(_lanPage.transform, "LanSub", "Architecture hook ready for LAN (Netcode / Mirror / FishNet via ICoopNetworkTransport)", 16, new Vector2(0f, -78f), new Vector2(720f, 28f), new Color(0.75f, 0.85f, 0.98f, 1f));
+        _lanTitleText = CreateLabel(_lanPage.transform, "LanTitle", "", 34, new Vector2(0f, -24f), new Vector2(800f, 46f), Color.white);
+        _lanTitleText.font = _boldFont;
+        _lanSubText = CreateLabel(_lanPage.transform, "LanSub", "", 15, new Vector2(0f, -74f), new Vector2(800f, 26f), new Color(0.75f, 0.85f, 0.98f, 1f));
 
-        CreateLabel(_lanPage.transform, "IpLabel", "Host IP Address:", 18, new Vector2(-210f, -138f), new Vector2(240f, 34f), Color.white);
-        _lanIpInput = CreateInputField(_lanPage.transform, "IpInput", CoopSessionConfig.LanIpAddress, new Vector2(90f, -138f), new Vector2(340f, 42f));
+        _rptHeaderText = CreateLabel(_lanPage.transform, "RptHeader", "", 18, new Vector2(0f, -118f), new Vector2(780f, 26f), new Color(0.45f, 0.94f, 1f, 1f));
+        CreateButton(_lanPage.transform, "Btn_StartRPT", "", new Vector2(-175f, -154f), new Vector2(330f, 52f), _accentPlayColor, OnLaunchRemotePlayTogetherClicked, out _, out _btnStartRptText);
+        CreateButton(_lanPage.transform, "Btn_InviteRPT", "", new Vector2(175f, -154f), new Vector2(330f, 52f), new Color(0.18f, 0.44f, 0.68f, 1f), OnInviteRemotePlayFriendClicked, out _, out _btnInviteRptText);
 
-        CreateLabel(_lanPage.transform, "PortLabel", "LAN Port:", 18, new Vector2(-210f, -196f), new Vector2(240f, 34f), Color.white);
-        _lanPortInput = CreateInputField(_lanPage.transform, "PortInput", CoopSessionConfig.LanPort.ToString(), new Vector2(90f, -196f), new Vector2(340f, 42f));
+        _onlineHeaderText = CreateLabel(_lanPage.transform, "OnlineHeader", "", 18, new Vector2(0f, -230f), new Vector2(780f, 26f), new Color(1f, 0.88f, 0.50f, 1f));
+        _ipLabelText = CreateLabel(_lanPage.transform, "IpLabel", "", 18, new Vector2(-210f, -270f), new Vector2(240f, 34f), Color.white);
+        _lanIpInput = CreateInputField(_lanPage.transform, "IpInput", CoopSessionConfig.LanIpAddress, new Vector2(90f, -270f), new Vector2(340f, 42f));
 
-        CreateButton(_lanPage.transform, "Btn_HostLan", "HOST LAN GAME", new Vector2(-150f, -270f), new Vector2(270f, 54f), _accentPlayColor, OnHostLanClicked, out _, out _);
-        CreateButton(_lanPage.transform, "Btn_JoinLan", "JOIN LAN GAME", new Vector2(150f, -270f), new Vector2(270f, 54f), new Color(0.22f, 0.44f, 0.72f, 1f), OnJoinLanClicked, out _, out _);
+        _portLabelText = CreateLabel(_lanPage.transform, "PortLabel", "", 18, new Vector2(-210f, -326f), new Vector2(240f, 34f), Color.white);
+        _lanPortInput = CreateInputField(_lanPage.transform, "PortInput", CoopSessionConfig.LanPort.ToString(), new Vector2(90f, -326f), new Vector2(340f, 42f));
 
-        _lanStatusText = CreateLabel(_lanPage.transform, "LanStatus", "", 16, new Vector2(0f, -352f), new Vector2(700f, 70f), new Color(1f, 0.88f, 0.55f, 1f));
+        CreateButton(_lanPage.transform, "Btn_SteamLobby", "", new Vector2(-235f, -392f), new Vector2(225f, 50f), new Color(0.20f, 0.48f, 0.72f, 1f), OnHostSteamLobbyClicked, out _, out _btnSteamLobbyText);
+        CreateButton(_lanPage.transform, "Btn_HostLan", "", new Vector2(0f, -392f), new Vector2(215f, 50f), _accentPlayColor, OnHostLanClicked, out _, out _btnHostLanText);
+        CreateButton(_lanPage.transform, "Btn_JoinLan", "", new Vector2(235f, -392f), new Vector2(225f, 50f), new Color(0.28f, 0.42f, 0.66f, 1f), OnJoinLanClicked, out _, out _btnJoinLanText);
+
+        _lanStatusText = CreateLabel(_lanPage.transform, "LanStatus", "", 16, new Vector2(0f, -468f), new Vector2(780f, 92f), new Color(1f, 0.88f, 0.55f, 1f));
         _lanStatusText.horizontalOverflow = HorizontalWrapMode.Wrap;
 
-        CreateButton(_lanPage.transform, "Btn_LanBack", "BACK TO MAIN MENU", new Vector2(0f, -456f), new Vector2(320f, 48f), _normalBtnColor, () => { AudioManager.Play(SfxType.UiClick); ShowMainPage(); }, out _, out _);
+        CreateButton(_lanPage.transform, "Btn_LanBack", "", new Vector2(0f, -592f), new Vector2(320f, 48f), _normalBtnColor, () => { AudioManager.Play(SfxType.UiClick); ShowMainPage(); }, out _, out _btnLanBackText);
         _lanPage.SetActive(false);
+
+        // --- Podstrona wyboru 3 Slotów Zapisu (Hollow Knight style) ---
+        _slotsPage = CreatePanel(_rootPanel.transform, "SaveSlotsCard", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(960f, 760f), new Color(0.10f, 0.12f, 0.18f, 0.98f));
+
+        _slotsTitleText = CreateLabel(_slotsPage.transform, "SlotsTitle", "", 34, new Vector2(0f, -24f), new Vector2(900f, 48f), Color.white);
+        _slotsTitleText.font = _boldFont;
+        _slotsSubText = CreateLabel(_slotsPage.transform, "SlotsSub", "", 16, new Vector2(0f, -74f), new Vector2(900f, 26f), new Color(0.74f, 0.84f, 0.96f, 1f));
+
+        for (int i = 0; i < SaveGameManager.SlotCount; i++)
+        {
+            int slotNum = i + 1;
+            float cardY = -124f - i * 164f;
+            GameObject card = CreatePanel(_slotsPage.transform, $"SlotCard_{slotNum}",
+                new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
+                new Vector2(0f, cardY), new Vector2(880f, 146f), new Color(0.14f, 0.17f, 0.24f, 1f));
+
+            Text titleT = CreateLabel(card.transform, "SlotTitle", $"SLOT {slotNum}", 22, new Vector2(-120f, -14f), new Vector2(580f, 32f), Color.white);
+            titleT.alignment = TextAnchor.MiddleLeft;
+            _slotTitleTexts[i] = titleT;
+
+            Text detailT = CreateLabel(card.transform, "SlotDetails", "", 15, new Vector2(-120f, -54f), new Vector2(580f, 76f), new Color(0.84f, 0.88f, 0.94f, 1f));
+            detailT.alignment = TextAnchor.UpperLeft;
+            detailT.horizontalOverflow = HorizontalWrapMode.Wrap;
+            _slotDetailTexts[i] = detailT;
+
+            GameObject playBtn = CreateButton(card.transform, $"Btn_PlaySlot_{slotNum}", "",
+                new Vector2(310f, -24f), new Vector2(200f, 52f), _accentPlayColor,
+                () => OnSlotPlayClicked(slotNum), out _slotActionBgs[i], out _slotActionTexts[i]);
+
+            if (i == 0) _firstSlotButtonObj = playBtn;
+
+            _slotDeleteButtons[i] = CreateButton(card.transform, $"Btn_DeleteSlot_{slotNum}", "",
+                new Vector2(310f, -86f), new Vector2(200f, 40f), new Color(0.54f, 0.20f, 0.22f, 1f),
+                () => OnSlotDeleteRequested(slotNum), out _, out _slotDeleteTexts[i]);
+        }
+
+        CreateButton(_slotsPage.transform, "Btn_QuickResume", "",
+            new Vector2(-130f, -636f), new Vector2(490f, 48f), new Color(0.24f, 0.30f, 0.40f, 1f),
+            OnQuickResumeUnsavedClicked, out _, out _quickResumeBtnText);
+
+        CreateButton(_slotsPage.transform, "Btn_SlotsBack", "",
+            new Vector2(290f, -636f), new Vector2(240f, 48f), _normalBtnColor,
+            () => { AudioManager.Play(SfxType.UiClick); ShowMainPage(); }, out _, out _slotsBackBtnText);
+
+        _slotsPage.SetActive(false);
+
+        // --- Okno potwierdzenia usunięcia slotu ---
+        _confirmDeleteOverlay = CreatePanel(_rootPanel.transform, "ConfirmDeleteOverlay",
+            Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0.02f, 0.02f, 0.04f, 0.78f));
+
+        GameObject confirmBox = CreatePanel(_confirmDeleteOverlay.transform, "ConfirmBox",
+            new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
+            Vector2.zero, new Vector2(580f, 250f), new Color(0.14f, 0.13f, 0.18f, 0.98f));
+
+        _confirmTitleText = CreateLabel(confirmBox.transform, "ConfirmTitle", "", 26, new Vector2(0f, -22f), new Vector2(520f, 38f), new Color(1f, 0.42f, 0.42f, 1f));
+        _confirmTitleText.font = _boldFont;
+        _confirmDeleteText = CreateLabel(confirmBox.transform, "ConfirmBody", "", 18, new Vector2(0f, -76f), new Vector2(520f, 70f), Color.white);
+        _confirmDeleteText.horizontalOverflow = HorizontalWrapMode.Wrap;
+
+        CreateButton(confirmBox.transform, "Btn_ConfirmYes", "", new Vector2(-120f, -172f), new Vector2(210f, 48f), new Color(0.66f, 0.18f, 0.22f, 1f), OnConfirmDeleteSlot, out _, out _confirmYesText);
+        CreateButton(confirmBox.transform, "Btn_ConfirmNo", "", new Vector2(120f, -172f), new Vector2(210f, 48f), _normalBtnColor, OnCancelDeleteSlot, out _, out _confirmNoText);
+
+        _confirmDeleteOverlay.SetActive(false);
     }
 
     private GameObject CreatePanel(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, Vector2 pivot, Vector2 pos, Vector2 size, Color color)

@@ -35,9 +35,11 @@ public class FlammableObject : MonoBehaviour
     public UnityEvent onBurnedOut;
 
     private bool _isBurning;
+    private bool _isBurned;
     private float _burnTimer;
 
     public bool IsBurning => _isBurning;
+    public bool IsBurned => _isBurning || _isBurned;
 
     private void Reset()
     {
@@ -67,6 +69,7 @@ public class FlammableObject : MonoBehaviour
 
         if (_burnTimer >= burnDuration)
         {
+            _isBurned = true;
             onBurnedOut?.Invoke();
             if (disableInsteadOfDestroy) gameObject.SetActive(false);
             else Destroy(gameObject);
@@ -75,10 +78,21 @@ public class FlammableObject : MonoBehaviour
 
     public void Ignite()
     {
-        if (_isBurning) return;
+        if (_isBurning || _isBurned) return;
 
         _isBurning = true;
         _burnTimer = 0f;
         onIgnited?.Invoke();
+        SaveGameManager.NotifyFlammableBurned(this);
+    }
+
+    /// <summary>
+    /// Odtwarza stan spalonej przeszkody przy wczytywaniu zapisu JSON (bez dźwięku i animacji).
+    /// </summary>
+    public void MarkBurnedFromSave()
+    {
+        _isBurned = true;
+        _isBurning = false;
+        gameObject.SetActive(false);
     }
 }

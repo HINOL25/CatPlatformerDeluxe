@@ -33,7 +33,7 @@ public class InteractionPromptUI : MonoBehaviour
     [Header("Wygląd")]
     [SerializeField] private Color backgroundColor = new Color(0.07f, 0.09f, 0.14f, 0.88f);
     [SerializeField] private Color textColor = new Color(1f, 0.96f, 0.78f, 1f);
-    [SerializeField] private int sortingOrder = 40;
+    [SerializeField] private int sortingOrder = 58;
 
     private PlayerController _player;
     private GameObject _canvasRoot;
@@ -44,7 +44,7 @@ public class InteractionPromptUI : MonoBehaviour
     private void Awake()
     {
         _player = GetComponent<PlayerController>();
-        _font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        _font = GameFontUtility.GetSemiBold();
         BuildWorldPrompt();
     }
 
@@ -122,11 +122,11 @@ public class InteractionPromptUI : MonoBehaviour
             ? "Y"
             : _player.InteractKey.ToString();
 
-        string actionLabel = string.IsNullOrEmpty(nearest.InteractionPrompt) ? "Interact" : nearest.InteractionPrompt;
+        string actionLabel = string.IsNullOrEmpty(nearest.InteractionPrompt) ? L.Get("prompt.interact") : nearest.InteractionPrompt;
         _promptText.text = $"[{keyHint}] {actionLabel}";
 
-        // Dopasowujemy szerokość dymku do długości tekstu, aby wyglądał schludnie.
-        float preferredW = Mathf.Clamp(_promptText.preferredWidth + 32f, 150f, 460f);
+        // Dopasowujemy szerokość dymku do długości tekstu, aby wyglądał schludnie (także przy opisach w Sklepie Noita).
+        float preferredW = Mathf.Clamp(_promptText.preferredWidth + 36f, 150f, 600f);
         RectTransform canvasRt = _canvasRoot.GetComponent<RectTransform>();
         canvasRt.sizeDelta = new Vector2(preferredW, 48f);
 

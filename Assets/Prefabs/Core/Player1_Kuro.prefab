@@ -17,6 +17,8 @@ GameObject:
   - component: {fileID: 1397389079981573907}
   - component: {fileID: 4019032441577769520}
   - component: {fileID: 792619597669583424}
+  - component: {fileID: 2386900095502492768}
+  - component: {fileID: 7646469745226900566}
   m_Layer: 0
   m_Name: Player1_Kuro
   m_TagString: Untagged
@@ -381,6 +383,8 @@ MonoBehaviour:
   enableReviveSystem: 1
   reviveTimeout: 10
   reviveHealthPercent: 0.5
+  maxRevivesPerCheckpoint: 1
+  safeRelocateSearchRadius: 9
   reviveBarHeightOffset: 0.95
   triggerHitstopOnDamage: 1
   damageCameraShakeIntensity: 0.22
@@ -390,6 +394,7 @@ MonoBehaviour:
   restoreFullVitalsOnRespawn: 1
   isDowned: 0
   reviveTimeRemaining: 0
+  remainingRevives: 1
   onHealthChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -426,10 +431,27 @@ MonoBehaviour:
   landSquashScale: {x: 1.3, y: 0.72}
   dashStretchScale: {x: 1.36, y: 0.7}
   returnSpeed: 14
+  enableProceduralMotion: 1
+  idleBreathSpeed: 3.2
+  idleBreathAmount: 0.035
+  runBobSpeed: 16
+  runBobHeight: 0.075
+  runLeanMaxDegrees: 10
+  wallSlideLeanDegrees: 13
+  enableDoubleJumpFlip: 1
+  doubleJumpFlipDuration: 0.28
+  showAimBowVisual: 1
+  bowOrbitRadius: 0.36
+  bowWoodColor: {r: 0.85, g: 0.66, b: 0.38, a: 1}
+  bowStringColor: {r: 0.95, g: 0.96, b: 1, a: 0.92}
+  enableDashAfterimages: 1
+  afterimageInterval: 0.038
+  afterimageLifetime: 0.24
   enableParticles: 1
   dashParticleColor: {r: 0.65, g: 0.92, b: 1, a: 0.95}
   jumpDustColor: {r: 0.95, g: 0.94, b: 0.88, a: 0.9}
   wallSlideDustInterval: 0.14
+  runFootstepDustInterval: 0.22
   damageFlashColor: {r: 1, g: 0.32, b: 0.32, a: 1}
   damageFlashDuration: 0.18
 --- !u!114 &792619597669583424
@@ -450,6 +472,45 @@ MonoBehaviour:
   backgroundColor: {r: 0.07, g: 0.09, b: 0.14, a: 0.88}
   textColor: {r: 1, g: 0.96, b: 0.78, a: 1}
   sortingOrder: 40
+--- !u!114 &2386900095502492768
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1541272633691780702}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0646834453c7bf34983c73eac074272b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerLightAura
+  lightEnabled: 0
+  autoColorByPlayerNumber: 1
+  kuroLightColor: {r: 0.55, g: 0.8, b: 1, a: 1}
+  shiroLightColor: {r: 1, g: 0.9, b: 0.62, a: 1}
+  customLightColor: {r: 0.95, g: 0.95, b: 1, a: 1}
+  maxIntensity: 1.25
+  innerRadius: 1.5
+  outerRadius: 6.5
+  falloffIntensity: 0.55
+  castShadows: 1
+  shadowStrength: 0.84
+  fadeSpeed: 4.5
+  pulseAmplitude: 0.06
+  pulseSpeed: 2.4
+  isEffectivelyOn: 0
+--- !u!114 &7646469745226900566
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1541272633691780702}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0f19748a9814f941a0df6ee4af9c960, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimatorBridge
 --- !u!1 &2133582650213878164
 GameObject:
   m_ObjectHideFlags: 0

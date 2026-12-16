@@ -134,6 +134,15 @@ public class ArrowToggleTrigger : MonoBehaviour
         ApplyStateVisualsAndTargets(invokeEvents: true);
     }
 
+    /// <summary>
+    /// Odtwarza stan tarczy strzeleckiej z zapisu JSON (bez ponownego przełączania niezależnie zapisanych drzwi).
+    /// </summary>
+    public void RestoreStateFromSave(bool stateOn)
+    {
+        isOn = stateOn;
+        if (visualRenderer != null) visualRenderer.color = isOn ? onColor : offColor;
+    }
+
     private void ApplyStateVisualsAndTargets(bool invokeEvents)
     {
         if (visualRenderer != null) visualRenderer.color = isOn ? onColor : offColor;

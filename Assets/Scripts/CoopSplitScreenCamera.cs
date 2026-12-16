@@ -141,6 +141,36 @@ public class CoopSplitScreenCamera : MonoBehaviour
         _activeInstance._shakeTimer = Mathf.Max(_activeInstance._shakeTimer, duration);
     }
 
+    /// <summary>
+    /// Natychmiast przeskakuje kamerą na aktualną pozycję graczy (używane m.in. po wczytaniu zapisu gry
+    /// na odległym Checkpoincie, aby uniknąć przelotu kamery przez całą mapę).
+    /// </summary>
+    public static void SnapToPlayersImmediate()
+    {
+        if (_activeInstance == null) return;
+        CoopSplitScreenCamera c = _activeInstance;
+        c.ResolvePlayers();
+        c._smoothedLookAheadP1 = Vector2.zero;
+        c._smoothedLookAheadP2 = Vector2.zero;
+        c._wantSplit = false;
+        c._splitBlend = 0f;
+        if (c.isSplitActive) c.SetSplitRigEnabled(false);
+
+        if (c.player1 != null && c.player2 != null)
+        {
+            Vector2 mid = ((Vector2)c.player1.position + (Vector2)c.player2.position) * 0.5f + c.lookOffset;
+            c.transform.position = new Vector3(mid.x, mid.y, c.transform.position.z);
+            if (c._mainCam != null) c._mainCam.orthographicSize = c.minOrthoSize;
+        }
+        else if (c.player1 != null || c.player2 != null)
+        {
+            Transform single = c.player1 != null ? c.player1 : c.player2;
+            Vector2 pos = (Vector2)single.position + c.lookOffset;
+            c.transform.position = new Vector3(pos.x, pos.y, c.transform.position.z);
+            if (c._mainCam != null) c._mainCam.orthographicSize = c.minOrthoSize;
+        }
+    }
+
     public bool EnableDynamicSplitScreen
     {
         get => enableDynamicSplitScreen;
@@ -159,7 +189,11 @@ public class CoopSplitScreenCamera : MonoBehaviour
         }
     }
 
+    public static CoopSplitScreenCamera ActiveInstance => _activeInstance;
     public bool IsSplitActive => isSplitActive;
+    public Camera Player1Camera => _p1Cam;
+    public Camera Player2Camera => _p2Cam;
+    public float SmoothSplitBlend => isSplitActive ? Mathf.SmoothStep(0f, 1f, _splitBlend) : 0f;
 
     private void Awake()
     {
@@ -559,6 +593,7 @@ public class CoopSplitScreenCamera : MonoBehaviour
             uacd = camObj.AddComponent<UniversalAdditionalCameraData>();
         }
         uacd.renderType = CameraRenderType.Base;
+        uacd.renderPostProcessing = true;
         return cam;
     }
 
@@ -574,8 +609,11 @@ public class CoopSplitScreenCamera : MonoBehaviour
 
         ReleaseRenderTextures();
 
-        _rt1 = new RenderTexture(w, h, 16, RenderTextureFormat.ARGB32) { name = "SplitRT_P1" };
-        _rt2 = new RenderTexture(w, h, 16, RenderTextureFormat.ARGB32) { name = "SplitRT_P2" };
+        RenderTextureFormat rtFormat = SystemInfo.SupportsRenderTextureFormat(RenderTextureFormat.DefaultHDR)
+            ? RenderTextureFormat.DefaultHDR
+            : RenderTextureFormat.ARGB32;
+        _rt1 = new RenderTexture(w, h, 16, rtFormat) { name = "SplitRT_P1" };
+        _rt2 = new RenderTexture(w, h, 16, rtFormat) { name = "SplitRT_P2" };
         _rt1.Create();
         _rt2.Create();
 

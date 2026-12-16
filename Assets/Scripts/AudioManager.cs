@@ -30,9 +30,14 @@ public enum SfxType
     MirrorRotate,
     TriggerActivate,
     CoinPickup,
+    CoinDrop,
     AbilityUnlock,
     WindGust,
-    UiClick
+    UiClick,
+    ShopBuy,
+    ShopDenied,
+    SaveComplete,
+    HealPickup
 }
 
 /// <summary>
@@ -114,9 +119,14 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip sfxMirrorRotate;
     [SerializeField] private AudioClip sfxTriggerActivate;
     [SerializeField] private AudioClip sfxCoinPickup;
+    [SerializeField] private AudioClip sfxCoinDrop;
     [SerializeField] private AudioClip sfxAbilityUnlock;
     [SerializeField] private AudioClip sfxWindGust;
     [SerializeField] private AudioClip sfxUiClick;
+    [SerializeField] private AudioClip sfxShopBuy;
+    [SerializeField] private AudioClip sfxShopDenied;
+    [SerializeField] private AudioClip sfxSaveComplete;
+    [SerializeField] private AudioClip sfxHealPickup;
 
     private AudioSource[] _sfxPool;
     private int _nextChannel;
@@ -358,9 +368,14 @@ public class AudioManager : MonoBehaviour
             case SfxType.MirrorRotate: return sfxMirrorRotate;
             case SfxType.TriggerActivate: return sfxTriggerActivate;
             case SfxType.CoinPickup: return sfxCoinPickup;
+            case SfxType.CoinDrop: return sfxCoinDrop;
             case SfxType.AbilityUnlock: return sfxAbilityUnlock;
             case SfxType.WindGust: return sfxWindGust;
             case SfxType.UiClick: return sfxUiClick;
+            case SfxType.ShopBuy: return sfxShopBuy;
+            case SfxType.ShopDenied: return sfxShopDenied;
+            case SfxType.SaveComplete: return sfxSaveComplete;
+            case SfxType.HealPickup: return sfxHealPickup;
             default: return null;
         }
     }
@@ -407,9 +422,14 @@ public class AudioManager : MonoBehaviour
             case SfxType.MirrorRotate: return SynthSweep("SFX_Mirror", 0.10f, 600f, 820f, 0.26f, WaveKind.Sine);
             case SfxType.TriggerActivate: return SynthArpeggio("SFX_Trigger", new[] { 587f, 880f }, 0.07f, 0.30f);
             case SfxType.CoinPickup: return SynthArpeggio("SFX_Coin", new[] { 987f, 1318f }, 0.06f, 0.28f);
+            case SfxType.CoinDrop: return SynthSweep("SFX_CoinDrop", 0.07f, 1100f, 760f, 0.20f, WaveKind.Sine);
             case SfxType.AbilityUnlock: return SynthArpeggio("SFX_Unlock", new[] { 392f, 494f, 587f, 784f, 987f }, 0.08f, 0.36f);
             case SfxType.WindGust: return SynthNoiseSweep("SFX_Wind", 0.32f, 300f, 500f, 0.22f);
             case SfxType.UiClick: return SynthSweep("SFX_UiClick", 0.05f, 680f, 840f, 0.25f, WaveKind.Triangle);
+            case SfxType.ShopBuy: return SynthArpeggio("SFX_ShopBuy", new[] { 587f, 784f, 1046f, 1318f }, 0.065f, 0.36f);
+            case SfxType.ShopDenied: return SynthSweep("SFX_ShopDenied", 0.18f, 210f, 115f, 0.38f, WaveKind.Saw);
+            case SfxType.SaveComplete: return SynthArpeggio("SFX_Save", new[] { 659f, 987f }, 0.07f, 0.22f);
+            case SfxType.HealPickup: return SynthArpeggio("SFX_Heal", new[] { 523f, 659f, 784f, 1046f }, 0.06f, 0.32f);
             default: return null;
         }
     }

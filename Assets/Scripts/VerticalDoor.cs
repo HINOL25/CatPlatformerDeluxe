@@ -199,6 +199,19 @@ public class VerticalDoor : MonoBehaviour, ITriggerable
         SetTriggered(!isOpen);
     }
 
+    /// <summary>
+    /// Natychmiastowo ustawia pozycję drzwi (bez animacji i bez wywoływania zdarzeń) podczas wczytywania zapisu JSON.
+    /// </summary>
+    public void SetStateImmediate(bool open)
+    {
+        isOpen = open;
+        remainingWorkingTime = 0f;
+        _progress = open ? 1f : 0f;
+        Vector2 targetPos = open ? _openPos : _closedPos;
+        if (_rb != null) _rb.position = targetPos;
+        transform.position = new Vector3(targetPos.x, targetPos.y, transform.position.z);
+    }
+
     private void FixedUpdate()
     {
         if (!requireTrigger)

@@ -664,6 +664,8 @@ public class ShieldedEnemy : MonoBehaviour, IDamageable
         if (_prepareIndicatorRenderer != null) _prepareIndicatorRenderer.enabled = false;
         if (_healthBarRoot != null) _healthBarRoot.gameObject.SetActive(false);
 
+        CoinPickup.SpawnDroppedCoins(transform.position + Vector3.up * 0.35f, 2);
+
         onDied?.Invoke();
 
         if (deathFadeDuration <= 0.001f)

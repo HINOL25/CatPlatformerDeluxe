@@ -189,6 +189,10 @@ public static class GameParticlesUtility
         obj.transform.position = position;
 
         ParticleSystem ps = obj.AddComponent<ParticleSystem>();
+        // Świeżo dodany ParticleSystem w Unity startuje automatycznie (playOnAwake = true),
+        // więc przed ustawieniem 'main.duration' musimy go najpierw całkowicie zatrzymać i wyczyścić!
+        ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+
         var main = ps.main;
         main.loop = false;
         main.playOnAwake = false;

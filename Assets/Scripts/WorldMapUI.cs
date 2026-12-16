@@ -35,6 +35,8 @@ public class WorldMapUI : MonoBehaviour
     private RectTransform _mapViewport;
     private RectTransform _p1Dot;
     private RectTransform _p2Dot;
+    private Text _statsHeaderText;
+    private Text _legendText;
 
     private readonly List<GameObject> _spawnedRoomWidgets = new List<GameObject>();
     private bool _isOpen;
@@ -47,14 +49,22 @@ public class WorldMapUI : MonoBehaviour
     private void Awake()
     {
         Instance = this;
-        _font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        _font = GameFontUtility.GetSemiBold();
         BuildUI();
+        LocalizationManager.OnLanguageChanged += HandleLanguageChanged;
         _root.SetActive(false);
     }
 
     private void OnDestroy()
     {
+        LocalizationManager.OnLanguageChanged -= HandleLanguageChanged;
         if (Instance == this) Instance = null;
+    }
+
+    private void HandleLanguageChanged(GameLanguage _)
+    {
+        if (_legendText != null) _legendText.text = L.Get("map.legend");
+        RefreshStatsHeader();
     }
 
     private void Update()
@@ -97,6 +107,7 @@ public class WorldMapUI : MonoBehaviour
         if (_isOpen)
         {
             UpdatePlayerDots();
+            RefreshStatsHeader();
         }
     }
 
@@ -110,7 +121,28 @@ public class WorldMapUI : MonoBehaviour
         {
             RebuildDiscoveredRooms();
             UpdatePlayerDots();
+            RefreshStatsHeader();
         }
+    }
+
+    private void RefreshStatsHeader()
+    {
+        if (_statsHeaderText == null) return;
+        int discovered = 0;
+        var rooms = MapRoomZone.AllRooms;
+        for (int i = 0; i < rooms.Count; i++)
+        {
+            if (rooms[i] != null && rooms[i].IsDiscovered) discovered++;
+        }
+
+        int pct = SaveGameManager.ComputeLiveCompletionPercent();
+        string slotLabel = SaveGameManager.HasActiveSaveSlot
+            ? L.Format("map.slot_tag", SaveGameManager.ActiveSlotIndex)
+            : L.Get("map.dev_tag");
+        _statsHeaderText.text = L.Format("map.stats",
+            pct, discovered, rooms.Count, CoinPickup.TotalCoinsCollected,
+            SaveGameManager.FormatPlayTime(SaveGameManager.CurrentPlayTimeSeconds),
+            SaveGameManager.CurrentDeathCount, slotLabel);
     }
 
     private void RebuildDiscoveredRooms()
@@ -238,10 +270,27 @@ public class WorldMapUI : MonoBehaviour
         rootRt.offsetMin = Vector2.zero;
         rootRt.offsetMax = Vector2.zero;
 
-        GameObject frame = CreateBox(_root.transform, "MapFrame", Vector2.zero, new Vector2(1140f, 680f), new Color(0.09f, 0.11f, 0.16f, 0.96f));
+        GameObject frame = CreateBox(_root.transform, "MapFrame", Vector2.zero, new Vector2(1140f, 710f), new Color(0.09f, 0.11f, 0.16f, 0.96f));
+
+        // Pasek statystyk postępu gry u góry mapy
+        GameObject statsObj = new GameObject("StatsHeader");
+        statsObj.transform.SetParent(frame.transform, false);
+        RectTransform statsRt = statsObj.AddComponent<RectTransform>();
+        statsRt.anchorMin = new Vector2(0f, 1f);
+        statsRt.anchorMax = new Vector2(1f, 1f);
+        statsRt.pivot = new Vector2(0.5f, 1f);
+        statsRt.anchoredPosition = new Vector2(0f, -12f);
+        statsRt.sizeDelta = new Vector2(-40f, 32f);
+
+        _statsHeaderText = statsObj.AddComponent<Text>();
+        _statsHeaderText.font = _font;
+        _statsHeaderText.fontSize = 17;
+        _statsHeaderText.alignment = TextAnchor.MiddleCenter;
+        _statsHeaderText.color = new Color(1f, 0.92f, 0.56f, 1f);
+        _statsHeaderText.text = "";
 
         // Obszar rysowania mapy (w przyszłości tu wchodzi ręcznie malowany Sprite!)
-        GameObject viewportObj = CreateBox(frame.transform, "MapViewport", new Vector2(0f, 18f), new Vector2(1060f, 560f), new Color(0.05f, 0.06f, 0.10f, 1f));
+        GameObject viewportObj = CreateBox(frame.transform, "MapViewport", new Vector2(0f, 0f), new Vector2(1060f, 560f), new Color(0.05f, 0.06f, 0.10f, 1f));
         _mapViewport = viewportObj.GetComponent<RectTransform>();
         if (customMapBackground != null)
         {
@@ -266,12 +315,12 @@ public class WorldMapUI : MonoBehaviour
         legRt.anchoredPosition = new Vector2(0f, 12f);
         legRt.sizeDelta = new Vector2(-40f, 34f);
 
-        Text legTxt = legendObj.AddComponent<Text>();
-        legTxt.font = _font;
-        legTxt.fontSize = 15;
-        legTxt.alignment = TextAnchor.MiddleCenter;
-        legTxt.color = new Color(0.84f, 0.88f, 0.94f, 0.92f);
-        legTxt.text = "BLUE: P1 Kuro   |   GOLD: P2 Shiro   |   GREEN: Checkpoint   |   CYAN: Shrine   |   YELLOW: Shop   |   RED BORDER: Boss   |   [M / Select]: Close";
+        _legendText = legendObj.AddComponent<Text>();
+        _legendText.font = _font;
+        _legendText.fontSize = 15;
+        _legendText.alignment = TextAnchor.MiddleCenter;
+        _legendText.color = new Color(0.84f, 0.88f, 0.94f, 0.92f);
+        _legendText.text = L.Get("map.legend");
     }
 
     private GameObject CreateBox(Transform parent, string name, Vector2 pos, Vector2 size, Color color)

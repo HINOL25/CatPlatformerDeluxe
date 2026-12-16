@@ -138,7 +138,7 @@ BoxCollider2D:
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
-  m_AutoTiling: 0
+  m_AutoTiling: 1
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
 --- !u!251 &7628404461986962725
@@ -178,6 +178,12 @@ MonoBehaviour:
   allowDropThrough: 1
   dropInputThreshold: 0.65
   dropThroughDuration: 0.28
+  requireTrigger: 0
+  invertTrigger: 0
+  hideCompletelyWhenDisabled: 0
+  disabledAlpha: 0.22
+  fadeSpeed: 12
+  isPlatformActive: 1
 --- !u!114 &8934164061218653933
 MonoBehaviour:
   m_ObjectHideFlags: 0

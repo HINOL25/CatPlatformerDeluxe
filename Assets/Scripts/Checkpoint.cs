@@ -56,7 +56,7 @@ public class Checkpoint : MonoBehaviour, IInteractable
     [Header("Zdarzenia (Events)")]
     public UnityEvent onCheckpointActivated;
 
-    public string InteractionPrompt => "Set Checkpoint";
+    public string InteractionPrompt => L.Get("prompt.checkpoint");
     public Vector3 RespawnWorldPosition => transform.position + respawnOffset;
     public float CoopRespawnSpacing => coopRespawnSpacing;
 
@@ -110,6 +110,8 @@ public class Checkpoint : MonoBehaviour, IInteractable
 
     public void Activate(PlayerController triggeringPlayer = null)
     {
+        if (!CoopNet.IsAuthoritative) return;
+
         Checkpoint previous = ActiveCheckpoint;
         ActiveCheckpoint = this;
 
@@ -129,6 +131,7 @@ public class Checkpoint : MonoBehaviour, IInteractable
                 {
                     allVitals[i].Heal(allVitals[i].MaxHealth);
                 }
+                allVitals[i].RestoreRevives();
             }
         }
         else if (triggeringPlayer != null)
@@ -141,12 +144,33 @@ public class Checkpoint : MonoBehaviour, IInteractable
                 {
                     vitals.Heal(vitals.MaxHealth);
                 }
+                vitals.RestoreRevives();
             }
         }
 
         RefreshVisual();
         AudioManager.Play(SfxType.CheckpointActivate);
         onCheckpointActivated?.Invoke();
+        CoopNet.BroadcastEvent(CoopNetEvent.Create(CoopNetEventKind.CheckpointActivated, SaveGameManager.GetPersistentId(transform)));
+        SaveGameManager.NotifyCheckpointActivated(this);
+    }
+
+    /// <summary>
+    /// Przywraca aktywny checkpoint podczas wczytywania zapisu JSON (bez dźwięku i ponownego auto-zapisu).
+    /// </summary>
+    public void ActivateFromSave()
+    {
+        Checkpoint previous = ActiveCheckpoint;
+        ActiveCheckpoint = this;
+        if (previous != null && previous != this) previous.RefreshVisual();
+
+        PlayerVitals[] allVitals = FindObjectsByType<PlayerVitals>(FindObjectsSortMode.None);
+        for (int i = 0; i < allVitals.Length; i++)
+        {
+            Vector3 slotPos = ComputePlayerSlotPosition(allVitals[i], i, allVitals.Length);
+            allVitals[i].SetCheckpoint(slotPos);
+        }
+        RefreshVisual();
     }
 
     /// <summary>
@@ -174,6 +198,7 @@ public class Checkpoint : MonoBehaviour, IInteractable
         }
 
         OnAllPlayersRespawnedAtCheckpoint?.Invoke();
+        SaveGameManager.NotifyPartyRespawnedFromDeath();
     }
 
     /// <summary>

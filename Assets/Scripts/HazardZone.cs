@@ -75,9 +75,9 @@ public class HazardZone : MonoBehaviour
 
         vitals.TakeDamage(damage);
 
-        // Jeśli TakeDamage właśnie zabiło gracza i przeniosło graczy na checkpoint,
-        // przerywamy tutaj, żeby NIE dodawać odrzutu (knockback) już po teleportacji!
-        if (vitals.JustRespawnedThisFrame)
+        // Jeśli TakeDamage właśnie zabiło gracza, przeniosło go na checkpoint ALBO bezpiecznie zrelokowało jako powalonego,
+        // przerywamy tutaj, żeby NIE dodawać odrzutu (knockback) w kolce już po relokacji!
+        if (vitals.JustRespawnedThisFrame || vitals.IsDowned)
         {
             return;
         }

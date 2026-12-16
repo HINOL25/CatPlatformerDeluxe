@@ -64,6 +64,7 @@ public class MovingPlatform : MonoBehaviour, ITriggerable
 
     private Vector2 _startPos;
     private Vector2 _endPos;
+    private bool _targetPointIsChildOrSelf;
     private float _progress;
     private int _direction = 1;
     private float _waitTimer;
@@ -109,6 +110,7 @@ public class MovingPlatform : MonoBehaviour, ITriggerable
         }
 
         _startPos = _rb.position;
+        _targetPointIsChildOrSelf = targetPoint != null && (targetPoint == transform || targetPoint.IsChildOf(transform));
         _endPos = targetPoint != null ? (Vector2)targetPoint.position : _startPos + moveOffset;
     }
 
@@ -134,6 +136,7 @@ public class MovingPlatform : MonoBehaviour, ITriggerable
 
     public void SetTriggered(bool active)
     {
+        if (!CoopNet.IsAuthoritative) return;
         if (active)
         {
             Activate();
@@ -168,7 +171,9 @@ public class MovingPlatform : MonoBehaviour, ITriggerable
 
     private void FixedUpdate()
     {
-        if (targetPoint != null)
+        // Jeśli targetPoint jest dzieckiem platformy, jego pozycję zapamiętujemy RAZ w Awake() —
+        // inaczej platforma goniłaby własne dziecko w nieskończoność po całej mapie!
+        if (targetPoint != null && !_targetPointIsChildOrSelf)
         {
             _endPos = targetPoint.position;
         }
@@ -291,7 +296,9 @@ public class MovingPlatform : MonoBehaviour, ITriggerable
     private void OnDrawGizmosSelected()
     {
         Vector3 start = Application.isPlaying ? (Vector3)_startPos : transform.position;
-        Vector3 end = targetPoint != null ? targetPoint.position : start + (Vector3)moveOffset;
+        Vector3 end = Application.isPlaying
+            ? (Vector3)_endPos
+            : (targetPoint != null ? targetPoint.position : start + (Vector3)moveOffset);
 
         Gizmos.color = Color.cyan;
         Gizmos.DrawLine(start, end);

@@ -52,11 +52,12 @@ public class CoopHUD : MonoBehaviour
     private PlayerPanelRefs _p1Refs;
     private PlayerPanelRefs _p2Refs;
     private Text _coinText;
+    private Text _footerHintText;
     private Font _font;
 
     private void Awake()
     {
-        _font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        _font = GameFontUtility.GetSemiBold();
         ResolvePlayers();
         BuildCanvasUI();
     }
@@ -64,11 +65,26 @@ public class CoopHUD : MonoBehaviour
     private void OnEnable()
     {
         CoinPickup.OnAnyCoinCollected += HandleCoinCollected;
+        CoinPickup.OnCoinsChanged += HandleCoinsChanged;
+        LocalizationManager.OnLanguageChanged += HandleLanguageChanged;
     }
 
     private void OnDisable()
     {
         CoinPickup.OnAnyCoinCollected -= HandleCoinCollected;
+        CoinPickup.OnCoinsChanged -= HandleCoinsChanged;
+        LocalizationManager.OnLanguageChanged -= HandleLanguageChanged;
+    }
+
+    private void HandleLanguageChanged(GameLanguage _)
+    {
+        RefreshCoins();
+        if (_footerHintText != null) _footerHintText.text = L.Get("hud.footer");
+    }
+
+    private void HandleCoinsChanged(int total)
+    {
+        RefreshCoins();
     }
 
     private void Start()
@@ -131,10 +147,10 @@ public class CoopHUD : MonoBehaviour
                 new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f),
                 new Vector2(0f, 12f), new Vector2(1540f, 38f), new Color(0.06f, 0.07f, 0.1f, 0.65f));
 
-            Text hint = CreateText(footer.transform, "HintText",
-                "P1: WASD / Space / L-Shift / E   ||   P2: Arrows / R-Shift / R-Ctrl / Enter   ||   PAD: Stick+A Jump / RT-X Shoot / B-LT Dash / Y Interact / LB-RB Arrows   ||   Pause: ESC / Start",
+            _footerHintText = CreateText(footer.transform, "HintText",
+                L.Get("hud.footer"),
                 14, TextAnchor.MiddleCenter, new Color(0.9f, 0.92f, 0.95f, 0.92f));
-            StretchFull(hint.rectTransform);
+            StretchFull(_footerHintText.rectTransform);
         }
     }
 
@@ -212,7 +228,7 @@ public class CoopHUD : MonoBehaviour
                 float revPct = r.vitals.ReviveTimeout > 0f ? r.vitals.ReviveTimeRemaining / r.vitals.ReviveTimeout : 0f;
                 r.healthFill.fillAmount = Mathf.Clamp01(revPct);
                 r.healthFill.color = new Color(1f, 0.72f, 0.2f, 1f);
-                r.healthText.text = $"DOWNED ({r.vitals.ReviveTimeRemaining:0.0}s)";
+                r.healthText.text = L.Format("hud.downed", r.vitals.ReviveTimeRemaining);
             }
             else
             {
@@ -229,13 +245,17 @@ public class CoopHUD : MonoBehaviour
 
         if (r.shooter != null)
         {
-            r.arrowText.text = $"Arrow: {r.shooter.CurrentArrowType}";
+            string arrowName = L.Get($"arrow.{r.shooter.CurrentArrowType}");
+            r.arrowText.text = L.Format("hud.arrow_label", arrowName);
         }
 
         string dashTag = r.controller.DashUnlocked ? "[Dash]" : "[--]";
         string dblTag = r.controller.DoubleJumpEnabled ? "[2xJump]" : "[--]";
         string wallTag = r.controller.WallJumpUnlocked ? "[Wall]" : "[--]";
-        r.abilitiesText.text = $"{dashTag} {dblTag} {wallTag}";
+        string revTag = r.vitals != null
+            ? L.Format("hud.revives", r.vitals.RemainingRevives, r.vitals.MaxRevivesPerCheckpoint)
+            : "";
+        r.abilitiesText.text = $"{dashTag} {dblTag} {wallTag}  {revTag}";
     }
 
     private void HandleCoinCollected(CoinPickup coin, PlayerController player)
@@ -247,7 +267,7 @@ public class CoopHUD : MonoBehaviour
     {
         if (_coinText != null)
         {
-            _coinText.text = $"COINS: {CoinPickup.TotalCoinsCollected}";
+            _coinText.text = L.Format("hud.coins", CoinPickup.TotalCoinsCollected);
         }
     }
 

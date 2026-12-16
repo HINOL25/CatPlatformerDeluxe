@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 783336f87f55f8248926785863a8b418, type: 3}
+  m_Name: GameFontTheme
+  m_EditorClassIdentifier: Assembly-CSharp::GameFontTheme
+  regularFont: {fileID: 12800000, guid: 9867a451fc2a3cb44bcdbec3d1b3fc7a, type: 3}
+  mediumFont: {fileID: 12800000, guid: c3c023ed4b3b5e741a652d5528b2c57c, type: 3}
+  semiBoldFont: {fileID: 12800000, guid: 6d95d4088a3140144a4628b0d504071d, type: 3}
+  boldFont: {fileID: 12800000, guid: dd38fe1783e2dda48a087b1eea7e6e17, type: 3}
+  lightFont: {fileID: 12800000, guid: 77c9fbae11831b8469b961a3d7cc0404, type: 3}
+  wispCoinPrefab: {fileID: 2493089819673744699, guid: cbb49983876a67645a7ad1c896d0ee15, type: 3}

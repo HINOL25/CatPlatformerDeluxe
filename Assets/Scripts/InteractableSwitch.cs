@@ -52,8 +52,22 @@ public class InteractableSwitch : MonoBehaviour, IInteractable
     private float _resetTimer;
     private SpriteRenderer _handleTipRenderer;
 
-    public string InteractionPrompt => isOn ? "Pull Lever (OFF)" : "Pull Lever (ON)";
+    public string InteractionPrompt => isOn ? L.Get("prompt.lever_off") : L.Get("prompt.lever_on");
     public bool IsOn => isOn;
+    public bool IsLocked => _locked;
+
+    /// <summary>
+    /// Przywraca wizualny i logiczny stan dźwigni z pliku JSON bez ponownego przełączania niezależnie zapisanych celów.
+    /// </summary>
+    public void RestoreStateFromSave(bool stateOn, bool locked)
+    {
+        isOn = stateOn;
+        _locked = locked;
+        Color stateCol = isOn ? onColor : offColor;
+        if (visualRenderer != null) visualRenderer.color = stateCol;
+        if (_handleTipRenderer != null) _handleTipRenderer.color = stateCol;
+        SnapHandleAngle();
+    }
 
     private void Reset()
     {

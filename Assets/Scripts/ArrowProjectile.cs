@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 /// <summary>
 /// Typy strzał dostępnych w grze.
@@ -103,6 +104,10 @@ public class ArrowProjectile : MonoBehaviour
     [SerializeField] private bool hitPlayers = true;
     [SerializeField] private bool collideWithOtherArrows = false;
 
+    [Header("Dynamiczne światło 2D na strzale")]
+    [Tooltip("Jeśli true, lecące i wbite strzały emitują delikatną poświatę (FireArrow świeci jak pochodnia!).")]
+    [SerializeField] private bool enableArrowLight = true;
+
     [Min(0f)]
     [SerializeField] private float knockbackForce = 7f;
 
@@ -114,6 +119,8 @@ public class ArrowProjectile : MonoBehaviour
     private SpriteRenderer _spriteRenderer;
     private LineRenderer _ropeRenderer;
     private Material _ropeMaterial;
+    private Light2D _arrowLight;
+    private TrailRenderer _arrowTrail;
 
     private PlayerController _ownerPlayer;
     private Collider2D _ownerCollider;
@@ -143,6 +150,14 @@ public class ArrowProjectile : MonoBehaviour
     private Collider2D _lastReflectedCollider;
     private float _lastReflectTime = -999f;
     private readonly HashSet<int> _piercedColliderIds = new HashSet<int>();
+
+    // Bufor dla ciągłego sprawdzania kolizji (swept raycast) — zapobiega przestrzeliwaniu cienkich ścian (np. StickyWall)
+    // z bardzo bliskiej odległości oraz przy dużej prędkości lotu (bez alokacji GC).
+    private readonly RaycastHit2D[] _sweepHits = new RaycastHit2D[16];
+    private bool _hasImpactPoint;
+    private Vector2 _impactPoint;
+    private Vector2 _impactNormal;
+    private Vector2 _impactMoveDir;
 
     public PlayerController OwnerPlayer => _ownerPlayer;
     public ArrowType Type => arrowType;
@@ -214,7 +229,8 @@ public class ArrowProjectile : MonoBehaviour
         Sprite customSprite,
         Color tint,
         Action<ArrowProjectile> onDestroyed = null,
-        float damage = 25f)
+        float damage = 25f,
+        Vector2? launchOrigin = null)
     {
         arrowType = type;
         arrowWeight = Mathf.Max(0f, weight);
@@ -258,6 +274,13 @@ public class ArrowProjectile : MonoBehaviour
             SetupGrappleLine(tint);
         }
 
+        if (enableArrowLight)
+        {
+            SetupArrowLight(tint);
+        }
+
+        SetupArrowTrail(tint);
+
         if (_collider != null)
         {
             _collider.isTrigger = true;
@@ -292,6 +315,23 @@ public class ArrowProjectile : MonoBehaviour
         {
             AlignToDirection(initialVelocity.normalized);
         }
+
+        // KLUCZOWA OCHRONA ANTY-PRZESTRZELENIOWA:
+        // Sprawdzamy cały odcinek od środka gracza (launchOrigin) do punktu pojawienia się strzały (_rb.position).
+        // Dzięki temu, nawet gdy gracz stoi przyklejony do cienkiej ściany (np. StickyWall o grubości 0.35u),
+        // strzała NIGDY nie pojawi się za ścianą i nie przeleci przez solidny obiekt — trafi dokładnie w przednią powierzchnię!
+        if (launchOrigin.HasValue)
+        {
+            Vector2 startOrigin = launchOrigin.Value;
+            Vector2 spawnTarget = _rb.position;
+            Vector2 dir = initialVelocity.sqrMagnitude > 0.001f ? initialVelocity.normalized : (Vector2)transform.right;
+            _prevPosition = startOrigin;
+            CheckSweptCollision(startOrigin, spawnTarget, dir);
+            if (!_hasImpacted && _reflectionCount == 0)
+            {
+                _prevPosition = _rb.position;
+            }
+        }
     }
 
     private void SetupGrappleLine(Color tint)
@@ -307,6 +347,72 @@ public class ArrowProjectile : MonoBehaviour
         _ropeRenderer.startColor = tint;
         _ropeRenderer.endColor = tint;
         UpdateGrappleLine();
+    }
+
+    private void SetupArrowLight(Color tint)
+    {
+        if (_arrowLight == null)
+        {
+            GameObject lightGo = new GameObject("ArrowPointLight2D");
+            lightGo.transform.SetParent(transform, false);
+            _arrowLight = lightGo.AddComponent<Light2D>();
+        }
+
+        _arrowLight.lightType = Light2D.LightType.Point;
+        if (arrowType == ArrowType.Fire)
+        {
+            _arrowLight.color = new Color(1.0f, 0.62f, 0.22f, 1f);
+            _arrowLight.intensity = 1.65f;
+            _arrowLight.pointLightInnerRadius = 1.2f;
+            _arrowLight.pointLightOuterRadius = 6.6f;
+            _arrowLight.falloffIntensity = 0.55f;
+            _arrowLight.shadowsEnabled = true;
+            _arrowLight.shadowIntensity = 0.80f;
+        }
+        else
+        {
+            _arrowLight.color = Color.Lerp(tint, Color.white, 0.35f);
+            _arrowLight.intensity = 0.85f;
+            _arrowLight.pointLightInnerRadius = 0.4f;
+            _arrowLight.pointLightOuterRadius = 2.9f;
+            _arrowLight.falloffIntensity = 0.60f;
+            _arrowLight.shadowsEnabled = false;
+        }
+    }
+
+    private void SetupArrowTrail(Color tint)
+    {
+        if (_arrowTrail == null)
+        {
+            _arrowTrail = GetComponent<TrailRenderer>();
+            if (_arrowTrail == null) _arrowTrail = gameObject.AddComponent<TrailRenderer>();
+        }
+
+        // Jasna, nieoświetlana smuga HDR (ponad DarknessMask = 35), dzięki czemu strzały świetnie widać w ciemnościach!
+        _arrowTrail.time = arrowType == ArrowType.Fire ? 0.28f : 0.18f;
+        _arrowTrail.startWidth = arrowType == ArrowType.Fire ? 0.18f : 0.11f;
+        _arrowTrail.endWidth = 0.0f;
+        _arrowTrail.minVertexDistance = 0.06f;
+        _arrowTrail.sortingOrder = 38;
+        _arrowTrail.sharedMaterial = GameParticlesUtility.GetSharedParticleMaterial();
+        _arrowTrail.emitting = true;
+
+        Color hdrStart = Color.Lerp(tint, Color.white, 0.35f) * (arrowType == ArrowType.Fire ? 1.85f : 1.35f);
+        hdrStart.a = 0.92f;
+        Color hdrEnd = tint;
+        hdrEnd.a = 0f;
+
+        Gradient grad = new Gradient();
+        grad.SetKeys(
+            new[] { new GradientColorKey(hdrStart, 0f), new GradientColorKey(hdrEnd, 1f) },
+            new[] { new GradientAlphaKey(0.92f, 0f), new GradientAlphaKey(0f, 1f) });
+        _arrowTrail.colorGradient = grad;
+
+        if (_spriteRenderer != null)
+        {
+            _spriteRenderer.sharedMaterial = GameParticlesUtility.GetSharedParticleMaterial();
+            _spriteRenderer.sortingOrder = 39;
+        }
     }
 
     private void UpdateGrappleLine()
@@ -395,6 +501,20 @@ public class ArrowProjectile : MonoBehaviour
             return;
         }
 
+        // Ciągły test promieniowy (Swept Raycast) między pozycją z poprzedniej a bieżącej klatki fizyki.
+        // Ponieważ lecąca strzała jest triggerem (isTrigger = true), wbudowane Continuous CCD z Box2D jej nie obejmuje —
+        // nasz swept check gwarantuje, że nawet szybka strzała NIGDY nie przeleci przez cienką ścianę/StickyWall!
+        Vector2 currentPos = _rb.position;
+        Vector2 stepDelta = currentPos - _prevPosition;
+        if (stepDelta.sqrMagnitude > 0.00001f)
+        {
+            CheckSweptCollision(_prevPosition, currentPos, stepDelta.normalized);
+            if (_hasImpacted)
+            {
+                return;
+            }
+        }
+
         // Uwzględniamy wszystkie aktywne strefy wiatru (WindZone2D) oddziałujące na lecącą strzałę!
         Vector2 windAccel = WindZone2D.GetTotalArrowWindAt(_rb.position, arrowType);
         if (windAccel.sqrMagnitude > 0.0001f)
@@ -408,6 +528,90 @@ public class ArrowProjectile : MonoBehaviour
         if (rotateAlongVelocity && _prevVelocity.sqrMagnitude > 0.01f)
         {
             AlignToDirection(_prevVelocity.normalized);
+        }
+    }
+
+    /// <summary>
+    /// Sprawdza kolizje wzdłuż odcinka [from -> to] w kolejności rosnącej odległości (0 alokacji GC).
+    /// Zapobiega pojawianiu się strzały za ścianą przy strzale z bliska oraz tunelowaniu przez cienkie przeszkody.
+    /// </summary>
+    private void CheckSweptCollision(Vector2 from, Vector2 to, Vector2 moveDir)
+    {
+        Vector2 delta = to - from;
+        float dist = delta.magnitude;
+        if (dist <= 0.0001f)
+        {
+            return;
+        }
+
+        Vector2 dir = delta / dist;
+        ContactFilter2D filter = new ContactFilter2D
+        {
+            useLayerMask = false,
+            useTriggers = true
+        };
+
+        int count = Physics2D.Raycast(from, dir, filter, _sweepHits, dist + 0.04f);
+        if (count == 0)
+        {
+            count = Physics2D.CircleCast(from, 0.06f, dir, filter, _sweepHits, dist);
+        }
+
+        if (count <= 0)
+        {
+            return;
+        }
+
+        // Sortujemy trafienia rosnąco po odległości, aby zawsze rozstrzygnąć najbliższą przeszkodę jako pierwszą.
+        for (int i = 1; i < count; i++)
+        {
+            RaycastHit2D key = _sweepHits[i];
+            int j = i - 1;
+            while (j >= 0 && _sweepHits[j].distance > key.distance)
+            {
+                _sweepHits[j + 1] = _sweepHits[j];
+                j--;
+            }
+            _sweepHits[j + 1] = key;
+        }
+
+        for (int i = 0; i < count; i++)
+        {
+            RaycastHit2D hit = _sweepHits[i];
+            Collider2D col = hit.collider;
+            if (col == null)
+            {
+                continue;
+            }
+
+            if (col == _ownerCollider || (_ownerTransform != null && col.transform.IsChildOf(_ownerTransform)))
+            {
+                continue;
+            }
+
+            if (!collideWithOtherArrows && col.GetComponentInParent<ArrowProjectile>() != null)
+            {
+                continue;
+            }
+
+            if (_piercedColliderIds.Contains(col.GetInstanceID()))
+            {
+                continue;
+            }
+
+            _hasImpactPoint = true;
+            _impactPoint = hit.point;
+            _impactNormal = hit.normal.sqrMagnitude > 0.001f ? hit.normal.normalized : -dir;
+            _impactMoveDir = moveDir.sqrMagnitude > 0.001f ? moveDir.normalized : dir;
+
+            int reflectionsBefore = _reflectionCount;
+            HandleImpact(col);
+            _hasImpactPoint = false;
+
+            if (_hasImpacted || _reflectionCount > reflectionsBefore)
+            {
+                return;
+            }
         }
     }
 
@@ -450,13 +654,20 @@ public class ArrowProjectile : MonoBehaviour
             return;
         }
 
-        // 1. Strzała Ognista podpala obiekty z komponentem FlammableObject.
+        // 1. Strzała Ognista podpala obiekty z komponentem FlammableObject oraz zgaszone pochodnie TorchLight2D.
         FlammableObject flammable = other.GetComponentInParent<FlammableObject>();
         if (flammable != null && arrowType == ArrowType.Fire)
         {
             flammable.Ignite();
             _hasImpacted = true;
             Destroy(gameObject);
+            return;
+        }
+
+        TorchLight2D torch = other.GetComponentInParent<TorchLight2D>();
+        if (torch != null && !torch.IsLit)
+        {
+            torch.TryIgniteByArrow(arrowType);
             return;
         }
 
@@ -647,6 +858,11 @@ public class ArrowProjectile : MonoBehaviour
     private void StartOwnerGrapple()
     {
         _isGrapplingOwner = true;
+        if (_hasImpactPoint)
+        {
+            transform.position = _impactPoint;
+            _rb.position = _impactPoint;
+        }
         _rb.linearVelocity = Vector2.zero;
         _rb.angularVelocity = 0f;
         _rb.gravityScale = 0f;
@@ -734,12 +950,22 @@ public class ArrowProjectile : MonoBehaviour
 
         // Wyznaczamy przybliżoną normalną ściany, żeby strzała ładnie odskoczyła od przeszkody.
         Vector2 normal = -dir;
-        if (hitSurface != null)
+        if (_hasImpactPoint)
         {
-            FindReflectionContact(hitSurface, dir, out _, out Vector2 surfaceNormal);
+            normal = _impactNormal.sqrMagnitude > 0.001f ? _impactNormal.normalized : -dir;
+            Vector2 snapPos = _impactPoint + normal * 0.14f;
+            transform.position = snapPos;
+            _rb.position = snapPos;
+        }
+        else if (hitSurface != null)
+        {
+            FindReflectionContact(hitSurface, dir, out Vector2 hitPt, out Vector2 surfaceNormal);
             if (surfaceNormal.sqrMagnitude > 0.001f)
             {
                 normal = surfaceNormal.normalized;
+                Vector2 snapPos = hitPt + normal * 0.14f;
+                transform.position = snapPos;
+                _rb.position = snapPos;
             }
         }
 
@@ -789,7 +1015,17 @@ public class ArrowProjectile : MonoBehaviour
         }
 
         Vector2 dir = incomingVel.normalized;
-        FindReflectionContact(other, dir, out Vector2 hitPoint, out Vector2 normal);
+        Vector2 hitPoint;
+        Vector2 normal;
+        if (_hasImpactPoint)
+        {
+            hitPoint = _impactPoint;
+            normal = _impactNormal.sqrMagnitude > 0.001f ? _impactNormal.normalized : -dir;
+        }
+        else
+        {
+            FindReflectionContact(other, dir, out hitPoint, out normal);
+        }
 
         if (surface != null)
         {
@@ -880,6 +1116,31 @@ public class ArrowProjectile : MonoBehaviour
     {
         _isStuck = true;
         _stuckTimer = 0f;
+        if (_arrowTrail != null) _arrowTrail.emitting = false;
+
+        // Ustawiamy strzałę precyzyjnie na PRZEDNIEJ powierzchni ściany (grot wbity ~0.12u, trzon wystający w stronę gracza),
+        // dzięki czemu strzała nigdy nie wystaje po drugiej stronie cienkiego StickyWall i jest wygodną platformą.
+        Vector2 stickDir = _hasImpactPoint && _impactMoveDir.sqrMagnitude > 0.001f
+            ? _impactMoveDir.normalized
+            : (_prevVelocity.sqrMagnitude > 0.001f ? _prevVelocity.normalized : (Vector2)transform.right);
+
+        if (_hasImpactPoint)
+        {
+            Vector2 snappedPos = _impactPoint - stickDir * 0.24f;
+            transform.position = snappedPos;
+            _rb.position = snappedPos;
+        }
+        else if (surfaceTransform != null)
+        {
+            Collider2D targetCol = surfaceTransform.GetComponent<Collider2D>();
+            if (targetCol != null)
+            {
+                FindReflectionContact(targetCol, stickDir, out Vector2 contactPt, out _);
+                Vector2 snappedPos = contactPt - stickDir * 0.24f;
+                transform.position = snappedPos;
+                _rb.position = snappedPos;
+            }
+        }
 
         _rb.linearVelocity = Vector2.zero;
         _rb.angularVelocity = 0f;

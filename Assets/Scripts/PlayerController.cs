@@ -252,7 +252,7 @@ public class PlayerController : MonoBehaviour
 
     private readonly RaycastHit2D[] _groundCastHits = new RaycastHit2D[12];
     private readonly RaycastHit2D[] _wallCastHits = new RaycastHit2D[12];
-    private readonly Collider2D[] _interactHits = new Collider2D[16];
+    private readonly Collider2D[] _interactHits = new Collider2D[32];
 
     private float _horizontalInput;
     private float _facingSign = 1f;
@@ -542,6 +542,22 @@ public class PlayerController : MonoBehaviour
     /// Czyści wszystkie stany tymczasowe gracza przy odrodzeniu na checkpoincie (dash, grapple, blokady, timery).
     /// Wywoływane automatycznie przez PlayerVitals.RespawnAt().
     /// </summary>
+    /// <summary>
+    /// Czyści przejściowe flagi wejścia (skok, dash, bufor) przy utracie fokusu okna lub otwarciu nakładki Steam (Shift+Tab),
+    /// aby żaden klawisz nie pozostał „zablokowany" podczas Steam Remote Play Together.
+    /// </summary>
+    public void ClearTransientInputs()
+    {
+        _horizontalInput = 0f;
+        _jumpBufferTimer = 0f;
+        _jumpPressedPending = false;
+        _jumpCutRequested = false;
+        _dashPressedPending = false;
+        _isJumpHeld = false;
+        _wasJumpHeld = false;
+        _wasLeftTriggerPressed = false;
+    }
+
     public void ResetMovementStateOnRespawn()
     {
         if (isGrappling)
@@ -674,6 +690,12 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     public Vector2 GetAimInputVector()
     {
+        // W trybie sieciowym Host może otrzymywać celowanie P2 z ramki sieciowej (CoopPlayerInputFrame).
+        if (!CoopNet.IsLocalPlayer(playerNumber) && CoopNet.TryGetRemoteInputFrame(playerNumber, out CoopPlayerInputFrame remote))
+        {
+            return new Vector2(remote.aimX, remote.aimY);
+        }
+
         Gamepad pad = ResolveGamepad();
         if (pad != null)
         {
@@ -737,6 +759,44 @@ public class PlayerController : MonoBehaviour
 
     private void ReadInput()
     {
+        // Tryb sieciowy Host/Client: jeśli ta postać należy do zdalnego gracza (np. P2 na kliencie Steam Online),
+        // aplikujemy jej autorytatywną ramkę wejścia przesłaną po sieci zamiast czytać lokalną klawiaturę!
+        // W trybach Local oraz Steam Remote Play Together CoopNet.IsLocalPlayer() ZAWSZE zwraca true dla obu kotów.
+        if (!CoopNet.IsLocalPlayer(playerNumber))
+        {
+            if (CoopNet.TryGetRemoteInputFrame(playerNumber, out CoopPlayerInputFrame remote))
+            {
+                if (!IsDowned && remote.cycleArrowDir != 0 && _shooter != null)
+                {
+                    _shooter.CycleArrowType(remote.cycleArrowDir);
+                }
+                if (!IsMovementLocked && !IsDowned && remote.interactPressed)
+                {
+                    HandleInteract();
+                }
+                if (!IsMovementLocked && !IsDowned)
+                {
+                    _horizontalInput = Mathf.Clamp(remote.moveX, -1f, 1f);
+                    if (remote.jumpPressed) { _jumpPressedPending = true; _jumpBufferTimer = jumpBufferTime; }
+                    if (!remote.jumpHeld && _wasJumpHeld) { _jumpCutRequested = true; }
+                    _isJumpHeld = remote.jumpHeld;
+                    _wasJumpHeld = remote.jumpHeld;
+                    if (remote.dashPressed) _dashPressedPending = true;
+                }
+                else
+                {
+                    _horizontalInput = 0f;
+                    _isJumpHeld = false;
+                }
+            }
+            else
+            {
+                _horizontalInput = 0f;
+                _isJumpHeld = false;
+            }
+            return;
+        }
+
         Keyboard keyboard = enableKeyboardInput ? Keyboard.current : null;
         Gamepad pad = ResolveGamepad();
         hasGamepadConnected = pad != null;
@@ -890,7 +950,7 @@ public class PlayerController : MonoBehaviour
 
         int count = Physics2D.OverlapCircle(transform.position, interactRadius, filter, _interactHits);
         IInteractable nearest = null;
-        float bestDistSq = float.MaxValue;
+        float bestScore = float.MaxValue;
 
         for (int i = 0; i < count; i++)
         {
@@ -905,10 +965,14 @@ public class PlayerController : MonoBehaviour
             {
                 if (behaviours[j] is IInteractable interactable && interactable.CanInteract(this))
                 {
-                    float dSq = ((Vector2)col.transform.position - (Vector2)transform.position).sqrMagnitude;
-                    if (dSq < bestDistSq)
+                    // Odległość od rzeczywistego środka obiektu interaktywnego (kluczowe dla sąsiadujących postumentów w Sklepie Noita!)
+                    // + priorytet dla podnoszenia powalonego partnera (Revive), by nie kliknąć przypadkiem dźwigni obok niego.
+                    float dSq = ((Vector2)behaviours[j].transform.position - (Vector2)transform.position).sqrMagnitude;
+                    float priorityBias = interactable is PlayerVitals ? -100f : 0f;
+                    float score = dSq + priorityBias;
+                    if (score < bestScore)
                     {
-                        bestDistSq = dSq;
+                        bestScore = score;
                         nearest = interactable;
                         nearestTransform = behaviours[j].transform;
                     }

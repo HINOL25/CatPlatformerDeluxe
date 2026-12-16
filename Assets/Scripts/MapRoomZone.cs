@@ -90,6 +90,17 @@ public class MapRoomZone : MonoBehaviour
 
     public void Discover()
     {
+        if (isDiscovered) return;
+        isDiscovered = true;
+        SaveGameManager.NotifyRoomDiscovered(this);
+        GameBannerUI.ShowBanner(L.Get("banner.area_discovered_title"), L.Get("banner.area_discovered_sub"), GetBorderColor(), 2.0f);
+    }
+
+    /// <summary>
+    /// Odtwarza stan odkrytego pokoju podczas wczytywania zapisu JSON (bez banera i auto-zapisu).
+    /// </summary>
+    public void DiscoverFromSave()
+    {
         isDiscovered = true;
     }
 

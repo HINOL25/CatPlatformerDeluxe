@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 /// <summary>
 /// Wysuwające się z ziemi kolce (GroundSpikeHazard) używane przez Bossa (i ewentualne pułapki na poziomach)
@@ -51,6 +52,8 @@ public class GroundSpikeHazard : MonoBehaviour
 
     private Transform _spikeVisualRoot;
     private SpriteRenderer _crackGlowRenderer;
+    private SpriteRenderer _telegraphBeamRenderer;
+    private Light2D _spikeLight;
     private BoxCollider2D _damageCollider;
     private ParticleSystem _rumbleParticles;
 
@@ -102,17 +105,45 @@ public class GroundSpikeHazard : MonoBehaviour
     {
         if (_spikeVisualRoot != null) return;
 
-        // 1. Subtelna świecąca szczelina w podłożu (diegetyczny telegraf)
+        Material unlitMat = GameParticlesUtility.GetSharedParticleMaterial();
+
+        // 1. Świecąca szczelina HDR w podłożu (widoczna nawet w ciemnej arenie ponad DarknessMask!)
         GameObject crackObj = new GameObject("FloorCrackGlow");
         crackObj.transform.SetParent(transform, false);
-        crackObj.transform.localPosition = new Vector3(0f, 0.05f, 0f);
-        crackObj.transform.localScale = new Vector3(spikeWidth * 1.15f, 0.14f, 1f);
+        crackObj.transform.localPosition = new Vector3(0f, 0.06f, 0f);
+        crackObj.transform.localScale = new Vector3(spikeWidth * 1.25f, 0.16f, 1f);
         _crackGlowRenderer = crackObj.AddComponent<SpriteRenderer>();
         _crackGlowRenderer.sprite = ProceduralSpriteUtility.GetSquareSprite();
-        _crackGlowRenderer.color = telegraphGlowColor;
-        _crackGlowRenderer.sortingOrder = 7;
+        _crackGlowRenderer.sharedMaterial = unlitMat;
+        Color hdrGlow = telegraphGlowColor * 1.65f;
+        hdrGlow.a = 0.95f;
+        _crackGlowRenderer.color = hdrGlow;
+        _crackGlowRenderer.sortingOrder = 39;
 
-        // 2. Wizualizacja 3 ząbków kolców (pivot przy samej podłodze)
+        // 1b. Subtelny pionowy słup ostrzegawczy telegrafu (pokazuje dokładnie strefę wyskoku kolca w ciemności)
+        GameObject beamObj = new GameObject("TelegraphBeam");
+        beamObj.transform.SetParent(transform, false);
+        beamObj.transform.localPosition = new Vector3(0f, spikeHeight * 0.45f, 0f);
+        beamObj.transform.localScale = new Vector3(spikeWidth * 0.72f, spikeHeight * 0.9f, 1f);
+        _telegraphBeamRenderer = beamObj.AddComponent<SpriteRenderer>();
+        _telegraphBeamRenderer.sprite = ProceduralSpriteUtility.GetSquareSprite();
+        _telegraphBeamRenderer.sharedMaterial = unlitMat;
+        _telegraphBeamRenderer.color = new Color(telegraphGlowColor.r * 1.3f, telegraphGlowColor.g * 1.3f, telegraphGlowColor.b * 1.3f, 0.18f);
+        _telegraphBeamRenderer.sortingOrder = 37;
+
+        // 1c. Dynamiczne światło 2D oświetlające podłogę wokół szczeliny i kolca
+        GameObject lightGo = new GameObject("SpikePointLight2D");
+        lightGo.transform.SetParent(transform, false);
+        lightGo.transform.localPosition = new Vector3(0f, 0.5f, 0f);
+        _spikeLight = lightGo.AddComponent<Light2D>();
+        _spikeLight.lightType = Light2D.LightType.Point;
+        _spikeLight.color = telegraphGlowColor;
+        _spikeLight.intensity = 1.25f;
+        _spikeLight.pointLightInnerRadius = 0.4f;
+        _spikeLight.pointLightOuterRadius = 3.2f;
+        _spikeLight.falloffIntensity = 0.6f;
+
+        // 2. Wizualizacja 3 ząbków kolców (unlit HDR dla 100% czytelności w ciemnej arenie!)
         GameObject rootObj = new GameObject("SpikeCluster");
         rootObj.transform.SetParent(transform, false);
         _spikeVisualRoot = rootObj.transform;
@@ -128,8 +159,11 @@ public class GroundSpikeHazard : MonoBehaviour
             tooth.transform.localScale = new Vector3(spikeWidth * 0.44f, spikeHeight * hMults[i], 1f);
             SpriteRenderer sr = tooth.AddComponent<SpriteRenderer>();
             sr.sprite = triSprite;
-            sr.color = spikeBodyColor;
-            sr.sortingOrder = i == 1 ? 9 : 8;
+            sr.sharedMaterial = unlitMat;
+            Color brightSpike = Color.Lerp(Color.white, telegraphGlowColor, 0.35f) * 1.30f;
+            brightSpike.a = 1f;
+            sr.color = brightSpike;
+            sr.sortingOrder = i == 1 ? 40 : 39;
         }
 
         // 3. Kolider obrażeń (aktywny WYŁĄCZNIE po wyskoku!)
@@ -184,6 +218,8 @@ public class GroundSpikeHazard : MonoBehaviour
                 break;
 
             case Phase.Erupt:
+                if (_telegraphBeamRenderer != null) _telegraphBeamRenderer.enabled = false;
+                if (_spikeLight != null) _spikeLight.intensity = 2.0f;
                 if (_rumbleParticles != null) _rumbleParticles.Stop(true, ParticleSystemStopBehavior.StopEmitting);
                 if (_damageCollider != null) _damageCollider.enabled = true;
                 GameParticlesUtility.SpawnBurst(
